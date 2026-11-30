@@ -100,7 +100,7 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   ok((await p.evaluate(() => document.querySelector("#v-casos h2").textContent)) === "Shock séptico", "elegir un motivo lo abre");
 
   /* botones de la portada */
-  for (const [tab, v] of [["triage", "v-triage"], ["casos", "v-casos"], ["ind", "v-ind"], ["fav", "v-fav"], ["more", "v-more"]]) {
+  for (const [tab, v] of [["triage", "v-triage"], ["ind", "v-ind"], ["fav", "v-fav"], ["more", "v-more"]]) {
     p = await open(); await p.click("[data-tab=" + tab + "]"); await p.waitForTimeout(800);
     ok((await view(p)) === v && (await p.evaluate(() => document.getElementById("cover").hidden)), "botón de portada → " + v);
   }
@@ -109,15 +109,28 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
 
   /* app */
   p = await open(); await p.click("[data-tab=triage]"); await p.waitForTimeout(700); await ack(p);
-  ok((await p.evaluate(() => [...document.querySelectorAll(".tabs button")].map((x) => x.textContent.trim()))).join("|") === "Emergencias|Motivos de ingreso|Indicaciones y cálculos|Favoritos|Más", "botonera: Emergencias · Motivos de ingreso · Indicaciones y cálculos · Favoritos · Más");
+  ok((await p.evaluate(() => [...document.querySelectorAll(".tabs button")].map((x) => x.textContent.trim()))).join("|") === "Emergencias y motivos|Indicaciones y cálculos|Favoritos|Más", "botonera (30/11): Emergencias y motivos · Indicaciones y cálculos · Favoritos · Más");
   ok(await p.evaluate(() => !!document.querySelector("#v-triage #em-paro") && !!document.querySelector("#v-triage .tri-svg") && !!document.querySelector('#v-triage [data-tool="pals"]')), "Emergencias tiene triángulo, botón PARO y Secuencia PALS");
   await p.click("#v-triage [data-go=cards]"); await p.waitForTimeout(300);
   ok((await view(p)) === "v-cards" && (await p.evaluate(() => document.querySelector(".tabs [aria-current=true]").dataset.v)) === "triage", "Cards se abre dentro de Emergencias");
-  await p.click(".tabs [data-v=casos]"); await p.waitForTimeout(300);
+  await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => { const t = document.querySelector("#v-triage .tri-svg").textContent; return /Apariencia/.test(t) && /Coloración/.test(t) && !/Circulación/.test(t); }), "triángulo: Apariencia arriba, Esfuerzo respiratorio y Coloración abajo");
+  ok(await p.evaluate(() => document.querySelectorAll("#v-triage .abc .abc-l").length === 5 && !document.querySelector("#em-mot").open), "ABCDE con letra grande y motivos plegados");
+  await p.click("#em-mot summary"); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => ![...document.querySelectorAll("#em-mot .tile")].some((x) => /motivos/.test(x.textContent))), "grupos sin «N motivos»");
   await p.fill("#cs-search input", "asma"); await p.waitForTimeout(200);
   ok((await p.evaluate(() => document.querySelector("#cs-search li .ps-t").textContent)).startsWith("Crisis asm"), "buscador de Motivos: «asma»");
-  await p.fill("#cs-search input", ""); await p.click("[data-grp=cv]"); await p.waitForTimeout(200);
+  await p.fill("#cs-search input", ""); await p.click("#em-mot [data-grp=cv]"); await p.waitForTimeout(200);
   ok(await p.evaluate(() => /herramientas de este aparato/i.test(document.querySelector("#v-casos").innerText)), "cada aspecto trae las herramientas del aparato");
+  await p.evaluate(() => window.ARUCIP_HUBS.openCase("que")); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.querySelectorAll("#v-casos .abc").length === 5 && !!document.querySelector("#v-casos .abc-E[open] .em-cta")), "quemado: guiado por ABCDE, con el mapa para pintar en la E");
+  await p.click("#v-casos .em-cta"); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => { const v = document.getElementById("v-burn"); const vis = (id) => getComputedStyle(document.getElementById(id)).display !== "none"; return !v.hidden && v.classList.contains("solo") && vis("b-ch") && !vis("b-to"); }), "el botón abre solo el mapa de quemaduras");
+  await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
+  await p.click('#v-triage .em-qb[data-open="c-age"]'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => { const vis = (el) => el && getComputedStyle(el).display !== "none"; return !document.getElementById("v-calc").hidden && vis(document.getElementById("c-age")) && [...document.querySelectorAll("#v-calc details.card")].filter(vis).length === 1; }), "Peso estimado abre solo esa calculadora");
+  await p.click("#v-calc .solo-all"); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => [...document.querySelectorAll("#v-calc details.card")].filter((el) => getComputedStyle(el).display !== "none").length > 3), "«Ver todo» muestra todas las calculadoras");
   await p.click(".tabs [data-v=ind]"); await p.waitForTimeout(300);
   ok((await p.evaluate(() => document.querySelectorAll("#v-ind .hl").length)) > 15, "Indicaciones y cálculos con accesos");
   await p.click(".tabs [data-v=fav]"); await p.waitForTimeout(300);

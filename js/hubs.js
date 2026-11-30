@@ -75,43 +75,57 @@
   var NOTE = '<p class="hint hub-note">Apoyo a la decisión: no reemplaza el criterio clínico ni el protocolo de tu servicio. Verificá siempre las dosis en la fuente original.</p>';
   var back = '<button class="btn g back" type="button" data-hb>‹ Volver</button>';
 
-  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 250" role="img" aria-label="Triángulo de evaluación pediátrica: apariencia, esfuerzo respiratorio y circulación (color)" style="display:block;width:min(100%,340px);margin:6px auto 12px">' +
-    '<polygon points="160,44 70,196 168,166" fill="#3F2E8C"/>' +
-    '<polygon points="160,44 250,196 168,166" fill="#8CC152"/>' +
-    '<polygon points="70,196 250,196 168,166" fill="#1F93A8"/>' +
-    '<g font-family="inherit" font-weight="700" font-size="12.5" text-anchor="middle" fill="#fff">' +
-    '<rect x="8" y="10" width="112" height="24" rx="12" fill="#3F2E8C"/><text x="64" y="26.5">Apariencia</text>' +
-    '<rect x="166" y="10" width="148" height="24" rx="12" fill="#8CC152"/><text x="240" y="26.5">Esfuerzo respiratorio</text>' +
-    '<rect x="92" y="208" width="136" height="24" rx="12" fill="#1F93A8"/><text x="160" y="224.5">Circulación (color)</text></g></svg>';
-  /* ---------- TRIAGE ---------- */
+  /* 30/11 (pedido de Gonzalo): en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración». */
+  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 262" role="img" aria-label="Triángulo de evaluación pediátrica: arriba apariencia; abajo esfuerzo respiratorio y coloración" style="display:block;width:min(100%,330px);margin:4px auto 10px">' +
+    '<polygon points="160,40 104,134 160,160 216,134" fill="#3F2E8C"/>' +
+    '<polygon points="104,134 46,224 160,224 160,160" fill="#8CC152"/>' +
+    '<polygon points="216,134 274,224 160,224 160,160" fill="#1F93A8"/>' +
+    '<g font-family="inherit" font-weight="700" font-size="13" text-anchor="middle" fill="#fff">' +
+    '<rect x="102" y="6" width="116" height="26" rx="13" fill="#3F2E8C"/><text x="160" y="23.5">Apariencia</text>' +
+    '<rect x="4" y="232" width="156" height="26" rx="13" fill="#6f9f3c"/><text x="82" y="249.5">Esfuerzo respiratorio</text>' +
+    '<rect x="176" y="232" width="112" height="26" rx="13" fill="#1F93A8"/><text x="232" y="249.5">Coloración</text></g></svg>';
+  function fold(title, body, cls) { return '<details class="card fold ' + (cls || "") + '"><summary><b>' + title + "</b>" + CHEV + '</summary><div class="calc">' + body + "</div></details>"; }
+  var ABCX = { A: ["wind", "Permeable y protegida"], B: ["lungs", "Oxigenación y ventilación"], C: ["heart", "Perfusión, ritmo y presión"], D: ["brain", "Conciencia, pupilas y glucemia"], E: ["sys", "Lesiones, temperatura y entorno"] };
+  /* Letra grande y, al lado, qué es (pedido de Gonzalo 30/11). */
+  function abcRow(l, name, body, open) {
+    var x = ABCX[l] || ["clip", ""];
+    return '<details class="abc abc-' + l + '"' + (open ? " open" : "") + '><summary><span class="abc-l" aria-hidden="true">' + l + '</span><span class="abc-t"><b>' + esc(name) + '</b><em>' + esc(x[1]) + '</em></span>' + CHEV + '</summary><div class="abc-b">' + body + "</div></details>";
+  }
+  function grpTiles() {
+    return '<div class="hub-grid hub-grid-s">' + D.GROUPS.map(function (g) {
+      return '<button class="tile" type="button" data-grp="' + g.id + '"><span class="tile-i">' + svg(g.ic) + "</span><b>" + esc(g.n) + "</b></button>";
+    }).join("") + "</div>";
+  }
+  /* ---------- EMERGENCIAS Y MOTIVOS DE INGRESO ---------- */
   function renderTriage() {
     var T = D.TRIAGE, host = $("#tri-body");
     if (!host) return;
     var li = function (a) { return a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); };
-    /* 20/11 (pedido de Gonzalo): botones del ABCDE con ícono y color propios en lugar de la letra sola */
-    var ABCX = { A: ["wind", "Permeable y protegida"], B: ["lungs", "Oxigenación y ventilación"], C: ["heart", "Perfusión, ritmo y presión"], D: ["brain", "Conciencia, pupilas y glucemia"], E: ["sys", "Lesiones, temperatura y entorno"] };
-    var abc = T.abc.map(function (s) {
-      var x = ABCX[s.l] || ["clip", ""];
-      return '<details class="abc abc-' + s.l + '"><summary><span class="abc-i">' + svg(x[0]) + '</span><span class="abc-t"><small>' + s.l + '</small><b>' + esc(s.n) + '</b><em>' + esc(x[1]) + '</em></span>' + CHEV + '</summary><div class="abc-b"><ul class="hub-ul">' + li(s.pts) +
-        '</ul><div class="hl-l">' + s.t.map(link).join("") + "</div></div></details>";
-    }).join("");
+    var abc = T.abc.map(function (s) { return abcRow(s.l, s.n, '<ul class="hub-ul">' + li(s.pts) + '</ul><div class="hl-l">' + s.t.map(link).join("") + "</div>"); }).join("");
+    var quick = '<div class="em-q">' +
+      '<a class="em-qb" href="#" data-go="cards"><b>Cards</b><small>Medicación por peso</small></a>' +
+      '<a class="em-qb" href="#" ' + attrs("c:age") + '><b>Peso estimado</b><small>Por edad</small></a>' +
+      '<a class="em-qb" href="#" data-tool="pals"><b>Signos vitales</b><small>Normales por edad</small></a></div>';
     host.innerHTML =
-      '<h2>Emergencias</h2><p class="sub">Orden de trabajo ante un paciente que ingresa: evaluá con el ABC y abrí lo que necesites.</p><div class="hl-l" style="margin:6px 0 10px"><a class="hl" href="#" data-go="cards"><span class="hl-t"><b>Cards: medicación por peso</b><small>Tablas para situaciones críticas</small></span>' + CHEV + '</a><a class="hl" href="#" data-tool="pals"><span class="hl-t"><b>Signos vitales por edad (PALS)</b><small>FC, FR, presión arterial e hipotensión</small></span>' + CHEV + '</a></div>' +
+      '<h2>Emergencias y motivos de ingreso</h2><p class="sub">Llega el paciente: primera impresión, ABCDE y después orientá el diagnóstico.</p>' + quick +
       '<div class="card tri-t"><div class="calc"><h3 class="th" style="margin-top:0">' + esc(T.tri.n) + '</h3><p class="hint" style="margin-top:0">' + esc(T.tri.d) + '</p>' + TRI_SVG + '<ul class="hub-ul">' + li(T.tri.pts) + '</ul><button class="btn pri w" type="button" id="em-paro">PARO: si hay que reanimar</button><p class="hint">⚕ Pendiente de revisión médica.</p></div></div>' +
-      '<div class="card cab-n"><div class="calc"><h3 class="th" style="margin-top:0">Enfoque sistemático: paso a paso</h3><p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Estructura basada en el algoritmo de enfoque sistemático del PALS, redactada con palabras propias.</p><ol class="hub-ol">' +
-        '<li><b>Impresión inicial</b> (triángulo de arriba): apariencia, respiración y circulación, antes de tocar al paciente.</li>' +
+      '<h3 class="hub-h">Evaluación primaria: ABCDE</h3><div class="abc-w">' + abc + "</div>" +
+      '<details class="card fold em-mot" id="em-mot"><summary><b>Orientar el diagnóstico: motivos de ingreso</b><small>¿Qué aparato o sistema está alterado?</small>' + CHEV + '</summary><div class="calc"><div id="cs-search"></div>' + grpTiles() + "</div></details>" +
+      fold("Enfoque sistemático: paso a paso", '<p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Estructura basada en el algoritmo de enfoque sistemático del PALS, redactada con palabras propias.</p><ol class="hub-ol">' +
+        '<li><b>Impresión inicial</b> (triángulo de arriba): apariencia, esfuerzo respiratorio y coloración, antes de tocar al paciente.</li>' +
         '<li><b>¿No responde o necesita una intervención inmediata?</b> Sí: pedí ayuda y activá el equipo de emergencias. No: seguí con el punto 5.</li>' +
-        '<li><b>¿Respira y tiene pulso?</b> Si no respira (o solo boquea) o no tiene pulso: es un paro. Iniciá compresiones (<b>C-A-B</b>) con el botón EMERGENCIA de arriba y seguí el algoritmo de paro.</li>' +
+        '<li><b>¿Respira y tiene pulso?</b> Si no respira (o solo boquea) o no tiene pulso: es un paro. Iniciá compresiones (<b>C-A-B</b>) con el botón PARO y seguí el algoritmo de paro.</li>' +
         '<li><b>No respira pero tiene pulso:</b> abrí y mantené la vía aérea, ventilá, dá oxígeno y conectá monitor y saturómetro. Si el pulso es lento con mala perfusión a pesar de oxigenar y ventilar, tratalo como paro (compresiones).</li>' +
         '<li><b>Responde, con afectación grave de vía aérea, respiración o circulación:</b> mantené la vía aérea, ventilá y oxigená según necesite, y conectá monitor y saturómetro.</li>' +
-        '<li><b>Evaluar:</b> evaluación primaria (ABCDE, abajo), evaluación secundaria y estudios diagnósticos.</li>' +
+        '<li><b>Evaluar:</b> evaluación primaria (ABCDE), evaluación secundaria y estudios diagnósticos.</li>' +
         '<li><b>Identificar</b> el problema (respiratorio, shock, neurológico, otro) y su gravedad.</li>' +
         '<li><b>Intervenir</b> y volver a evaluar: repetí este ciclo hasta que el paciente se estabilice.</li>' +
-        '<li><b>Si en cualquier momento aparece un paro:</b> C-A-B. Tras recuperar la circulación, cuidados posparo y retomá evaluar–identificar–intervenir.</li></ol></div></div>' +
-      '<h3 class="hub-h">Evaluación primaria: ABCDE</h3><div class="abc-w">' + abc + "</div>" +
-      '<div class="card"><div class="calc"><h3 class="th" style="margin-top:0">Después de evaluar</h3><ul class="hub-ul">' + li(T.prox) + "</ul></div></div>" +
-      '<div class="card"><div class="calc"><h3 class="th" style="margin-top:0">Novedades de las guías AHA 2025 (pediatría)</h3><p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Resumen cualitativo de «Aspectos destacados de las Guías AHA 2025 para RCP y ACE», redactado con palabras propias y sin dosis.</p><ul class="hub-ul">' + li(T.nov) + "</ul></div></div>" +
-      base() + NOTE;
+        '<li><b>Si en cualquier momento aparece un paro:</b> C-A-B. Tras recuperar la circulación, cuidados posparo y retomá evaluar–identificar–intervenir.</li></ol>') +
+      fold("Después de evaluar", '<ul class="hub-ul">' + li(T.prox) + "</ul>") +
+      fold("Novedades de las guías AHA 2025 (pediatría)", '<p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Resumen cualitativo de «Aspectos destacados de las Guías AHA 2025 para RCP y ACE», redactado con palabras propias y sin dosis.</p><ul class="hub-ul">' + li(T.nov) + "</ul>") +
+      NOTE;
+    var sh = $("#cs-search");
+    if (sh && window.ARUCIP_SEARCH) window.ARUCIP_SEARCH.mount(sh, { scope: "motivos", placeholder: "Buscar signo, síntoma, aparato o motivo" });
   }
 
   /* ---------- SISTEMAS ---------- */
@@ -142,30 +156,67 @@
     var sid = (D.SYSMAP || {})[gid], s = D.SYS.filter(function (x) { return x.id === sid; })[0];
     return s && s.t && s.t.length ? '<h3 class="hub-h">Herramientas de este aparato</h3>' + sections(s.t).replace(/<h3 class="hub-h">/g, '<h4 class="hub-h2">').replace(/<\/h3>/g, "</h4>") : "";
   }
+
+  /* 30/11 (pedido de Gonzalo): cada motivo se recorre con el ABCDE. Los puntos de recepción que ya traen la letra («A: …») van
+     a esa letra; el resto se ordena por palabras clave (orden automático, sin texto nuevo: a revisar caso por caso), y las
+     herramientas del motivo se reparten por letra. */
+  var KW = {
+    A: /v[ií]a a[eé]rea|intub|estridor|aspiraci[oó]n de secreciones|traque|cervical|inhalaci/i,
+    B: /ox[ií]geno|satO|saturaci|ventil|respirat|sibil|neumot|derrame|\bFR\b|alto flujo|VNI|apnea|broncosp/i,
+    C: /acceso|intra[oó]se|fluido|expansi|shock|hemodin|perfusi|\bTA\b|presi[oó]n arterial|sangr|transfus|hemoderiv|vasoact|inotr|lactato|diuresis|arritm|ECG|pulso/i,
+    D: /glasgow|AVDN|concien|sensorio|pupil|convuls|glucemia|neurol|analges|sedaci|dolor|hipertensi[oó]n endocraneana/i,
+    E: /temperatura|hipoterm|hiperterm|fiebre|desvest|ropa|joyas|piel|lesi[oó]n|quemad|maltrato|exposici|ap[oó]sito/i
+  };
+  var TL = { A: ["k:intub", "k:extub", "t:sri", "p:2", "t:anaf"], B: ["t:asma", "t:dro", "t:pards", "t:peep", "p:1", "k:pleur", "t:irab", "k:recl", "k:no", "t:vchg", "t:vafo", "t:pivt"],
+    C: ["k:vasc", "t:qps4", "t:hemo", "c:inf", "p:3", "t:lact", "t:transf", "t:hemoder", "t:phoenix", "t:essr", "t:vis", "t:ccv", "t:ccvs", "b:fl", "t:rcp", "t:hta", "c:elec", "c:hk"],
+    D: ["t:gcs", "t:stat", "c:hg", "t:tec", "t:analgo", "t:fss", "c:sed", "t:bnm", "t:cad", "c:endo", "t:gluc"],
+    E: ["p:5", "b:pa", "b:ch", "b:to", "b:nb", "b:sc", "b:in"] };
+  function letterOf(txt) {
+    var m = /^([ABCDE])\s*[:·-]\s*/.exec(txt); if (m) { var r = txt.slice(m[0].length); return [m[1], r.charAt(0).toUpperCase() + r.slice(1)]; }
+    if (/^(Pase|Registr|Comunic|Avis|Llam|Ped[ií]|Asign)/i.test(txt)) return [null, txt];
+    for (var L in KW) if (KW[L].test(txt)) return [L, txt];
+    return [null, txt];
+  }
+  function caseView(c, g0) {
+    var rec = c.rec || g0.rec || [], by = { A: [], B: [], C: [], D: [], E: [] }, pre = [];
+    rec.forEach(function (x) { var r = letterOf(x); if (r[0]) by[r[0]].push(r[1]); else pre.push(r[1]); });
+    var tools = uniq(c.t || []), used = {}, tby = {};
+    "ABCDE".split("").forEach(function (L) { tby[L] = tools.filter(function (r) { return TL[L].indexOf(r) >= 0; }); tby[L].forEach(function (r) { used[r] = 1; }); });
+    var rest = tools.filter(function (r) { return !used[r] && D.BASE.indexOf(r) < 0; });
+    var li = function (a) { return a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); };
+    var gen = {}; D.TRIAGE.abc.forEach(function (s) { gen[s.l] = s; });
+    var rows = "ABCDE".split("").map(function (L) {
+      var body = "";
+      if (L === "E" && tools.indexOf("b:ch") >= 0) body += '<a class="em-cta" href="#" ' + attrs("b:ch") + '><b>🖌 Pintar las quemaduras en el mapa</b><small>Calcula la superficie quemada por edad (Lund-Browder)</small></a>';
+      if (by[L].length) body += '<ul class="hub-ul">' + li(by[L]) + "</ul>";
+      else body += '<p class="hint abc-gen">Evaluación general:</p><ul class="hub-ul abc-gen">' + li(gen[L].pts.slice(0, 2)) + "</ul>";
+      if (tby[L].length) body += '<div class="hl-l">' + tby[L].filter(function (r) { return !(L === "E" && r === "b:ch"); }).map(link).join("") + "</div>";
+      return abcRow(L, gen[L].n, body, by[L].length > 0 || (L === "E" && tools.indexOf("b:ch") >= 0));
+    }).join("");
+    return back + '<p class="hub-badge">' + c.g.map(function (i) { return esc(gname(i).n); }).join(" · ") + "</p><h2>" + esc(c.n) + "</h2>" +
+      (pre.length ? '<div class="card"><div class="calc"><h3 class="th" style="margin-top:0">Al recibirlo</h3><ul class="hub-ul">' + li(pre) + "</ul></div></div>" : "") +
+      '<button class="btn pri w em-paro2" type="button" data-paro>PARO: si hay que reanimar</button>' +
+      '<h3 class="hub-h">ABCDE en este cuadro</h3><div class="abc-w">' + rows + "</div>" +
+      (rest.length ? fold("Más herramientas para este cuadro", sections(rest)) : "") +
+      '<p class="hint">⚕ Orden por letra pendiente de revisión médica.</p>' + NOTE;
+  }
   function renderCasos() {
     var v = $("#v-casos"), html;
     if (cs.c) {
       var c = D.CASES.filter(function (x) { return x.id === cs.c; })[0], g0 = gname(c.g[0]);
-      var rec = c.rec || g0.rec;
-      html = back + '<p class="hub-badge">' + c.g.map(function (i) { return esc(gname(i).n); }).join(" · ") + "</p><h2>" + esc(c.n) + "</h2>" +
-        '<h3 class="hub-h">Al recibirlo</h3><div class="card"><div class="calc"><ol class="hub-ol">' + rec.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol></div></div>" +
-        sections(c.t.filter(function (r) { return D.BASE.indexOf(r) < 0; })) + base() + NOTE; /* lo que ya está en «Siempre a mano» no se repite arriba */
+      html = caseView(c, g0);
     } else if (cs.g) {
       var g = gname(cs.g);
-      html = back + '<div class="hub-hd"><span class="tile-i">' + svg(g.ic) + "</span><h2>" + esc(g.n) + '</h2></div><p class="sub">' + esc(g.d) + '</p><h3 class="hub-h">Motivos de ingreso</h3><div class="cr-l">' + casesOf(g.id).map(caseRow).join("") + "</div>" + sysTools(g.id) + NOTE;
+      html = back + '<div class="hub-hd"><span class="tile-i">' + svg(g.ic) + "</span><h2>" + esc(g.n) + '</h2></div><h3 class="hub-h">Motivos de ingreso</h3><div class="cr-l">' + casesOf(g.id).map(caseRow).join("") + "</div>" + sysTools(g.id) + NOTE;
     } else if (cs.s) {
       var ids = (D.SYMP || {})[cs.s] || [];
       html = back + '<p class="hub-badge">Signo o síntoma</p><h2>' + esc(cs.s) + '</h2><p class="sub">Motivos de ingreso que pueden presentarse con este signo o síntoma. Orientativo: no reemplaza el criterio clínico.</p><div class="cr-l">' +
         D.CASES.filter(function (c) { return ids.indexOf(c.id) >= 0; }).map(caseRow).join("") + "</div>" + NOTE;
     } else {
-      html = '<h2>Motivos de ingreso</h2><p class="sub">Motivos de ingreso a terapia intensiva pediátrica, por aspecto. Buscá por aparato, signo, síntoma o motivo.</p>' +
-        '<div id="cs-search"></div>' +
-        '<h3 class="hub-h">Por aspecto o aparato</h3><div class="hub-grid">' + D.GROUPS.map(function (g) {
-          return '<button class="tile" type="button" data-grp="' + g.id + '"><span class="tile-i">' + svg(g.ic) + "</span><b>" + esc(g.n) + "</b><small>" + casesOf(g.id).length + " motivos · " + esc(g.d) + "</small></button>";
-        }).join("") + "</div>" + NOTE; /* 20/11: sin «Otros recursos» (pedido de Gonzalo); siguen en Indicaciones y cálculos */
+      html = '<h2>Motivos de ingreso</h2><div id="cs-search2"></div>' + grpTiles() + NOTE; /* 20/11: sin «Otros recursos» (pedido de Gonzalo); siguen en Indicaciones y cálculos */
     }
     v.innerHTML = html;
-    var sh = $("#cs-search");
+    var sh = v.querySelector("#cs-search2");
     if (sh && window.ARUCIP_SEARCH) window.ARUCIP_SEARCH.mount(sh, { scope: "motivos", placeholder: "Buscar signo, síntoma, aparato o motivo" });
     scrollTo(0, 0);
   }
@@ -176,14 +227,15 @@
     if (!t.closest) return;
     var b;
     if ((b = t.closest("[data-sys]"))) { sysState = b.dataset.sys; renderSys(); return; }
+    if ((b = t.closest("[data-grp]")) && b.closest("#v-triage")) { cs = { g: b.dataset.grp, c: null, s: null, q: "" }; if (window.ARUCIP_GO) window.ARUCIP_GO("casos"); renderCasos(); return; }
     if ((b = t.closest("[data-grp]"))) { cs.g = b.dataset.grp; renderCasos(); return; }
     if ((b = t.closest("[data-case]"))) { cs.c = b.dataset.case; renderCasos(); return; }
-    if ((b = t.closest("[data-hbm]"))) { var tb = document.querySelector('.tabs button[data-v="casos"]'); if (tb) tb.click(); return; }
+    if ((b = t.closest("[data-hbm]"))) { goTab("triage"); return; }
     if ((b = t.closest("[data-hb]"))) {
       if (b.closest("#v-sys")) { sysState = null; renderSys(); }
-      else if (cs.c && !cs.q) { cs.c = null; renderCasos(); }
-      else if (cs.c) { cs.c = null; renderCasos(); }
-      else { cs.g = null; cs.s = null; renderCasos(); }
+      else if (cs.c && cs.g) { cs.c = null; renderCasos(); }
+      else if (cs.c) { cs = { g: null, c: null, s: null, q: "" }; renderCasos(); goTab("triage"); }
+      else { cs.g = null; cs.s = null; renderCasos(); goTab("triage"); var mo = $("#em-mot"); if (mo) { mo.open = true; requestAnimationFrame(function () { mo.scrollIntoView({ block: "start" }); }); } }
       return;
     }
     if ((b = t.closest(".tabs button"))) {
@@ -194,7 +246,7 @@
   });
   /* PARO desde Emergencias */
   document.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest("#em-paro")) { var p = document.getElementById("paro"); if (p) p.click(); }
+    if (e.target.closest && e.target.closest("#em-paro,[data-paro]")) { var p = document.getElementById("paro"); if (p) p.click(); }
   });
 
   /* ---------- INDICACIONES Y CÁLCULOS (día a día) ---------- */
@@ -209,7 +261,7 @@
   }
 
   /* ---------- API para el buscador ---------- */
-  function goTab(v) { var tb = document.querySelector('.tabs button[data-v="' + v + '"]'); if (tb) tb.click(); }
+  function goTab(v) { var tb = document.querySelector('.tabs button[data-v="' + v + '"]'); if (tb) tb.click(); else if (window.ARUCIP_GO) window.ARUCIP_GO(v); }
   window.ARUCIP_HUBS = {
     openCase: function (id) { goTab("casos"); cs = { g: null, c: id, s: null, q: "" }; renderCasos(); },
     openGroup: function (id) { goTab("casos"); cs = { g: id, c: null, s: null, q: "" }; renderCasos(); },

@@ -1,3 +1,10 @@
+## Pedido de Gonzalo 30/11 (en curso)
+- [x] Botón 1 «Emergencias y motivos de ingreso» (ver CHANGELOG 30/11).
+- [ ] Motivos: escribir para cada caso un campo `abc:{A:[…],B:[…],…}` propio (hoy el orden por letra es automático por palabras clave). Empezar por los `top:1`. ⚕ Sin dosis; revisión de Gonzalo.
+- [ ] Posoperatorio: revisar qué cirugías están y que cada una abra su ABCDE adaptado.
+- [ ] Renal: ver si falta «Deshidratación grave» con reanimación con líquidos.
+- [ ] Indicaciones y cálculos (Gonzalo lo está definiendo): separar «Cálculos» y «Actividad diaria» (indicaciones del día). Paciente nuevo / en seguimiento. Todo en desplegables tipo checklist (Cuidados generales, Gases y respirador, Inotrópicos y vasoactivos…). Gases: cargar pH, pO₂, pCO₂, HCO₃, EB, Na, Cl, albúmina en orden y que nombre el trastorno (ej. acidosis metabólica hiperclorémica con acidemia). Respirador: ayudar a armar el setting. Vasoactivos: elegir la droga de una lista y usar la calculadora que ya existe, sin escribir a mano. La documentación del paciente, al final y simple. No implementar hasta que Gonzalo cierre la idea.
+
 ARUCIP · PENDIENTES Y PLAN DE TRABAJO
 Lista original del 6/11/2026 (v0.53) · estados revisados el 11/11/2026 (v0.61). Lo más nuevo está en «ACTUALIZACIÓN», acá abajo.
 

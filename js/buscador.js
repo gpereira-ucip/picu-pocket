@@ -46,7 +46,7 @@
      ["Signos vitales por edad (PALS)", "Emergencias", "", "pals signos vitales frecuencia cardiaca respiratoria presion arterial hipotension", function () { var a = document.querySelector('[data-tool="pals"]'); if (a) a.click(); }],
      ["Cards: medicación por peso", "Emergencias", "", "cards tarjetas medicacion peso dosis", function () { if (window.ARUCIP_GO) window.ARUCIP_GO("cards"); }],
      ["Indicaciones y cálculos", "Sección", "día a día", "balance balances hidrico indicaciones diarias estudios complementarios periodicidad laboratorio que pedir cuando calculos nutricion infusiones", tab("ind")],
-     ["Motivos de ingreso", "Sección", "por aspecto", "ingreso casos motivos aparatos sistemas", tab("casos")],
+     ["Motivos de ingreso", "Sección", "por aspecto", "ingreso casos motivos aparatos sistemas", function () { tab("triage")(); var m = document.getElementById("em-mot"); if (m) { m.open = true; requestAnimationFrame(function () { m.scrollIntoView({ block: "start" }); }); } }],
      ["Favoritos", "Sección", "uso frecuente", "favoritos fijados uso frecuente recientes", tab("fav")],
      ["Autocuidado", "Más", "", "burnout bienestar mindfulness salud violencia laboral", cat("Autocuidado")],
      ["Calidad y seguridad", "Más", "", "calidad seguridad paciente normas eventos adversos reporte", cat("Seguridad y Calidad")],

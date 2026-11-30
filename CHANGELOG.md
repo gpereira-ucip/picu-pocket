@@ -3,6 +3,17 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 30/11/2026 · Emergencias y motivos de ingreso en un solo botón (pedido de Gonzalo)
+- Botonera de 4: Emergencias y motivos · Indicaciones y cálculos · Favoritos · Más. La portada también.
+- Triángulo de evaluación pediátrica: en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración» (ya no «Circulación»).
+- Letras ABCDE con la letra grande y al lado qué es.
+- Plegables: Motivos de ingreso («Orientar el diagnóstico»), Enfoque sistemático, Después de evaluar y Novedades AHA 2025.
+- Accesos rápidos: Cards, Peso estimado (abre solo esa calculadora, con «Ver todo») y Signos vitales. Sin Pase de guardia ni Checklist.
+- Grupos con nombres cortos y sin «N motivos»: Alteración respiratoria, Infectológico y sepsis, Trauma y quemados, CAD y otras alteraciones endocrinas o metabólicas.
+- Cada motivo se recorre con el ABCDE: los puntos de recepción y las herramientas se ordenan por letra (los que traen «A:», «B:»… van a su letra; el resto por palabras clave, ⚕ a revisar). Botón PARO en cada motivo.
+- Quemados: en la E, botón «Pintar las quemaduras en el mapa» que abre solo el mapa (Lund-Browder).
+- Abrir una herramienta desde Emergencias o desde un motivo muestra solo esa tarjeta (Calculadoras, Checklists, POCUS, Quemados), con «Ver todo».
+
 ## Sin versión · 25/11/2026
 - «Acerca de esta versión»: queda un solo título «Equipo», con cada persona y su rol (se sacó la lista repetida de arriba).
 - La versión muestra la fecha de actualización al lado, por ejemplo «0.61 (25 de noviembre de 2026)», en Más y en Novedades. tools/build_html.py la pone al día sola en cada build.

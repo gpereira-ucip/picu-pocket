@@ -73,3 +73,29 @@
 .ps-r mark{background:color-mix(in srgb,#D9A441 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .ps-no{color:var(--mut);cursor:default!important;font-size:.9rem}
 #cs-search{margin:0 0 4px}
+/* 30/11 (pedido de Gonzalo): letra grande y al lado qué es; plegables; accesos rápidos; motivos desplegables */
+.abc-l{flex:none;display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;font:800 1.7rem/1 var(--sans);color:#fff;background:var(--k);box-shadow:0 4px 12px -6px var(--k)}
+.abc-t b{font:700 1.08rem var(--sans)}
+.abc-gen{opacity:.8}.hint.abc-gen{margin:0 0 4px}
+.em-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.em-qb{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surf);text-decoration:none;color:inherit;line-height:1.15}
+.em-qb b{font:700 .92rem var(--sans)}.em-qb small{font-size:.74rem;color:var(--mut)}
+.em-qb:active{transform:scale(.98)}
+details.fold{padding:0}
+details.fold>summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary b{flex:1;font:650 1rem var(--sans)}
+details.fold>summary small{flex-basis:100%;order:3;color:var(--mut);font-size:.8rem;margin-top:-6px}
+details.fold>summary .hl-c{transition:transform .2s}
+details.fold[open]>summary .hl-c{transform:rotate(90deg)}
+details.fold>.calc{padding-top:0}
+.em-mot{border:1.5px solid color-mix(in srgb,var(--acc,#2A7F8E) 40%,var(--line))}
+.hub-grid-s .tile{min-height:0;padding:12px}
+.hub-grid-s .tile b{font-size:.92rem;line-height:1.2}
+.em-cta{display:flex;flex-direction:column;gap:2px;margin:4px 0 12px;padding:14px 16px;border-radius:14px;background:#C0503A;color:#fff;text-decoration:none;box-shadow:0 6px 16px -8px #C0503A}
+.em-cta b{font:700 1rem var(--sans)}.em-cta small{opacity:.9;font-size:.8rem}
+.em-paro2{margin:6px 0 4px}
+/* Abrir una sola herramienta desde Emergencias: se ve solo esa tarjeta, con «Ver todo» */
+.view.solo details.card:not(.solo-on):not(:has(.solo-on)){display:none}
+.view.solo :is(h2,h3.hub-h,p.sub,.gs,#tl-search):not(.solo-on *){display:none}
+.solo-all{display:block;margin:0 0 10px}
