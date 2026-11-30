@@ -30,7 +30,7 @@ const scan = (txt, base) => {
   }
 };
 scan(html, "");
-fs.readdirSync(path.join(ROOT, "css")).forEach((f) => scan(read("css/" + f), "css"));
+fs.readdirSync(path.join(ROOT, "css")).filter((f) => f.endsWith(".css")).forEach((f) => scan(read("css/" + f), "css"));
 fs.readdirSync(path.join(ROOT, "js")).filter((f) => f.endsWith(".js")).forEach((f) => scan(read("js/" + f), ""));
 fs.readdirSync(path.join(ROOT, "js/datos")).forEach((f) => refs.add("js/datos/" + f)); /* solo datos: deben estar todos en ASSETS */
 const man = JSON.parse(read("manifest.webmanifest"));
