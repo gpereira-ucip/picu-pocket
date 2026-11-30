@@ -99,3 +99,10 @@ details.fold>.calc{padding-top:0}
 .view.solo details.card:not(.solo-on):not(:has(.solo-on)){display:none}
 .view.solo :is(h2,h3.hub-h,p.sub,.gs,#tl-search):not(.solo-on *){display:none}
 .solo-all{display:block;margin:0 0 10px}
+.abc-k{color:var(--k);font-weight:800;margin-right:1px}
+.tri-cmb{width:100%;border-collapse:collapse;font-size:.86rem;margin:8px 0 10px}
+.tri-cmb th{text-align:left;font:700 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
+.tri-cmb td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.tri-cmb td:first-child{font-weight:600;width:46%}
+.tri-cmb tr.tri-x td{color:#B23A2A;font-weight:700}
+.tri-paro{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#C0503A 10%,var(--surf));font-size:.9rem;line-height:1.35}

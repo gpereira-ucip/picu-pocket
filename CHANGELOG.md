@@ -6,7 +6,8 @@ Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ## 30/11/2026 · Emergencias y motivos de ingreso en un solo botón (pedido de Gonzalo)
 - Botonera de 4: Emergencias y motivos · Indicaciones y cálculos · Favoritos · Más. La portada también.
 - Triángulo de evaluación pediátrica: en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración» (ya no «Circulación»).
-- Letras ABCDE con la letra grande y al lado qué es.
+- Letras ABCDE: vuelve el dibujo y queda «A · Vía aérea» en una línea (corrección de Gonzalo).
+- Triángulo redibujado (Apariencia arriba) y tabla de combinaciones: qué orienta cada lado alterado y cuándo reanimar (botón PARO). ⚕ Pendiente de revisión médica.
 - Plegables: Motivos de ingreso («Orientar el diagnóstico»), Enfoque sistemático, Después de evaluar y Novedades AHA 2025.
 - Accesos rápidos: Cards, Peso estimado (abre solo esa calculadora, con «Ver todo») y Signos vitales. Sin Pase de guardia ni Checklist.
 - Grupos con nombres cortos y sin «N motivos»: Alteración respiratoria, Infectológico y sepsis, Trauma y quemados, CAD y otras alteraciones endocrinas o metabólicas.

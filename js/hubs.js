@@ -76,20 +76,33 @@
   var back = '<button class="btn g back" type="button" data-hb>‹ Volver</button>';
 
   /* 30/11 (pedido de Gonzalo): en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración». */
-  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 262" role="img" aria-label="Triángulo de evaluación pediátrica: arriba apariencia; abajo esfuerzo respiratorio y coloración" style="display:block;width:min(100%,330px);margin:4px auto 10px">' +
-    '<polygon points="160,40 104,134 160,160 216,134" fill="#3F2E8C"/>' +
-    '<polygon points="104,134 46,224 160,224 160,160" fill="#8CC152"/>' +
-    '<polygon points="216,134 274,224 160,224 160,160" fill="#1F93A8"/>' +
-    '<g font-family="inherit" font-weight="700" font-size="13" text-anchor="middle" fill="#fff">' +
-    '<rect x="102" y="6" width="116" height="26" rx="13" fill="#3F2E8C"/><text x="160" y="23.5">Apariencia</text>' +
-    '<rect x="4" y="232" width="156" height="26" rx="13" fill="#6f9f3c"/><text x="82" y="249.5">Esfuerzo respiratorio</text>' +
-    '<rect x="176" y="232" width="112" height="26" rx="13" fill="#1F93A8"/><text x="232" y="249.5">Coloración</text></g></svg>';
+  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 236" role="img" aria-label="Triángulo de evaluación pediátrica: arriba apariencia; abajo esfuerzo respiratorio y coloración" style="display:block;width:min(100%,340px);margin:6px auto 12px">' +
+    '<defs><linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5341A8"/><stop offset="1" stop-color="#3F2E8C"/></linearGradient>' +
+    '<linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BCB62"/><stop offset="1" stop-color="#7DB443"/></linearGradient>' +
+    '<linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BA6BC"/><stop offset="1" stop-color="#1A8297"/></linearGradient></defs>' +
+    '<g stroke="#fff" stroke-width="6" stroke-linejoin="round">' +
+    '<polygon points="160,8 96,118 160,152 224,118" fill="url(#tg1)"/>' +
+    '<polygon points="96,118 26,228 160,228 160,152" fill="url(#tg2)"/>' +
+    '<polygon points="224,118 294,228 160,228 160,152" fill="url(#tg3)"/></g>' +
+    '<g font-family="inherit" font-weight="700" text-anchor="middle" fill="#fff">' +
+    '<text x="160" y="104" font-size="14">Apariencia</text>' +
+    '<text x="108" y="196" font-size="12.5">Esfuerzo</text><text x="108" y="212" font-size="12.5">respiratorio</text>' +
+    '<text x="212" y="204" font-size="13">Coloración</text></g></svg>';
+  /* 30/11: qué indica cada combinación del triángulo (TEP, AAP/PEPP), con palabras propias. ⚕ Pendiente de revisión médica. */
+  var TRI_COMB = '<table class="tri-cmb"><thead><tr><th>Alterado</th><th>Orienta a</th></tr></thead><tbody>' +
+    '<tr><td>Solo apariencia</td><td>Disfunción neurológica o sistémica</td></tr>' +
+    '<tr><td>Solo esfuerzo respiratorio</td><td>Dificultad respiratoria</td></tr>' +
+    '<tr><td>Esfuerzo respiratorio + apariencia</td><td>Falla respiratoria</td></tr>' +
+    '<tr><td>Solo coloración</td><td>Shock compensado</td></tr>' +
+    '<tr><td>Coloración + apariencia</td><td>Shock descompensado</td></tr>' +
+    '<tr class="tri-x"><td>Los tres lados</td><td>Falla cardiopulmonar: actuá ya y pedí ayuda</td></tr></tbody></table>' +
+    '<p class="tri-paro"><b>Reanimar (botón PARO):</b> no responde y no respira o solo boquea, o no tiene pulso. Pulso &lt; 60 lpm con mala perfusión pese a oxigenar y ventilar: también compresiones.</p>';
   function fold(title, body, cls) { return '<details class="card fold ' + (cls || "") + '"><summary><b>' + title + "</b>" + CHEV + '</summary><div class="calc">' + body + "</div></details>"; }
   var ABCX = { A: ["wind", "Permeable y protegida"], B: ["lungs", "Oxigenación y ventilación"], C: ["heart", "Perfusión, ritmo y presión"], D: ["brain", "Conciencia, pupilas y glucemia"], E: ["sys", "Lesiones, temperatura y entorno"] };
   /* Letra grande y, al lado, qué es (pedido de Gonzalo 30/11). */
   function abcRow(l, name, body, open) {
     var x = ABCX[l] || ["clip", ""];
-    return '<details class="abc abc-' + l + '"' + (open ? " open" : "") + '><summary><span class="abc-l" aria-hidden="true">' + l + '</span><span class="abc-t"><b>' + esc(name) + '</b><em>' + esc(x[1]) + '</em></span>' + CHEV + '</summary><div class="abc-b">' + body + "</div></details>";
+    return '<details class="abc abc-' + l + '"' + (open ? " open" : "") + '><summary><span class="abc-i">' + svg(x[0]) + '</span><span class="abc-t"><b><span class="abc-k">' + l + '</span> · ' + esc(name) + '</b><em>' + esc(x[1]) + '</em></span>' + CHEV + '</summary><div class="abc-b">' + body + "</div></details>";
   }
   function grpTiles() {
     return '<div class="hub-grid hub-grid-s">' + D.GROUPS.map(function (g) {
@@ -108,7 +121,7 @@
       '<a class="em-qb" href="#" data-tool="pals"><b>Signos vitales</b><small>Normales por edad</small></a></div>';
     host.innerHTML =
       '<h2>Emergencias y motivos de ingreso</h2><p class="sub">Llega el paciente: primera impresión, ABCDE y después orientá el diagnóstico.</p>' + quick +
-      '<div class="card tri-t"><div class="calc"><h3 class="th" style="margin-top:0">' + esc(T.tri.n) + '</h3><p class="hint" style="margin-top:0">' + esc(T.tri.d) + '</p>' + TRI_SVG + '<ul class="hub-ul">' + li(T.tri.pts) + '</ul><button class="btn pri w" type="button" id="em-paro">PARO: si hay que reanimar</button><p class="hint">⚕ Pendiente de revisión médica.</p></div></div>' +
+      '<div class="card tri-t"><div class="calc"><h3 class="th" style="margin-top:0">' + esc(T.tri.n) + '</h3><p class="hint" style="margin-top:0">' + esc(T.tri.d) + '</p>' + TRI_SVG + '<ul class="hub-ul">' + li(T.tri.pts.slice(0, 3)) + '</ul>' + TRI_COMB + '<button class="btn pri w" type="button" id="em-paro">PARO: si hay que reanimar</button><p class="hint">⚕ Pendiente de revisión médica.</p></div></div>' +
       '<h3 class="hub-h">Evaluación primaria: ABCDE</h3><div class="abc-w">' + abc + "</div>" +
       '<details class="card fold em-mot" id="em-mot"><summary><b>Orientar el diagnóstico: motivos de ingreso</b><small>¿Qué aparato o sistema está alterado?</small>' + CHEV + '</summary><div class="calc"><div id="cs-search"></div>' + grpTiles() + "</div></details>" +
       fold("Enfoque sistemático: paso a paso", '<p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Estructura basada en el algoritmo de enfoque sistemático del PALS, redactada con palabras propias.</p><ol class="hub-ol">' +
