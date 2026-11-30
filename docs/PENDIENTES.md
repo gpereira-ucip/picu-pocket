@@ -4,6 +4,11 @@
 - [ ] Posoperatorio: revisar qué cirugías están y que cada una abra su ABCDE adaptado.
 - [ ] Renal: ver si falta «Deshidratación grave» con reanimación con líquidos.
 - [ ] Indicaciones y cálculos (Gonzalo lo está definiendo): separar «Cálculos» y «Actividad diaria» (indicaciones del día). Paciente nuevo / en seguimiento. Todo en desplegables tipo checklist (Cuidados generales, Gases y respirador, Inotrópicos y vasoactivos…). Gases: cargar pH, pO₂, pCO₂, HCO₃, EB, Na, Cl, albúmina en orden y que nombre el trastorno (ej. acidosis metabólica hiperclorémica con acidemia). Respirador: ayudar a armar el setting. Vasoactivos: elegir la droga de una lista y usar la calculadora que ya existe, sin escribir a mano. La documentación del paciente, al final y simple. No implementar hasta que Gonzalo cierre la idea.
+  - Analgosedación: no decir «droga» (en todo caso «fármaco»); llevar directo a las calculadoras de analgosedación con el peso del paciente ya cargado.
+  - Antibióticos: no un campo «antibiótico, dosis, intervalo» para escribir a mano; que ayude de verdad.
+  - Líquidos y balance: sumar solo el volumen (ml y ml/kg) de inotrópicos, analgosedación, antibióticos, etc. ya cargados; plan de hidratación parenteral con basales; hidratación con leche (fórmulas lácteas); ritmo diurético esperado para balance neutro y egresos.
+  - La «Hoja de indicaciones» actual no ayuda: rehacerla para que acompañe y calcule.
+  - Tercer botón: «Cálculos» (calculadoras), fácil de encontrar, con el peso del paciente fijado para todas; evaluar sumar una calculadora científica simple.
 
 ARUCIP · PENDIENTES Y PLAN DE TRABAJO
 Lista original del 6/11/2026 (v0.53) · estados revisados el 11/11/2026 (v0.61). Lo más nuevo está en «ACTUALIZACIÓN», acá abajo.
