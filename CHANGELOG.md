@@ -6,7 +6,8 @@ Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ## 01/12/2026 · Correcciones de Gonzalo a Emergencias
 - Triángulo con el estilo anterior (colores del PALS, etiquetas afuera): la punta es solo Apariencia; abajo Esfuerzo respiratorio y Coloración.
 - Cada lado del triángulo es desplegable con su explicación (tono, interacción, consuelo, mirada, llanto o voz; ruidos, posturas, tiraje, aleteo; palidez, piel moteada, cianosis).
-- En lugar de la tabla de combinaciones: «¿A dónde va el paciente?» (puede esperar · atención inmediata · sala de reanimación) y «¿ABCDE o masaje cardíaco?». ⚕ Pendiente de revisión médica.
+- En lugar de la tabla de combinaciones: «¿A dónde va el paciente?» (estable: puede esperar · inestable: atención inmediata en box · crítico: sala de reanimación) y «¿ABCDE o masaje cardíaco?», chequeado con fuentes: SEUP, Protocolos de Urgencias de Pediatría 4.ª ed. 2024, caps. 1 (Triaje) y 2 (Estabilización inicial, TEP, ABCDE); AHA 2025, algoritmos PALS de bradicardia con pulso y BLS pediátrico. ⚕ Pendiente de revisión médica.
+- Quemado: la F es «Fluid resuscitation» (ABC of burns, BMJ 2004; ABLS, American Burn Association). La familia va aparte, con su fuente (TNCC, ENA: «F = signos vitales completos y presencia de la familia»).
 - Letras: B · Buena ventilación, D · Déficit neurológico (con dolor), E · Exposición y entorno.
 - Trauma y quemados: los quemados van primero, en su propio bloque.
 - Quemado guiado por ABCDEF: la C solo accesos y hemodinamia clínica (sin la reanimación del quemado); la D con pupilas, Glasgow y dolor; en la E aparecen directo los datos del paciente y el mapa para pintar; la F es fluidoterapia (Parkland o Galveston y basales) y familia. ⚕ Pendiente de revisión médica.

@@ -88,16 +88,24 @@
     '<rect x="104" y="10" width="112" height="24" rx="12" fill="#3F2E8C"/><text x="160" y="26.5">Apariencia</text>' +
     '<rect x="8" y="208" width="148" height="24" rx="12" fill="#8CC152"/><text x="82" y="224.5">Esfuerzo respiratorio</text>' +
     '<rect x="176" y="208" width="112" height="24" rx="12" fill="#1F93A8"/><text x="232" y="224.5">Coloración</text></g></svg>';
-  /* 01/12: según el triángulo, a dónde va el paciente (triage) y cuándo ABCDE o masaje. ⚕ Pendiente de revisión médica. */
+  /* 01/12 (pedido de Gonzalo, chequeado con fuentes):
+     - Estable / inestable y diagnóstico fisiopatológico por lados: SEUP, Protocolos de Urgencias de Pediatría 4.ª ed. 2024,
+       cap. 2 «Aproximación y estabilización inicial. TEP. ABCDE» (Fernández Arribas JL), tabla 2-1 y actuaciones iniciales.
+     - Destino: SEUP 4.ª ed. 2024, cap. 1 «Triaje» (Fernández Landaluce A), figura 1: fallo cardiorrespiratorio y shock
+       descompensado → paciente crítico, sala de estabilización (nivel I-II); el resto con TEP anormal → box (nivel II-III).
+     - Masaje: SEUP cap. 2 (sin pulso central → RCP) y AHA 2025, algoritmo PALS de bradicardia con pulso y BLS pediátrico
+       (FC < 60 con mala perfusión pese a oxigenar y ventilar → compresiones). Redactado con palabras propias. ⚕ */
   var TRI_TRIAGE = '<h3 class="th tri-h">¿A dónde va el paciente?</h3><div class="tri-lv">' +
-    '<div class="tlv tlv-v"><b>Puede esperar</b><span>Los tres lados normales. Seguí con el triage habitual y reevaluá.</span></div>' +
-    '<div class="tlv tlv-a"><b>Atención inmediata</b><span>Un lado alterado. No espera: evaluá ya con el ABCDE.</span></div>' +
-    '<div class="tlv tlv-r"><b>Sala de reanimación (shock room)</b><span>Dos o tres lados alterados. Al shock room con el equipo: ABCDE inmediato.</span></div></div>' +
+    '<div class="tlv tlv-v"><b>Estable: puede esperar</b><span>Los tres lados normales. Seguí con la anamnesis y el triage habitual (la prioridad la definen el motivo, las constantes y el dolor).</span></div>' +
+    '<div class="tlv tlv-a"><b>Inestable: atención inmediata en box</b><span>Uno o más lados alterados. Dificultad respiratoria (respiratorio), disfunción del SNC (apariencia), shock compensado (coloración) o insuficiencia respiratoria (respiratorio + apariencia).</span></div>' +
+    '<div class="tlv tlv-r"><b>Crítico: sala de reanimación (shock room)</b><span>Shock descompensado (coloración + apariencia) o insuficiencia cardiorrespiratoria (los tres lados).</span></div></div>' +
+    '<p class="tri-note"><b>Todo paciente inestable:</b> oxígeno al 100 % con máscara con reservorio, monitor (FC, FR, SatO₂, TA), glucemia si la apariencia está alterada y acceso venoso; después ABCDE.</p>' +
     '<h3 class="th tri-h">¿ABCDE o masaje cardíaco?</h3><ol class="tri-dec">' +
     '<li><b>¿Responde y respira?</b> Sí: seguí con el <b>ABCDE</b>.</li>' +
     '<li><b>No responde y no respira o solo boquea:</b> pedí ayuda y buscá el pulso central (no más de 10 segundos).</li>' +
-    '<li><b>Sin pulso, o FC &lt; 60 lpm con mala perfusión pese a oxigenar y ventilar:</b> empezá el <b>masaje cardíaco</b> (C-A-B) con el botón PARO.</li>' +
-    '<li><b>Tiene pulso pero no respira:</b> abrí la vía aérea y ventilá; reevaluá el pulso cada 2 minutos.</li></ol>';
+    '<li><b>Sin pulso central:</b> empezá el <b>masaje cardíaco</b> (C-A-B) con el botón PARO.</li>' +
+    '<li><b>Tiene pulso pero no respira bien:</b> abrí la vía aérea y ventilá. Si la FC es &lt; 60 lpm con mala perfusión pese a oxigenar y ventilar: <b>masaje cardíaco</b>.</li></ol>' +
+    '<p class="tri-src">Fuentes: SEUP, Protocolos de Urgencias de Pediatría 4.ª ed. (2024), caps. 1 «Triaje» y 2 «Estabilización inicial. TEP. ABCDE»; AHA 2025, algoritmos PALS de bradicardia con pulso y BLS pediátrico.</p>';
   function ladosHtml(T) {
     return '<div class="tri-ls">' + (T.tri.lados || []).map(function (l) {
       return '<details class="tri-l tri-' + l.k + '"><summary><i></i><b>' + esc(l.n) + '</b>' + CHEV + '</summary><ul>' + l.it.map(function (x) { return "<li><b>" + esc(x[0]) + ":</b> " + esc(x[1]) + "</li>"; }).join("") + "</ul></details>";
