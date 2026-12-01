@@ -123,9 +123,11 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   await p.fill("#cs-search input", ""); await p.click("#em-mot [data-grp=cv]"); await p.waitForTimeout(200);
   ok(await p.evaluate(() => /herramientas de este aparato/i.test(document.querySelector("#v-casos").innerText)), "cada aspecto trae las herramientas del aparato");
   await p.evaluate(() => window.ARUCIP_HUBS.openCase("que")); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => document.querySelectorAll("#v-casos .abc").length === 5 && !!document.querySelector("#v-casos .abc-E[open] .em-cta")), "quemado: guiado por ABCDE, con el mapa para pintar en la E");
-  await p.click("#v-casos .em-cta"); await p.waitForTimeout(500);
-  ok(await p.evaluate(() => { const v = document.getElementById("v-burn"); const vis = (id) => getComputedStyle(document.getElementById(id)).display !== "none"; return !v.hidden && v.classList.contains("solo") && vis("b-ch") && !vis("b-to"); }), "el botón abre solo el mapa de quemaduras");
+  ok(await p.evaluate(() => document.querySelectorAll("#v-casos .abc").length === 6 && !!document.querySelector("#v-casos .abc-E .em-slot #b-ch") && !!document.querySelector("#v-casos .abc-F .em-slot #b-fl")), "quemado: ABCDEF, el mapa para pintar dentro de la E y la fluidoterapia en la F");
+  ok(await p.evaluate(() => !/Parkland/.test(document.querySelector("#v-casos .abc-C").textContent)), "quemado: la C no trae la reanimación del quemado");
+  await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !!document.querySelector("#v-burn #b-ch") && !!document.querySelector("#v-burn #b-fl")), "el mapa vuelve a Quemados al salir del motivo");
+  ok(await p.evaluate(() => document.querySelectorAll("#v-triage .tri-l").length === 3 && document.querySelectorAll("#v-triage .tlv").length === 3), "triángulo: lados desplegables y a dónde va el paciente");
   await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
   await p.click('#v-triage .em-qb[data-open="c-age"]'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => { const vis = (el) => el && getComputedStyle(el).display !== "none"; return !document.getElementById("v-calc").hidden && vis(document.getElementById("c-age")) && [...document.querySelectorAll("#v-calc details.card")].filter(vis).length === 1; }), "Peso estimado abre solo esa calculadora");

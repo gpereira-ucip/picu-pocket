@@ -3,6 +3,14 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 01/12/2026 · Correcciones de Gonzalo a Emergencias
+- Triángulo con el estilo anterior (colores del PALS, etiquetas afuera): la punta es solo Apariencia; abajo Esfuerzo respiratorio y Coloración.
+- Cada lado del triángulo es desplegable con su explicación (tono, interacción, consuelo, mirada, llanto o voz; ruidos, posturas, tiraje, aleteo; palidez, piel moteada, cianosis).
+- En lugar de la tabla de combinaciones: «¿A dónde va el paciente?» (puede esperar · atención inmediata · sala de reanimación) y «¿ABCDE o masaje cardíaco?». ⚕ Pendiente de revisión médica.
+- Letras: B · Buena ventilación, D · Déficit neurológico (con dolor), E · Exposición y entorno.
+- Trauma y quemados: los quemados van primero, en su propio bloque.
+- Quemado guiado por ABCDEF: la C solo accesos y hemodinamia clínica (sin la reanimación del quemado); la D con pupilas, Glasgow y dolor; en la E aparecen directo los datos del paciente y el mapa para pintar; la F es fluidoterapia (Parkland o Galveston y basales) y familia. ⚕ Pendiente de revisión médica.
+
 ## 30/11/2026 · Emergencias y motivos de ingreso en un solo botón (pedido de Gonzalo)
 - Botonera de 5 (pedido de Gonzalo): Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más, con los nombres completos. La portada también. «Indicaciones diarias» todavía muestra la pantalla de antes: se rehace según docs/PENDIENTES.md.
 - Favoritos pasa a «Uso frecuente»: se ancla con un pin (sin estrella).

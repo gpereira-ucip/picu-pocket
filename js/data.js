@@ -34,8 +34,13 @@ window.ARUCIP_DATA = (function () {
       d: "Primera impresión en segundos, antes de tocar al paciente.",
       pts: ["Apariencia (estado neurológico): tono, interacción, consuelo, mirada, llanto o voz.",
             "Esfuerzo respiratorio: posturas, tiraje, aleteo, ruidos anormales.",
-            "Coloración: palidez, cianosis, piel moteada.",
-            "Si alguno está alterado, pasá directo al ABC y pedí ayuda. Si la combinación indica que hay que reanimar, usá el botón PARO."],
+            "Coloración: palidez, cianosis, piel moteada."],
+      /* 01/12 (pedido de Gonzalo): cada lado desplegable con su explicación. ⚕ Pendiente de revisión médica. */
+      lados: [
+        { n: "Apariencia", k: "ap", it: [["Tono", "se mueve y se resiste al examen, o está flácido e hipotónico."], ["Interacción", "está atento, sigue objetos o sonidos y quiere jugar, o está desinteresado."], ["Consuelo", "se calma con quien lo cuida, o está inconsolable."], ["Mirada", "fija la mirada y sigue con los ojos, o tiene la mirada perdida."], ["Llanto o voz", "fuerte y espontáneo, o débil, apagado o ronco."]] },
+        { n: "Esfuerzo respiratorio", k: "re", it: [["Ruidos anormales", "estridor, quejido, sibilancias, ronquido o voz ronca."], ["Posturas", "olfateo, trípode o rechazo a acostarse."], ["Tiraje", "supraesternal, intercostal o subcostal."], ["Aleteo nasal y cabeceo", "señales de trabajo respiratorio aumentado."]] },
+        { n: "Coloración", k: "co", it: [["Palidez", "primer signo de mala perfusión."], ["Piel moteada (reticulada)", "vasoconstricción por mala perfusión."], ["Cianosis", "signo tardío de hipoxemia o shock."]] }
+      ],
       t: ["t:pals"]
     },
     abc: [
@@ -45,7 +50,7 @@ window.ARUCIP_DATA = (function () {
           "Sospechá lesión por inhalación (hollín, voz ronca, quemaduras faciales) o edema de vía aérea.",
           "Si no se sostiene: preparar intubación y vía aérea difícil. Estabilización cervical si hay trauma."],
         t: ["k:intub", "t:sri", "p:2", "t:anaf"] },
-      { l: "B", n: "Respiración", pts: [
+      { l: "B", n: "Buena ventilación", pts: [
           "FR, SatO₂, trabajo respiratorio, entrada de aire y sibilancias o crepitantes.",
           "Oxígeno para la SatO₂ objetivo; escalá a alto flujo, VNI o intubación según respuesta.",
           "Descartá neumotórax a tensión y derrame (ecografía pulmonar).",
@@ -57,7 +62,7 @@ window.ARUCIP_DATA = (function () {
           "Shock: reconocé el tipo (hipovolémico, séptico, cardiogénico, obstructivo) antes de dar fluidos en bolo.",
           "Glucemia, lactato y gases. Reevaluá después de cada intervención."],
         t: ["k:vasc", "t:qps4", "t:hemo", "c:inf", "p:3", "t:lact"] },
-      { l: "D", n: "Neurológico", pts: [
+      { l: "D", n: "Déficit neurológico", pts: [
           "AVDN o Glasgow, pupilas, tono y movimientos anormales.",
           "Glucemia siempre que haya alteración de conciencia o convulsión.",
           "Convulsión activa: protocolo de estado epiléptico.",
@@ -460,9 +465,10 @@ window.ARUCIP_DATA = (function () {
       rec: ["Pase de quien traslada: hora y mecanismo de la quemadura, tiempo en lugar cerrado, fluidos y analgesia ya dados.",
             "A: buscá lesión por inhalación (hollín, voz ronca, quemaduras faciales, esputo carbonáceo); asegurá la vía aérea de forma precoz si hay compromiso, por el edema progresivo.",
             "B: oxígeno al 100% si hay sospecha de monóxido de carbono; vigilá la restricción por quemaduras circunferenciales de tórax.",
-            "C: dos accesos (intraóseo si no se logra); calculá la superficie quemada (sin contar el eritema) y reanimá con fluidos según Parkland o Galveston, titulando por diuresis.",
-            "D: analgesia adecuada y glucemia.",
-            "E: retirá ropa y joyas, pintá las zonas quemadas en el mapa (calcula la superficie quemada), cubrí con apósitos limpios y secos y evitá la hipotermia.",
+            "C: dos accesos (intraóseo si no se logra) y evaluá la hemodinamia clínica: FC, TA, pulsos, relleno capilar y diuresis. Si hay shock, tratalo como shock; la reanimación propia del quemado va en la F, después de saber la superficie quemada.",
+            "D: Glasgow o AVDN, pupilas y glucemia; si hay alteración del sensorio pensá en monóxido de carbono o cianuro. Valorá el dolor y tratalo.",
+            "E: retirá ropa y joyas, pintá las zonas quemadas en el mapa de abajo (calcula la superficie quemada según la edad, sin contar el eritema), cubrí con apósitos limpios y secos y evitá la hipotermia.",
+            "F: fluidoterapia según la superficie quemada (Parkland o Galveston), titulando por diuresis, más las basales. Familia: informá y acompañá a la familia (en algunos esquemas de trauma la F incluye la presencia de la familia).",
             "Registrá peso, talla y antecedentes; vacuna antitetánica; pensá en maltrato si el patrón no concuerda; definí la derivación a centro de quemados."],
       t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox"] },
     { id: "inh", n: "Inhalación de humo / monóxido de carbono / cianuro", g: ["tr", "to"],
