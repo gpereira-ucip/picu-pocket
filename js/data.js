@@ -198,7 +198,7 @@ window.ARUCIP_DATA = (function () {
             "Si hay que intubar, hacelo con vasoactivos preparados: puede haber colapso hemodinámico.",
             "Buscá la causa: miocarditis, miocardiopatía, cardiopatía congénita, arritmia, taponamiento."],
       t: ["t:recshock", "p:3", "c:inf", "t:ccv", "t:vis", "t:hemo", "t:lact", "t:ccvs", "t:ecmorisk", "k:vasc", "k:intub", "t:sri", "p:1", "t:eab", "c:elec", "t:fosk"] },
-    { id: "shh", n: "Shock hipovolémico (deshidratación, hemorragia)", g: ["cv"],
+    { id: "shh", n: "Shock hipovolémico (deshidratación, hemorragia)", g: ["cv", "rn"],
       rec: ["Reconocé el shock hipovolémico: taquicardia, relleno capilar lento, pulsos débiles, hipotensión tardía; buscá la causa (pérdidas digestivas, hemorragia, quemadura, tercer espacio).",
             "Acceso vascular rápido (intraóseo si no se logra) y monitor completo; glucemia, lactato, gases e ionograma.",
             "Fluidos en alícuotas con reevaluación de perfusión después de cada una; en hemorragia, hemoderivados según protocolo.",

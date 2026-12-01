@@ -2,7 +2,7 @@
 - [x] Botón 1 «Emergencias y motivos de ingreso» (ver CHANGELOG 30/11).
 - [ ] Motivos: escribir para cada caso un campo `abc:{A:[…],B:[…],…}` propio (hoy el orden por letra es automático por palabras clave). Empezar por los `top:1`. ⚕ Sin dosis; revisión de Gonzalo.
 - [ ] Posoperatorio: revisar qué cirugías están y que cada una abra su ABCDE adaptado.
-- [ ] Renal: ver si falta «Deshidratación grave» con reanimación con líquidos.
+- [x] Renal: «Deshidratación grave» ya estaba como «Shock hipovolémico (deshidratación, hemorragia)» (reposición en alícuotas con reevaluación, sin dosis); el 1/12 se sumó también al grupo Renal e hidroelectrolítico y sigue en Cardiovascular. ⚕ Pendiente de revisión médica.
 - [ ] Indicaciones y cálculos (Gonzalo lo está definiendo): separar «Cálculos» y «Actividad diaria» (indicaciones del día). Paciente nuevo / en seguimiento. Todo en desplegables tipo checklist (Cuidados generales, Gases y respirador, Inotrópicos y vasoactivos…). Gases: cargar pH, pO₂, pCO₂, HCO₃, EB, Na, Cl, albúmina en orden y que nombre el trastorno (ej. acidosis metabólica hiperclorémica con acidemia). Respirador: ayudar a armar el setting. Vasoactivos: elegir la droga de una lista y usar la calculadora que ya existe, sin escribir a mano. La documentación del paciente, al final y simple. No implementar hasta que Gonzalo cierre la idea.
   - Analgosedación: no decir «droga» (en todo caso «fármaco»); llevar directo a las calculadoras de analgosedación con el peso del paciente ya cargado.
   - Antibióticos: no un campo «antibiótico, dosis, intervalo» para escribir a mano; que ayude de verdad.

@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 01/12/2026 · Corrida diaria
+- Revisión de la corrida anterior: tests y HTML en orden. Los 87 motivos ya tienen guía «Al recibirlo» y todos tienen enlaces.
+- «Shock hipovolémico (deshidratación, hemorragia)» ahora también aparece en el grupo Renal e hidroelectrolítico (sin cambios de contenido). ⚕
+
 ## 01/12/2026 · Nutrición del gran quemado (GAP Garrahan 2026, pedido de Gonzalo)
 - Herramienta nueva «Nutrición del gran quemado (GAP Garrahan 2026)» en Indicaciones › Hidroelectrolítico y Nutricional, enlazada desde la F del quemado.
 - Con peso, edad, sexo y fase calcula la tasa metabólica en reposo por Schofield (1985, FAO/OMS/UNU; coeficientes verificados), la meta de energía de la fase, las proteínas y el flujo máximo de glucosa en parenteral.
