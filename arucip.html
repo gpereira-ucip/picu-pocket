@@ -1774,6 +1774,7 @@ const TL=[
 ["\"Riesgo\" de ECMO (USA)","Herramienta externa en inglés","tool:ecmorisk"],
 ["Escore de mortalidad pre-ECMO respiratorio (P-PREP)","Riesgo de mortalidad al inicio de ECMO","tool:pprep"]]],
 ["Hidroelectrolítico y Nutricional",[
+["Nutrición del gran quemado (GAP Garrahan 2026)","Fases, metas de energía y proteínas por peso (Schofield), glucemia, enteral y parenteral · en revisión en el hospital","tool:gapq"],
 ["Calculadora de superficie corporal y necesidades basales de agua","Por peso y talla","calc:c-sc"],
 ["Antropometría y percentiles","Percentiles OMS/SAP (sitio externo)","tool:antro"],
 ["Calc. meta calórica y proteica y fórmula láctea","Meta calórica, volumen de fórmula y aporte","calc:c-leche"],
@@ -2485,6 +2486,57 @@ v+=dkS(1,"Volumen estimado",dkK("(Hb buscada − Hb actual) × peso × 4",ok?fm(
 +dkK("Velocidad, 5 mL/kg/h (máx 150 mL/h)",w>0?fm(rate)+" mL/h":"—")
 +`<p class="why">Estima la suba de Hb en el paciente que no sangra: 4 mL/kg suben cerca de 1 g/dL. Indicá en mL. Lo habitual es no pasar de 1 unidad por transfusión de corrección${ok&&mL>290?"; este volumen supera una unidad de adulto (cerca de 290 mL): revisalo":""}.</p>`);
 vo.innerHTML=v}
+b.oninput=b.onchange=render;render();return()=>{b.oninput=b.onchange=null}}}};
+T.gapq={t:"Nutrición del gran quemado (GAP Garrahan 2026)",c:{html:`<div class="dk"><p class="sub">Soporte nutricional del niño gran quemado (más del 30 % de superficie corporal quemada), por fases clínicas y metabólicas. Resumen con palabras propias de la GAP 2026 del Hospital Garrahan, que está en revisión en el hospital: verificá con la versión aprobada y con Nutrición.</p>
+<div class="card"><div class="calc"><h3 class="th">Datos del paciente</h3><div class="flds">${dkf("gq-p","Peso (kg)")}${dkf("gq-e","Edad (años)")}<label class="f"><span>Sexo</span><select id="gq-s"><option value="">Elegí</option><option value="m">Varón</option><option value="f">Mujer</option></select></label><label class="f"><span>Fase</span><select id="gq-f"><option value="a">Aguda catabólica (primeras 24 a 72 h)</option><option value="e">Estabilización (desde el 3.er día)</option><option value="r">Recuperación (flow sostenida)</option></select></label></div></div></div>
+<div id="gq-out"></div>
+<details class="card"><summary><b>Fases y qué indicar</b></summary><div class="calc"><ul class="ck">
+<li><b>Gran quemado:</b> más del 30 % de SCQ; se aborda por fases. Las quemaduras por fuego tienen más morbimortalidad que las escaldaduras.</li>
+<li><b>Aguda catabólica (24 a 72 h, ebb):</b> enteral precoz (ideal antes de las 24 h, siempre antes de las 48 h) a dosis trófica, hasta el 20 % de la tasa metabólica en reposo (TMR) por calorimetría o Schofield. No buscar el aporte completo.</li>
+<li><b>Estabilización (desde el día 3):</b> progresar según tolerancia hasta el 100 % de la TMR al final de la 1.ª semana; después, agregar 30 % a la TMR hasta el cierre de las heridas. Evitar la sobrealimentación (esteatosis, hipercapnia, más ARM).</li>
+<li><b>Recuperación (flow sostenida):</b> entre 130 % y 1,5 a 2 veces la TMR; dura meses.</li>
+<li><b>Regresión metabólica:</b> ante sepsis, cirugía mayor con sangrado o shock, bajar transitoriamente a niveles basales o tróficos.</li>
+<li><b>Calorimetría indirecta</b> es el patrón de oro; sin ella, ESPEN recomienda Schofield. Las fórmulas históricas (Curreri, Galveston, Hildreth) sobreestiman el gasto.</li></ul></div></details>
+<details class="card"><summary><b>Macronutrientes y glucemia</b></summary><div class="calc"><ul class="ck">
+<li><b>Proteínas:</b> 1,5 a 3,0 g/kg/día en niños; 1,5 a 2,0 en adolescentes. Por encima de 2,5–3,0 g/kg/día no aumenta la síntesis muscular, solo la urea. Relación kcal no proteicas/g N 100:1.</li>
+<li><b>Hidratos de carbono:</b> 55–60 % del valor calórico total por enteral. En parenteral, flujo de glucosa máximo 5 a 7 mg/kg/min.</li>
+<li><b>Glucemia:</b> insulina EV continua si la glucemia supera 200 mg/dL en controles consecutivos con al menos 1 h de intervalo; objetivo 140 a 200 mg/dL. No usar control estricto (80–110): más hipoglucemia y mortalidad. Evitar glucemias &lt; 70 mg/dL.</li>
+<li><b>Lípidos:</b> 20–25 % del valor calórico total. Contá las calorías del propofol (1,1 kcal/mL). Bajá el aporte si los triglicéridos superan 250 mg/dL en lactantes o 400 mg/dL en niños mayores.</li>
+<li><b>Glutamina:</b> no de rutina (ensayo RE-ENERGIZE); contraindicada en shock, falla multiorgánica e insuficiencia hepática.</li></ul></div></details>
+<details class="card"><summary><b>Enteral y parenteral</b></summary><div class="calc"><ul class="ck">
+<li><b>Enteral, 1.ª elección:</b> SNG con fórmula polimérica sin lactosa. 2.ª: sonda transpilórica (polimérica en mayores de 4 años; hidrolizada en menores de 4 o con diarrea persistente).</li>
+<li><b>Postergar la enteral:</b> íleo, shock descompensado con vasopresores en escalada (noradrenalina o adrenalina &gt; 0,3 µg/kg/min) o lactato en ascenso. Con noradrenalina estable o en descenso (&lt; 0,2 µg/kg/min) y buen aclaramiento de lactato: enteral trófica mínima de 5 a 10 mL/h.</li>
+<li><b>Destete de la enteral:</b> cuando la ingesta oral sostenida alcanza el 60 a 70 % de los requerimientos.</li>
+<li><b>Parenteral total:</b> solo con ayuno persistente al 5.º día, o si a las 72 h de enteral no se supera el aporte trófico o no se llega al 70 % del gasto. Aminoácidos EV 2,5 a 3,0 g/kg/día según edad; lípidos desde los 7–10 días, 0,5 g/kg/día, objetivo 1–1,5. Monitoreá urea (&gt; 39 mg/dL o urea/creatinina &gt; 35,8 en la 1.ª semana: resistencia anabólica), glucemia, triglicéridos y fósforo.</li></ul></div></details>
+<details class="card"><summary><b>Monitoreo</b></summary><div class="calc"><ul class="ck">
+<li><b>Peso semanal</b> (camilla balanza), con cautela por el edema; <b>IMC</b> semanal en mayores de 1 año; talla al ingreso y al egreso.</li>
+<li><b>Prealbúmina con PCR:</b> la PCR &gt; 71 mg/L indica inflamación no resuelta; la suba de prealbúmina con PCR &lt; 50–70 mg/L es señal anabólica. La albúmina no sirve como marcador nutricional y no se repone como suplemento.</li>
+<li><b>Balance nitrogenado semanal</b> (urea urinaria de 24 h, con función renal normal): objetivo neutro o positivo.</li>
+<li><b>Tolerancia digestiva diaria;</b> ante dolor abdominal o intolerancia, amilasa y lipasa.</li>
+<li><b>Micronutrientes:</b> aporte precoz preferentemente enteral; dosarlos junto con PCR y albúmina. Vitamina D guiada por dosajes de 25(OH)D, calcio iónico y PTH (400 UI/día no alcanza).</li></ul></div></details>
+<details class="card"><summary><b>Fármacos para el hipermetabolismo</b></summary><div class="calc"><p class="why">La guía los presenta como alternativas que requieren evaluación individual y consenso del equipo.</p><ul class="ck">
+<li><b>Propranolol:</b> dosis que baje la frecuencia cardíaca 15 a 20 %; junto con ejercicio. Precaución por hipoglucemia.</li>
+<li><b>Hormona de crecimiento (rhGH):</b> 0,1 a 0,2 mg/kg/día SC en fase aguda; bajar al 50 % al llegar al 95 % de epitelización; control glucémico estricto.</li>
+<li><b>Pamidronato:</b> 1,5 mg/kg EV (máximo 90 mg) en infusión de 12 h dentro de los primeros 10 días.</li>
+<li><b>Oxandrolona:</b> retirada del mercado por la FDA (junio de 2023) por hepatotoxicidad.</li>
+<li><b>Medidas no farmacológicas:</b> escisión y cierre precoz de heridas, tratar rápido la sepsis, enteral precoz, ambiente a 28–30 °C y programa de ejercicio (supervisado, de 12 semanas, entre los 6 y 9 meses).</li></ul></div></details>
+<p class="rv">⚕ Pendiente de revisión médica. Guía en revisión en el hospital (versión de octubre y noviembre de 2026).</p>
+<p><a href="#" data-go="burn" style="color:var(--acc);font-weight:600">Abrir Quemados</a></p>
+<p class="src"><b>Fuente:</b> Hospital de Pediatría Prof. Dr. Juan P. Garrahan. Guía de Atención Pediátrica (GAP 2026): Manejo nutricional en niños quemados graves. Autores: Caminiti C, Lema J (Nutrición); Murruni A, Guarracino F, Noman A (UCI Quemados); Lavorgna S (Alimentación); Laborde S, Navarro M, Sciamanna M (Cirugía Plástica y Quemados); D'Isa G (Laboratorio Central). Revisores: Rousseau M, Krochik G, Basílico H, Tramonti N. Revisión octubre/noviembre 2026, en evaluación. Ecuación de Schofield: Schofield WN. Hum Nutr Clin Nutr 1985;39 Suppl 1:5-41 (FAO/OMS/UNU). Redacción propia. Adicional: no figura en ARUCIP.</p></div>`,
+init(b){const out=b.querySelector("#gq-out"),S=b.querySelector("#gq-s"),F=b.querySelector("#gq-f");
+const fm=x=>fxn(x,x<10?1:0);
+/* Schofield 1985, solo peso (kcal/día): varones <3, 3–10, 10–18; mujeres ídem. */
+const SCH={m:[[59.512,-30.4],[22.706,504.3],[17.686,658.2]],f:[[58.317,-31.1],[20.315,485.9],[13.384,692.6]]};
+function render(){const w=dkv(b,"gq-p"),e=dkv(b,"gq-e"),sx=S.value,f=F.value;
+if(!(w>0)||!(e>=0)||!sx||e>18){out.innerHTML=dkNeed("peso, edad (0 a 18 años) y sexo");return}
+const k=SCH[sx][e<3?0:e<10?1:2],tmr=k[0]*w+k[1];let x=dkS(1,"Tasa metabólica en reposo (Schofield)",dkK("TMR estimada",fm(tmr)+" kcal/día")+dkK("Por kilo",fm(tmr/w)+" kcal/kg/día")+`<p class="why">Si hay calorimetría indirecta, usá ese valor: es el patrón de oro.</p>`);
+let en;if(f==="a")en=dkK("Enteral trófica: hasta el 20 % de la TMR",fm(0.2*tmr)+" kcal/día")+`<p class="why">Iniciar antes de las 24–48 h. Con vasopresores estables o en descenso: 5 a 10 mL/h.</p>`;
+else if(f==="e")en=dkK("Progresión hasta el 100 % de la TMR (fin de la 1.ª semana)",fm(tmr)+" kcal/día")+dkK("Después, + 30 % hasta el cierre de heridas",fm(1.3*tmr)+" kcal/día");
+else en=dkK("130 % de la TMR",fm(1.3*tmr)+" kcal/día")+dkK("1,5 a 2 veces la TMR",fm(1.5*tmr)+" a "+fm(2*tmr)+" kcal/día");
+x+=dkS(2,"Meta de energía en esta fase",en);
+const ado=e>=12;x+=dkS(3,"Proteínas",dkK(ado?"1,5 a 2,0 g/kg/día (adolescente)":"1,5 a 3,0 g/kg/día (niño)",fm(1.5*w)+" a "+fm((ado?2:3)*w)+" g/día")+`<p class="why">La guía distingue niños y adolescentes sin dar la edad de corte: acá se toma 12 años. Más de 2,5–3,0 g/kg/día solo aumenta la urea.</p>`);
+x+=dkS(4,"Glucosa en parenteral",dkK("Flujo máximo 5 a 7 mg/kg/min",fm(5*w*1.44)+" a "+fm(7*w*1.44)+" g/día"));
+out.innerHTML=x}
 b.oninput=b.onchange=render;render();return()=>{b.oninput=b.onchange=null}}}};
 T.stat={t:"Status epiléptico paso a paso",c:{html:`<div class="dk"><p class="sub">Adicional: no figura en ARUCIP. Crisis convulsiva de 5 minutos o más, o crisis repetidas sin recuperar la conciencia. Cargá el peso y seguí los pasos de arriba hacia abajo. Verificá siempre las dosis con la guía y el criterio clínico.</p>
 <div class="card"><div class="calc"><h3 class="th">Datos del paciente</h3><div class="flds">${dkf("st-p","Peso (kg)")}<label class="f"><span>Edad (cambia los topes)</span><select id="st-e"><option value="">Sin indicar</option><option value="a">Menor de 2 años</option><option value="b">2 a 4 años</option><option value="c">5 años o más</option></select></label></div></div></div>
@@ -5870,7 +5922,7 @@ window.ARUCIP_DATA = (function () {
             "F: fluidoterapia según la superficie quemada (Parkland o Galveston), titulando por diuresis, más las basales. Es la F de la evaluación primaria del quemado (ABCDEF: «F — Fluid resuscitation», ABC of burns, BMJ 2004, y curso ABLS de la American Burn Association).",
             "F: familia. En la evaluación de trauma de enfermería (TNCC, de la ENA) la F es «signos vitales completos y presencia de la familia»: ofrecé a la familia acompañar con alguien del equipo que explique.",
             "Registrá peso, talla y antecedentes; vacuna antitetánica; pensá en maltrato si el patrón no concuerda; definí la derivación a centro de quemados."],
-      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox"] },
+      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox", "t:gapq"] },
     { id: "inh", n: "Inhalación de humo / monóxido de carbono / cianuro", g: ["tr", "to"],
       rec: ["Oxígeno al 100% con máscara con reservorio desde el inicio; protegé la vía aérea ante quemadura facial, hollín, estridor, voz ronca o alteración del sensorio.",
             "La saturación por oxímetro puede ser engañosa: confirmá con gasometría y cooximetría.",
@@ -6537,7 +6589,7 @@ window.ARUCIP_DATA = (function () {
   var TL = { A: ["k:intub", "k:extub", "t:sri", "p:2", "t:anaf"], B: ["t:asma", "t:dro", "t:pards", "t:peep", "p:1", "k:pleur", "t:irab", "k:recl", "k:no", "t:vchg", "t:vafo", "t:pivt"],
     C: ["k:vasc", "t:qps4", "t:hemo", "c:inf", "p:3", "t:lact", "t:transf", "t:hemoder", "t:phoenix", "t:essr", "t:vis", "t:ccv", "t:ccvs", "b:fl", "t:rcp", "t:hta", "c:elec", "c:hk"],
     D: ["t:gcs", "t:stat", "c:hg", "t:tec", "t:analgo", "t:fss", "c:sed", "t:bnm", "t:cad", "c:endo", "t:gluc"],
-    E: ["p:5", "b:pa", "b:ch", "b:to", "b:sc", "b:in"], F: ["b:nb"] };
+    E: ["p:5", "b:pa", "b:ch", "b:to", "b:sc", "b:in"], F: ["b:nb", "t:gapq"] };
   function letterOf(txt) {
     var m = /^([ABCDEF])\s*[:·-]\s*/.exec(txt); if (m) { var r = txt.slice(m[0].length); return [m[1], r.charAt(0).toUpperCase() + r.slice(1)]; }
     if (/^(Pase|Registr|Comunic|Avis|Llam|Ped[ií]|Asign)/i.test(txt)) return [null, txt];

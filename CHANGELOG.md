@@ -3,6 +3,11 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 01/12/2026 · Nutrición del gran quemado (GAP Garrahan 2026, pedido de Gonzalo)
+- Herramienta nueva «Nutrición del gran quemado (GAP Garrahan 2026)» en Indicaciones › Hidroelectrolítico y Nutricional, enlazada desde la F del quemado.
+- Con peso, edad, sexo y fase calcula la tasa metabólica en reposo por Schofield (1985, FAO/OMS/UNU; coeficientes verificados), la meta de energía de la fase, las proteínas y el flujo máximo de glucosa en parenteral.
+- Desplegables con fases, macronutrientes y glucemia, enteral y parenteral, monitoreo y fármacos (con las dosis de la guía, por pedido de Gonzalo). Guía en revisión en el hospital (oct/nov 2026); citada completa. ⚕ Pendiente de revisión médica.
+
 ## 01/12/2026 · Correcciones de Gonzalo a Emergencias
 - Triángulo con el estilo anterior (colores del PALS, etiquetas afuera): la punta es solo Apariencia; abajo Esfuerzo respiratorio y Coloración.
 - Cada lado del triángulo es desplegable con su explicación (tono, interacción, consuelo, mirada, llanto o voz; ruidos, posturas, tiraje, aleteo; palidez, piel moteada, cianosis).

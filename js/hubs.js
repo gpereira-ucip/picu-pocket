@@ -204,7 +204,7 @@
   var TL = { A: ["k:intub", "k:extub", "t:sri", "p:2", "t:anaf"], B: ["t:asma", "t:dro", "t:pards", "t:peep", "p:1", "k:pleur", "t:irab", "k:recl", "k:no", "t:vchg", "t:vafo", "t:pivt"],
     C: ["k:vasc", "t:qps4", "t:hemo", "c:inf", "p:3", "t:lact", "t:transf", "t:hemoder", "t:phoenix", "t:essr", "t:vis", "t:ccv", "t:ccvs", "b:fl", "t:rcp", "t:hta", "c:elec", "c:hk"],
     D: ["t:gcs", "t:stat", "c:hg", "t:tec", "t:analgo", "t:fss", "c:sed", "t:bnm", "t:cad", "c:endo", "t:gluc"],
-    E: ["p:5", "b:pa", "b:ch", "b:to", "b:sc", "b:in"], F: ["b:nb"] };
+    E: ["p:5", "b:pa", "b:ch", "b:to", "b:sc", "b:in"], F: ["b:nb", "t:gapq"] };
   function letterOf(txt) {
     var m = /^([ABCDEF])\s*[:·-]\s*/.exec(txt); if (m) { var r = txt.slice(m[0].length); return [m[1], r.charAt(0).toUpperCase() + r.slice(1)]; }
     if (/^(Pase|Registr|Comunic|Avis|Llam|Ped[ií]|Asign)/i.test(txt)) return [null, txt];

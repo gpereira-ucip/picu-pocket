@@ -471,7 +471,7 @@ window.ARUCIP_DATA = (function () {
             "F: fluidoterapia según la superficie quemada (Parkland o Galveston), titulando por diuresis, más las basales. Es la F de la evaluación primaria del quemado (ABCDEF: «F — Fluid resuscitation», ABC of burns, BMJ 2004, y curso ABLS de la American Burn Association).",
             "F: familia. En la evaluación de trauma de enfermería (TNCC, de la ENA) la F es «signos vitales completos y presencia de la familia»: ofrecé a la familia acompañar con alguien del equipo que explique.",
             "Registrá peso, talla y antecedentes; vacuna antitetánica; pensá en maltrato si el patrón no concuerda; definí la derivación a centro de quemados."],
-      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox"] },
+      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox", "t:gapq"] },
     { id: "inh", n: "Inhalación de humo / monóxido de carbono / cianuro", g: ["tr", "to"],
       rec: ["Oxígeno al 100% con máscara con reservorio desde el inicio; protegé la vía aérea ante quemadura facial, hollín, estridor, voz ronca o alteración del sensorio.",
             "La saturación por oxímetro puede ser engañosa: confirmá con gasometría y cooximetría.",
