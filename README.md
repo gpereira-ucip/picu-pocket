@@ -2,7 +2,7 @@
 
 ## REGLAS PARA QUIEN TRABAJE EN ESTE REPOSITORIO (leer primero)
 - **No tocar la estética sin que Gonzalo lo pida**: logo, colores, tipografías, botones, portada, panel de emergencia, ECG y tarjetas están aprobados. Cualquier cambio visual se muestra primero en un HTML aparte.
-- **Botonera (30/11/2026, pedido de Gonzalo):** Emergencias y motivos · Indicaciones y cálculos · Favoritos · Más. Motivos de ingreso va dentro de Emergencias, plegado debajo del ABCDE («Orientar el diagnóstico»). Gonzalo está por redefinir Indicaciones y cálculos (separar «Cálculos» y «Actividad diaria»): no la cambies sin su pedido.
+- **Botonera (30/11/2026, pedido de Gonzalo):** Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más (antes «Favoritos», ahora con pin para anclar). Motivos de ingreso va dentro de Emergencias, plegado debajo del ABCDE («Orientar el diagnóstico»). Gonzalo está por redefinir Indicaciones y cálculos (separar «Cálculos» y «Actividad diaria»): no la cambies sin su pedido.
 - (Antes: Emergencias · Motivos de ingreso · Indicaciones y cálculos · Favoritos · Más, acordada con Jorge Selandari.) Autocuidado y Calidad y seguridad van dentro de «Más» (no son botones de acceso rápido).
 - No aparecen las palabras «Biblia», «Tips» ni «Funciona sin conexión». Lo que no se pudo reubicar está en Más › Otras recomendaciones.
 - Sin dosis nuevas. Todo contenido clínico nuevo va marcado ⚕ «pendiente de revisión médica».

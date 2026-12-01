@@ -106,3 +106,6 @@ details.fold>.calc{padding-top:0}
 .tri-cmb td:first-child{font-weight:600;width:46%}
 .tri-cmb tr.tri-x td{color:#B23A2A;font-weight:700}
 .tri-paro{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#C0503A 10%,var(--surf));font-size:.9rem;line-height:1.35}
+/* 30/11: barra de 5 con nombres completos */
+.tabs button{line-height:1.12;text-align:center;justify-content:flex-start;white-space:normal;font-size:.6rem}
+.tabs button i{flex:none}

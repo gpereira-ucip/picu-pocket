@@ -4,7 +4,8 @@ Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
 ## 30/11/2026 · Emergencias y motivos de ingreso en un solo botón (pedido de Gonzalo)
-- Botonera de 4: Emergencias y motivos · Indicaciones y cálculos · Favoritos · Más. La portada también.
+- Botonera de 5 (pedido de Gonzalo): Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más, con los nombres completos. La portada también. «Indicaciones diarias» todavía muestra la pantalla de antes: se rehace según docs/PENDIENTES.md.
+- Favoritos pasa a «Uso frecuente»: se ancla con un pin (sin estrella).
 - Triángulo de evaluación pediátrica: en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración» (ya no «Circulación»).
 - Letras ABCDE: vuelve el dibujo y queda «A · Vía aérea» en una línea (corrección de Gonzalo).
 - Triángulo redibujado (Apariencia arriba) y tabla de combinaciones: qué orienta cada lado alterado y cuándo reanimar (botón PARO). ⚕ Pendiente de revisión médica.
