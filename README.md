@@ -27,6 +27,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `index.html` | App completa (HTML, estilos y lógica base, i18n es/en/pt). |
 | `css/portada.css` | Capa visual: logotipo, botones y portada (aprobada: no tocar). |
 | `css/nucleo/barra-peso-y-red.css` | Estilo de la insignia de red, la barra de peso y «nuevo paciente», separado de `index.html` el 30/11 (sin cambios). |
+| `css/quemados/ajustes-quemados.css` | Ajustes de la botonera lateral de quemados, separados de `index.html` el 2/12 (sin cambios). |
 | `css/hubs.css` | Estilos de Emergencias, Motivos de ingreso e Indicaciones y cálculos. |
 | `js/data.js` | Datos de Emergencias (`TRIAGE`), aparatos (`SYS`), Motivos de ingreso (`CASES`, `GROUPS`, `SYMP`) e Indicaciones y cálculos (`IND`). Se edita acá para agregar casos. |
 | `js/datos/noimg.js`, `js/datos/cards.js`, `js/datos/pocus-img.js`, `js/pals-algoritmos/pals-cuerpo-extrano.js`, `js/pals-algoritmos/pals-equipos.js` | Solo datos, separados de `index.html` el 12/11: imágenes de las fichas de procedimientos (`NOIMG`), Cards por peso (`CARDS`) e imágenes de POCUS (`IMG`, `IMGX`); y, desde el 13/11, los nodos del algoritmo de cuerpo extraño (`PALS_CUERPO`) y, desde el 14/11, el texto de equipos de alto rendimiento (`PALS_EQUIPO`). Se cargan antes del código de `index.html`. |
