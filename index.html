@@ -1455,6 +1455,9 @@ let h=`<div style="overflow-x:auto"><table class="tb"><tr>${C.map(c=>`<th>${c[1]
 h+=R.map((r,i)=>`<tr>${C.map(c=>`<td>${he(r[c[0]])}</td>`).join("")}${extra?`<td><b>${extra[1](r)}</b></td>`:""}<td><button type="button" class="btn g" data-del="${k}:${i}" aria-label="Borrar fila">✕</button></td></tr>`).join("");
 h+=`<tr>${C.map(c=>`<td>${c[2]==="sel"?`<select data-in="${k}:${c[0]}">${c[3].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input data-in="${k}:${c[0]}" ${c[2]==="text"?'type="text"':'type="number" inputmode="decimal" step="any"'} placeholder="${c[1]}" style="min-width:4.5em">`}</td>`).join("")}${extra?"<td></td>":""}<td></td></tr></table></div><div class="row"><button type="button" class="btn w" data-add="${k}">Agregar</button></div>`;return h}
 const lk=(t,l)=>`<a href="#" data-tool="${t}" style="color:var(--acc);font-weight:600">${l}</a>`;
+/* Secciones 1 a 6 plegadas: se abren tocando el título y quedan abiertas aunque se redibuje (pedido de Gonzalo, 02/12/2026). */
+const ABIERTO=new Set();
+function plegarDia(){box.querySelectorAll(':scope > .card').forEach(c=>{const h3=c.querySelector('.calc > h3.th');if(!h3||!/^\d · /.test(h3.textContent))return;const k=h3.textContent.charAt(0),d=document.createElement('details'),sm=document.createElement('summary');d.className='card dsec';d.open=ABIERTO.has(k);sm.className='dsum';sm.textContent=h3.textContent;h3.remove();c.classList.remove('card');c.replaceWith(d);d.append(sm,c);d.addEventListener('toggle',()=>{d.open?ABIERTO.add(k):ABIERTO.delete(k)})})}
 function render(){const t=tot(),P=S.p;
 let h=`<div class="card"><div class="calc"><h3 class="th">Paciente</h3><div class="flds"><label class="f"><span>Nombre o iniciales</span><input type="text" data-p="nom" value="${he(P.nom)}"></label><label class="f"><span>N.º de historia clínica</span><input type="text" data-p="hc" value="${he(P.hc)}"></label></div>
 <div class="flds"><label class="f"><span>Fecha</span><input type="text" data-p="fecha" value="${he(P.fecha)}"></label><label class="f"><span>Peso (kg)</span><input type="number" inputmode="decimal" step="any" data-p="peso" value="${he(P.peso)}"></label></div>
@@ -1471,7 +1474,7 @@ ${dkK("Líquidos totales que recibe",f1(t.ing)+" mL"+(isFinite(t.ingkg)?" · "+f
 h+=`<div class="card"><div class="calc"><h3 class="th">Notas del día</h3><textarea data-p="notas" rows="4" style="width:100%">${he(S.notas)}</textarea></div></div>`;
 h+=`<div class="row"><button type="button" class="btn w" id="dia-sh">Compartir (WhatsApp, mail…)</button></div><div class="row"><button type="button" class="btn w" id="dia-ml">Enviar por mail</button></div><div class="row"><button type="button" class="btn w" id="dia-cp">Copiar</button></div><div class="row"><button type="button" class="btn g w" id="dia-new">Empezar un día nuevo</button></div>
 <div class="box">Ayuda de registro: no reemplaza la historia clínica. Antes de compartir, fijate a quién se lo mandás: tiene datos del paciente.</div>`;
-box.innerHTML=h}
+box.innerHTML=h;plegarDia()}
 function texto(){const t=tot(),P=S.p,L=[];L.push("ARUCIP · Hoja del día "+P.fecha);if(P.nom||P.hc)L.push("Paciente: "+(P.nom||"")+(P.hc?" · HC "+P.hc:""));if(P.peso)L.push("Peso: "+P.peso+" kg");
 L.push("","CUIDADOS GENERALES ("+(P.pri==="1"?"primeras indicaciones":"revisión")+")");CK.forEach(c=>L.push((S.ck[c[0]]?"[x] ":"[ ] ")+c[1]));
 const sec=(n,k,ex)=>{if(!S[k].length)return;L.push("",n);S[k].forEach(r=>L.push("- "+COL[k].filter(c=>r[c[0]]!==""&&r[c[0]]!=null).map(c=>c[1]+": "+r[c[0]]).join(" · ")+(ex?ex(r):"")))};

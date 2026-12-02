@@ -80,14 +80,18 @@
   /* 30/11 (pedido de Gonzalo): en la punta solo «Apariencia»; abajo «Esfuerzo respiratorio» y «Coloración». */
   /* 01/12 (pedido de Gonzalo): el estilo del triángulo anterior (PALS: planos, colores y etiquetas afuera), con la punta solo
      para «Apariencia» y abajo «Esfuerzo respiratorio» y «Coloración». */
-  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 250" role="img" aria-label="Triángulo de evaluación pediátrica: arriba apariencia; abajo esfuerzo respiratorio y coloración" style="display:block;width:min(100%,340px);margin:6px auto 12px">' +
-    '<polygon points="160,44 115,120 205,120" fill="#3F2E8C"/>' +
-    '<polygon points="115,120 70,196 160,196 160,120" fill="#8CC152"/>' +
-    '<polygon points="205,120 250,196 160,196 160,120" fill="#1F93A8"/>' +
-    '<g font-family="inherit" font-weight="700" font-size="12.5" text-anchor="middle" fill="#fff">' +
-    '<rect x="104" y="10" width="112" height="24" rx="12" fill="#3F2E8C"/><text x="160" y="26.5">Apariencia</text>' +
-    '<rect x="8" y="208" width="148" height="24" rx="12" fill="#8CC152"/><text x="82" y="224.5">Esfuerzo respiratorio</text>' +
-    '<rect x="176" y="208" width="112" height="24" rx="12" fill="#1F93A8"/><text x="232" y="224.5">Coloración</text></g></svg>';
+  var TRI_SVG = '<svg class="tri-svg" viewBox="0 0 320 262" role="img" aria-label="Triángulo de evaluación pediátrica: arriba apariencia; abajo esfuerzo respiratorio y coloración" style="display:block;width:min(100%,330px);margin:8px auto 14px">' +
+    '<defs><filter id="triSh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1b2433" flood-opacity=".18"/></filter></defs>' +
+    '<g filter="url(#triSh)" stroke="#fff" stroke-width="5" stroke-linejoin="round">' +
+    '<path d="M160 14 L229 133 L160 172 L91 133 Z" fill="#45318f"/>' +
+    '<path d="M22 252 L91 133 L160 172 L160 252 Z" fill="#7cb342"/>' +
+    '<path d="M298 252 L229 133 L160 172 L160 252 Z" fill="#1f8fa6"/>' +
+    '</g>' +
+    '<g fill="#fff" text-anchor="middle" font-weight="700" style="font-family:inherit">' +
+    '<text x="160" y="112" font-size="15">Apariencia</text>' +
+    '<text x="105" y="210" font-size="13.5">Esfuerzo</text><text x="105" y="227" font-size="13.5">respiratorio</text>' +
+    '<text x="215" y="218" font-size="13.5">Coloración</text>' +
+    '</g></svg>';
   /* 01/12 (pedido de Gonzalo, chequeado con fuentes):
      - Estable / inestable y diagnóstico fisiopatológico por lados: SEUP, Protocolos de Urgencias de Pediatría 4.ª ed. 2024,
        cap. 2 «Aproximación y estabilización inicial. TEP. ABCDE» (Fernández Arribas JL), tabla 2-1 y actuaciones iniciales.

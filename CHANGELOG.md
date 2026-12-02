@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 02/12/2026 · Triángulo nuevo y hoja del día plegada (pedido de Gonzalo)
+- Triángulo de evaluación pediátrica redibujado: tres sectores limpios con los colores del PALS, Apariencia en la punta y Esfuerzo respiratorio y Coloración abajo, con el nombre dentro de cada sector.
+- Hoja del día: las secciones 1 a 6 (cuidados generales, gases, vasoactivos, analgosedación, antibióticos, líquidos y balance) arrancan plegadas y se abren tocando el título; quedan abiertas mientras cargás datos.
+
 ## 02/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: tests y HTML en orden. Estructura modular: los ajustes de estilo de la botonera lateral de quemados pasaron a css/quemados/ajustes-quemados.css (sin cambios visibles ni clínicos).
 
