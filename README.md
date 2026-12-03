@@ -27,6 +27,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `index.html` | App completa (HTML, estilos y lógica base, i18n es/en/pt). |
 | `css/portada.css` | Capa visual: logotipo, botones y portada (aprobada: no tocar). |
 | `css/nucleo/barra-peso-y-red.css` | Estilo de la insignia de red, la barra de peso y «nuevo paciente», separado de `index.html` el 30/11 (sin cambios). |
+| `css/nucleo/retoques-v20.css` | Retoques de estética v20 (pestañas, tarjetas, botonera de quemados), separados de `index.html` el 3/12 (sin cambios). |
 | `css/quemados/ajustes-quemados.css` | Ajustes de la botonera lateral de quemados, separados de `index.html` el 2/12 (sin cambios). |
 | `css/hubs.css` | Estilos de Emergencias, Motivos de ingreso e Indicaciones y cálculos. |
 | `js/data.js` | Datos de Emergencias (`TRIAGE`), aparatos (`SYS`), Motivos de ingreso (`CASES`, `GROUPS`, `SYMP`) e Indicaciones y cálculos (`IND`). Se edita acá para agregar casos. |
