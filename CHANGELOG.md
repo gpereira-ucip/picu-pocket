@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 04/12/2026 · Corrida diaria
+- Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y todos los motivos con enlaces. Estructura modular: los estilos de tablet en dos columnas y accesos rápidos editables pasaron a css/nucleo/tablet-y-accesos.css (mismo texto y mismo lugar en la cascada; sin cambios visibles ni clínicos).
+
 ## 03/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y enlaces completos. Estructura modular: los retoques de estética v20 (barra de pestañas, tarjetas, botonera de quemados) pasaron a css/nucleo/retoques-v20.css, mismo texto y mismo lugar en la cascada (sin cambios visibles ni clínicos).
 
