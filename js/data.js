@@ -817,7 +817,8 @@ window.ARUCIP_DATA = (function () {
   /* Orden pedido por Gonzalo (9/11): cuidados generales · EAB y respirador · inotrópicos · analgosedación · antibióticos · resto.
      Los grupos con "pend" son secciones que redacta y valida el servicio (⚕): se muestran como «en preparación». */
   var IND = [
-    { n: "Cuidados generales y hoja del día (empezá acá)", t: ["t:diario"] },
+    { n: "Calculadoras (todas, con el peso del paciente)", t: ["x:calc"] },
+    { n: "Cuidados generales y hoja del día", t: ["t:diario"] },
     { n: "Estado ácido-base (EAB) y electrolitos", t: ["t:eab", "c:elec", "t:lact"] },
     { n: "Setting del respirador", t: ["t:pards", "t:peep", "t:irab", "t:vchg", "t:vdvt", "t:vafo", "t:asinc"] },
     { n: "Inotrópicos y vasoactivos", t: ["c:inf", "t:ccv", "t:vis"] },
@@ -831,8 +832,7 @@ window.ARUCIP_DATA = (function () {
   ];
   /* Secciones que el equipo todavía tiene que redactar y validar (no se inventa contenido clínico). */
   var IND_PEND = [
-    { n: "Indicaciones diarias", d: "Qué revisar e indicar cada día por aparato." },
-    { n: "Estudios complementarios: qué pedir y cuándo", d: "Periodicidad de laboratorio, imágenes y otros controles." }
+    { n: "Indicaciones diarias", d: "Qué revisar e indicar cada día por aparato." }
   ];
 
   /* ---------- BUSCADOR: signos y síntomas → motivos de ingreso ---------- */

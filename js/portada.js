@@ -59,7 +59,7 @@
 
   /* «‹ Volver» en las pantallas principales (todas menos la portada): lleva a la sección anterior; si no hay, a la portada. */
   (function () {
-    var stack = [], cur = null, going = false, ROOTS = ["triage", "ind", "fav", "casos", "more"];
+    var stack = [], cur = null, going = false, ROOTS = ["triage", "ind", "est", "fav", "casos", "more"];
     function curTab() {
       var v = document.querySelector(".view:not([hidden])");
       if (!v) return null;

@@ -3,6 +3,12 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 4/12/2026 · Botonera de 3 botones y Más (pedido de Gonzalo)
+- Botonera y portada: Emergencias y motivos de ingreso · Actividad diaria y cálculos · Estudios complementarios · Más.
+- «Actividad diaria y cálculos» une Indicaciones diarias y Cálculos (las calculadoras quedan primeras, con el peso del paciente).
+- Nuevo «Estudios complementarios»: estudios por motivo de ingreso tomados de las guías «Al recibirlo», buscador, enlaces para interpretar resultados y lo que falta «En preparación» (⚕). Sin contenido clínico nuevo.
+- «Uso frecuente» pasa a estar dentro de Más.
+
 ## 04/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y todos los motivos con enlaces. Estructura modular: los estilos de tablet en dos columnas y accesos rápidos editables pasaron a css/nucleo/tablet-y-accesos.css (mismo texto y mismo lugar en la cascada; sin cambios visibles ni clínicos).
 

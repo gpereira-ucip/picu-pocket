@@ -300,7 +300,7 @@
   function renderInd() {
     var v = $("#v-ind");
     if (!v || !D.IND) return;
-    v.innerHTML = '<h2>Indicaciones y cálculos</h2><p class="sub">Para el trabajo diario en sala: balances, nutrición, analgosedación, infusiones y controles.</p>' +
+    v.innerHTML = '<h2>Actividad diaria y cálculos</h2><p class="sub">Para el trabajo diario en sala: calculadoras con el peso del paciente, balances, nutrición, analgosedación, infusiones y controles.</p>' +
       D.IND.map(function (g) { return '<h3 class="hub-h">' + esc(g.n) + '</h3>' + (g.t ? '<div class="hl-l">' + g.t.map(link).join("") + "</div>" : '<p class="hint">' + esc(g.pend || "") + "</p>"); }).join("") +
       '<h3 class="hub-h">En preparación</h3><div class="card"><div class="calc"><ul class="hub-ul">' +
       (D.IND_PEND || []).map(function (x) { return "<li><b>" + esc(x.n) + "</b>: " + esc(x.d) + "</li>"; }).join("") +
@@ -313,6 +313,7 @@
     openCase: function (id) { goTab("casos"); cs = { g: null, c: id, s: null, q: "" }; renderCasos(); },
     openGroup: function (id) { goTab("casos"); cs = { g: id, c: null, s: null, q: "" }; renderCasos(); },
     openSymptom: function (name) { goTab("casos"); cs = { g: null, c: null, s: name, q: "" }; renderCasos(); },
+    link: link,
     openSys: function (id) { goTab("casos"); if (window.ARUCIP_GO) window.ARUCIP_GO("sys"); sysState = id; renderSys(); }
   };
 

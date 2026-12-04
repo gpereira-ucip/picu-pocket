@@ -1,3 +1,7 @@
+## Pedido de Gonzalo 4/12: botonera de 3 botones y Más (HECHO)
+- [x] Emergencias y motivos de ingreso (igual) · Actividad diaria y cálculos (une Indicaciones diarias y Cálculos) · Estudios complementarios (nuevo) · Más (con Uso frecuente adentro).
+- [ ] Estudios complementarios: Gonzalo está pensando qué laboratorio y estudios extra pedir. Hoy muestra lo que ya dicen las guías «Al recibirlo». Falta, cuando él lo defina (⚕, con fuente): laboratorio de ingreso, controles de rutina y periodicidad, imágenes, estudios extra según la sospecha. No inventar.
+
 ## Pedido de Gonzalo 30/11 (en curso)
 - [x] Botón 1 «Emergencias y motivos de ingreso» (ver CHANGELOG 30/11).
 - [ ] Motivos: escribir para cada caso un campo `abc:{A:[…],B:[…],…}` propio (hoy el orden por letra es automático por palabras clave). Empezar por los `top:1`. ⚕ Sin dosis; revisión de Gonzalo.

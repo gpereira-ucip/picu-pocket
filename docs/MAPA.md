@@ -25,6 +25,7 @@ Está en construcción: la estructura por sectores es la PRIORIDAD 0 de docs/PEN
 | `js/idiomas/frances-aleman-2.js` | Francés y alemán, tanda 2: grupos y motivos de ingreso (solo títulos), 27/11 | ✔ nuevo |
 | `js/idiomas/frances-aleman-3.js` | Francés y alemán, tanda 3: textos fijos de Emergencias, aparatos y sistemas e Indicaciones y cálculos, 27/11 | ✔ nuevo |
 | `js/idiomas/frances-aleman-4.js` | Francés y alemán, tanda 4: tarjetas de Emergencias (triángulo, ABCDE, «lo que sigue»), 28/11 | ✔ nuevo |
+| `js/estudios-complementarios/` | Botón «Estudios complementarios» (4/12): estudios por motivo de ingreso | ✔ nuevo |
 | `js/pocus-ecografia/notas-unidad.js` | Notas de la unidad mostradas en POCUS (movidas el 21/11) | ✔ nuevo |
 | `js/pocus-ecografia/accesos-vasculares.js` | Guía «Accesos vasculares ecoguiados» de POCUS (movida el 24/11) | ✔ nuevo |
 | `js/formulas-y-preparaciones/formulas-rapidas.js` | Fórmulas rápidas, preparaciones y unidades (Más › Otras recomendaciones), movidas el 23/11 | ✔ nuevo |

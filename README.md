@@ -2,7 +2,8 @@
 
 ## REGLAS PARA QUIEN TRABAJE EN ESTE REPOSITORIO (leer primero)
 - **No tocar la estética sin que Gonzalo lo pida**: logo, colores, tipografías, botones, portada, panel de emergencia, ECG y tarjetas están aprobados. Cualquier cambio visual se muestra primero en un HTML aparte.
-- **Botonera (30/11/2026, pedido de Gonzalo):** Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más (antes «Favoritos», ahora con pin para anclar). Motivos de ingreso va dentro de Emergencias, plegado debajo del ABCDE («Orientar el diagnóstico»). Gonzalo está por redefinir Indicaciones y cálculos (separar «Cálculos» y «Actividad diaria»): no la cambies sin su pedido.
+- **Botonera (4/12/2026, pedido de Gonzalo): 3 botones y Más**: Emergencias y motivos de ingreso · Actividad diaria y cálculos (las calculadoras van adentro) · Estudios complementarios (qué laboratorio, imágenes u otros estudios pedir; `js/estudios-complementarios/estudios.js`) · Más (con «Uso frecuente» adentro). No cambiarla sin su pedido.
+- (Antes, 30/11: Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más (antes «Favoritos», ahora con pin para anclar). Motivos de ingreso va dentro de Emergencias, plegado debajo del ABCDE («Orientar el diagnóstico»). Gonzalo está por redefinir Indicaciones y cálculos (separar «Cálculos» y «Actividad diaria»): no la cambies sin su pedido.)
 - (Antes: Emergencias · Motivos de ingreso · Indicaciones y cálculos · Favoritos · Más, acordada con Jorge Selandari.) Autocuidado y Calidad y seguridad van dentro de «Más» (no son botones de acceso rápido).
 - No aparecen las palabras «Biblia», «Tips» ni «Funciona sin conexión». Lo que no se pudo reubicar está en Más › Otras recomendaciones.
 - Sin dosis nuevas. Todo contenido clínico nuevo va marcado ⚕ «pendiente de revisión médica».
@@ -49,6 +50,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `js/idiomas/frances-aleman-2.js` | Francés y alemán, tanda 2 (27/11): nombres de los 12 grupos y los 87 motivos de ingreso. Se carga después de `frances-aleman.js`. |
 | `js/idiomas/frances-aleman-3.js` | Francés y alemán, tanda 3 (27/11): textos fijos de Emergencias, aparatos y sistemas e Indicaciones y cálculos. Se carga después de `frances-aleman-2.js`. |
 | `js/idiomas/frances-aleman-4.js` | Francés y alemán, tanda 4 (28/11): tarjetas de Emergencias (triángulo, ABCDE, «lo que sigue»). Se carga después de `frances-aleman-3.js`. |
+| `js/estudios-complementarios/estudios.js` | Botón «Estudios complementarios» (4/12): junta, por motivo de ingreso, las frases de las guías «Al recibirlo» que nombran estudios; lo que falta redactar figura «En preparación» (⚕). |
 | `js/hubs.js` | Arma las pantallas de Emergencias, Motivos de ingreso e Indicaciones y cálculos con enlaces a lo que ya tiene la app. |
 | `js/buscador.js` | Buscador general predictivo de la portada (siglas, sinónimos, tildes y un error de tipeo). |
 | `js/portada.js` | Lógica de la portada, «‹ Volver» de las pantallas secundarias y traducciones. |

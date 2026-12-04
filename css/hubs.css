@@ -138,3 +138,12 @@ details.dsec>summary.dsum::-webkit-details-marker{display:none}
 details.dsec>summary.dsum::after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.6;flex:none}
 details.dsec[open]>summary.dsum::after{transform:rotate(-135deg)}
 details.dsec>div>.calc{padding-top:0}
+
+/* Estudios complementarios (4/12) */
+#v-est .est-c{padding:6px 0 4px;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}
+#v-est .est-c:last-child{border-bottom:0}
+#v-est .est-o{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%;background:none;border:0;padding:4px 0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+#v-est .est-o small{color:var(--acc);font-weight:600;white-space:nowrap}
+#v-est .est-c li b{color:var(--acc);font-weight:600}
+#v-est .est-g summary .sh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#v-est .srch input{width:100%}

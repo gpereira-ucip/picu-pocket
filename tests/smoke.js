@@ -95,12 +95,12 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   ok((await top("fieb"))[0] === "Fiebre", "predictivo: «fieb» → Fiebre");
   ok((await top("disnea"))[0] === "Dificultad respiratoria", "predictivo: sinónimo «disnea»");
   ok((await top("shok")).some((x) => /Shock/.test(x)), "predictivo: error de tipeo «shok»");
-  { const tb = (await top("balance")).slice(0, 2).join(" | "); ok(/Hoja del día/.test(tb) && /Indicaciones y cálculos/.test(tb), "predictivo: «balance» → Hoja del día e Indicaciones y cálculos (" + tb + ")"); }
+  { const tb = (await top("balance")).slice(0, 2).join(" | "); ok(/Hoja del día/.test(tb) && /Actividad diaria y cálculos/.test(tb), "predictivo: «balance» → Hoja del día y Actividad diaria y cálculos (" + tb + ")"); }
   await p.fill("#cv-search input", "shock septico"); await p.waitForTimeout(150); await p.click("#cv-search li"); await p.waitForTimeout(900);
   ok((await p.evaluate(() => document.querySelector("#v-casos h2").textContent)) === "Shock séptico", "elegir un motivo lo abre");
 
   /* botones de la portada */
-  for (const [tab, v] of [["triage", "v-triage"], ["ind", "v-ind"], ["calc", "v-calc"], ["fav", "v-fav"], ["more", "v-more"]]) {
+  for (const [tab, v] of [["triage", "v-triage"], ["ind", "v-ind"], ["est", "v-est"], ["more", "v-more"]]) {
     p = await open(); await p.click("[data-tab=" + tab + "]"); await p.waitForTimeout(800);
     ok((await view(p)) === v && (await p.evaluate(() => document.getElementById("cover").hidden)), "botón de portada → " + v);
   }
@@ -109,7 +109,16 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
 
   /* app */
   p = await open(); await p.click("[data-tab=triage]"); await p.waitForTimeout(700); await ack(p);
-  ok((await p.evaluate(() => [...document.querySelectorAll(".tabs button")].map((x) => x.textContent.trim()))).join("|") === "Emergencias y motivos de ingreso|Indicaciones diarias|Cálculos|Uso frecuente|Más", "botonera (30/11): Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más");
+  ok((await p.evaluate(() => [...document.querySelectorAll(".tabs button")].map((x) => x.textContent.trim()))).join("|") === "Emergencias y motivos de ingreso|Actividad diaria y cálculos|Estudios complementarios|Más", "botonera (4/12): Emergencias y motivos de ingreso · Actividad diaria y cálculos · Estudios complementarios · Más");
+  ok(await p.evaluate(() => document.querySelectorAll("#v-est .est-c").length > 20 && document.querySelectorAll("#v-est [data-est-case]").length > 20), "Estudios complementarios: estudios por motivo de ingreso");
+  await p.evaluate(() => window.ARUCIP_GO("calc")); await p.waitForTimeout(200);
+  ok((await p.evaluate(() => document.querySelector(".tabs [aria-current=true]").dataset.v)) === "ind", "Cálculos queda dentro de Actividad diaria y cálculos");
+  await p.evaluate(() => window.ARUCIP_GO("fav")); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => document.querySelector(".tabs [aria-current=true]").dataset.v === "more" && !!document.querySelector('#v-more [data-go="fav"]')), "Uso frecuente queda dentro de Más");
+  await p.click(".tabs [data-v=est]"); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.querySelector("#v-est [data-est-case=shs]").closest("details").open = true; }); await p.click("#v-est [data-est-case=shs]"); await p.waitForTimeout(400);
+  ok((await view(p)) === "v-casos" && (await p.evaluate(() => document.querySelector("#v-casos h2").textContent)) === "Shock séptico", "Estudios complementarios abre la guía del motivo");
+  await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
   ok(await p.evaluate(() => !!document.querySelector("#v-triage #em-paro") && !!document.querySelector("#v-triage .tri-svg") && !!document.querySelector('#v-triage [data-tool="pals"]')), "Emergencias tiene triángulo, botón PARO y Secuencia PALS");
   await p.click("#v-triage [data-go=cards]"); await p.waitForTimeout(300);
   ok((await view(p)) === "v-cards" && (await p.evaluate(() => document.querySelector(".tabs [aria-current=true]").dataset.v)) === "triage", "Cards se abre dentro de Emergencias");
@@ -135,17 +144,17 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   ok(await p.evaluate(() => [...document.querySelectorAll("#v-calc details.card")].filter((el) => getComputedStyle(el).display !== "none").length > 3), "«Ver todo» muestra todas las calculadoras");
   await p.click(".tabs [data-v=ind]"); await p.waitForTimeout(300);
   ok((await p.evaluate(() => document.querySelectorAll("#v-ind .hl").length)) > 15, "Indicaciones y cálculos con accesos");
-  await p.click(".tabs [data-v=fav]"); await p.waitForTimeout(300);
+  await p.evaluate(() => window.ARUCIP_GO("fav")); await p.waitForTimeout(300);
   ok((await p.evaluate(() => [...document.querySelectorAll("#v-fav .fv b")].map((x) => x.textContent))).includes("Quemados"), "Favoritos: Quemados viene fijado");
   await p.click(".tabs [data-v=more]"); await p.waitForTimeout(300);
-  await p.click("#v-more [data-fav-go=\"cat:Autocuidado\"]"); await p.click(".tabs [data-v=fav]"); await p.waitForTimeout(200);
+  await p.click("#v-more [data-fav-go=\"cat:Autocuidado\"]"); await p.evaluate(() => window.ARUCIP_GO("fav")); await p.waitForTimeout(200);
   ok((await p.evaluate(() => [...document.querySelectorAll("#v-fav .fv b")].map((x) => x.textContent))).includes("Autocuidado"), "se puede fijar Autocuidado");
   await p.click(".tabs [data-v=more]"); await p.click('#v-more a[data-cat="Autocuidado"]'); await p.waitForTimeout(400);
   ok((await p.evaluate(() => [...document.querySelectorAll("#tl > details[open] summary b")].map((x) => x.textContent))).includes("Autocuidado"), "Más › Autocuidado abre esa categoría");
 
   /* palabras que no deben verse */
   const words = [];
-  for (const v of ["triage", "casos", "ind", "fav", "more", "tools", "bib", "tips", "ck", "calc", "pocus", "burn", "cards"]) {
+  for (const v of ["triage", "casos", "ind", "est", "fav", "more", "tools", "bib", "tips", "ck", "calc", "pocus", "burn", "cards"]) {
     await p.evaluate((x) => window.ARUCIP_GO(x), v);
     await p.evaluate(() => document.querySelectorAll(".view:not([hidden]) details").forEach((d) => (d.open = true)));
     const t = await p.evaluate(() => document.body.innerText);
