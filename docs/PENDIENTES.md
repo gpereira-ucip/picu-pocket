@@ -419,3 +419,5 @@ Aparatos y sistemas · cardio
 - [x] Tanda 3 (27/11): textos fijos de Emergencias (enfoque sistemático, ABCDE, enlaces), de Aparatos y sistemas y de Indicaciones y cálculos (41 frases por idioma; js/idiomas/frances-aleman-3.js). ⚕ traducción asistida. Queda: el contenido de cada tarjeta de Emergencias (TRIAGE) y las guías «Al recibirlo».
 - [x] Tanda 4 (28/11): tarjetas de Emergencias (triángulo, ABCDE, «lo que sigue»; 32 frases por idioma; js/idiomas/frances-aleman-4.js). ⚕ traducción asistida. Quedan en español las 12 novedades AHA 2025 y las guías «Al recibirlo».
 - [ ] Tanda 5 en adelante: copiar en fr y de, por tandas, las claves de js/idiomas/traducciones-1.js y -2.js (empezar por Emergencias y Motivos de ingreso). Sin tocar dosis ni números.
+
+- [ ] (5/12) Quedan menciones antiguas de «Biblia»/«Tips» en `src/` (fuentes legacy ocultas) y en las traducciones `js/…/000-i18n.js` (claves de traducción). No se ven en pantalla; limpiar de a poco cuando se toque ese sector.

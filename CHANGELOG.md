@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 05/12/2026 · Corrida diaria
+- Revisión de la corrida anterior: pruebas en orden. Se sacó la palabra «Biblia» de un texto de ayuda de Pediatría («Dosis y energía»); sin cambios clínicos ni visuales. Los 87 motivos tienen «Al recibirlo» y enlaces completos.
+
 ## 4/12/2026 · Botonera de 3 botones y Más (pedido de Gonzalo)
 - Botonera y portada: Emergencias y motivos de ingreso · Actividad diaria y cálculos · Estudios complementarios · Más.
 - «Actividad diaria y cálculos» une Indicaciones diarias y Cálculos (las calculadoras quedan primeras, con el peso del paciente).
