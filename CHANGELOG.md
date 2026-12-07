@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 07/12/2026 · Corrida diaria
+- Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y enlaces completos. Estructura modular: las capas de diseño v33 y v34 pasaron a css/nucleo/capas-diseno-v33-v34.css, mismo texto y mismo lugar en la cascada (sin cambios clínicos ni de estética).
+
 ## 05/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: pruebas en orden. Se sacó la palabra «Biblia» de un texto de ayuda de Pediatría («Dosis y energía»); sin cambios clínicos ni visuales. Los 87 motivos tienen «Al recibirlo» y enlaces completos.
 
