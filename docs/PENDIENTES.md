@@ -1,3 +1,9 @@
+## Pedido de Gonzalo 8/12: sugerencias recibidas (HECHO, v0.63)
+- [x] Modo emergencia / modo completo en la portada. [x] PARO en una pantalla sin scroll, lo no vital en «Más información». [x] Voz: la app ya hablaba; ahora también recibe órdenes por voz. [x] Más › Académico.
+- [ ] Académico: actualizar fechas de SATI 2027, SAP 2027, SLACIP y ESPNIC cuando se publiquen (editar CONG en js/academico/academico.js, siempre con fuente).
+- [ ] Modo emergencia: que Gonzalo confirme la lista de accesos (hoy 13) y el orden.
+- [ ] Voz: probar en teléfonos reales (Android con y sin conexión, iPhone).
+
 ## Pedido de Gonzalo 7/12: pulido para mostrar esta semana (HECHO, v0.62)
 - [x] Encabezado compacto, botonera, íconos en Más, Ajustes en tarjeta, transiciones, portada animada, Cards abre en el peso del paciente (ítems 95, 133, 135). Ver CHANGELOG.
 - Regla para la tarea diaria: los retoques de estética nuevos van en css/nucleo/pulido-final.css (va último). No volver a poner el encabezado grande fuera de la portada.

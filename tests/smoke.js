@@ -119,6 +119,13 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   await p.evaluate(() => { document.querySelector("#v-est [data-est-case=shs]").closest("details").open = true; }); await p.click("#v-est [data-est-case=shs]"); await p.waitForTimeout(400);
   ok((await view(p)) === "v-casos" && (await p.evaluate(() => document.querySelector("#v-casos h2").textContent)) === "Shock séptico", "Estudios complementarios abre la guía del motivo");
   await p.click(".tabs [data-v=triage]"); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !!document.getElementById("cv-emer") && !!document.getElementById("cv-full")), "portada: botones Modo emergencia y Modo completo");
+  await p.evaluate(() => window.ARUCIP_EMER.enter()); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !document.getElementById("v-emer").hidden && document.querySelectorAll("#v-emer .em-t").length >= 10 && getComputedStyle(document.querySelector(".tabs")).display === "none"), "Modo emergencia: lo esencial, sin la barra de abajo");
+  await p.evaluate(() => window.ARUCIP_EMER.exit()); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !document.body.classList.contains("emer") && !document.getElementById("v-triage").hidden), "Modo completo vuelve a Emergencias y motivos");
+  ok(await p.evaluate(() => !!document.querySelector('#v-more [data-go="acad"]') && document.querySelectorAll("#v-acad .ac-k").length >= 4), "Más › Académico con próximos congresos");
+  ok(await p.evaluate(() => !!document.querySelector("#paro-ov .pv.pv-1s") && !!document.getElementById("pv-mic") && document.querySelector("#pv-info .pv-mv #pv-cgb") !== null), "Paro en una pantalla: lo no vital en «Más información» y botón de voz");
   ok(await p.evaluate(() => !!document.querySelector("#v-triage #em-paro") && !!document.querySelector("#v-triage .tri-svg") && !!document.querySelector('#v-triage [data-tool="pals"]')), "Emergencias tiene triángulo, botón PARO y Secuencia PALS");
   await p.click("#v-triage [data-go=cards]"); await p.waitForTimeout(300);
   ok((await view(p)) === "v-cards" && (await p.evaluate(() => document.querySelector(".tabs [aria-current=true]").dataset.v)) === "triage", "Cards se abre dentro de Emergencias");

@@ -1369,7 +1369,7 @@ window.addEventListener("load",function(){if(!window.__booted)show("No terminó 
 <h3 class="hub-h">Calidad y seguridad</h3><div class="card"><div class="lst"><a class="lk off" href="#" data-go="tools" data-cat="Seguridad y Calidad"><div><b>Calidad y seguridad</b><small>Escalas, normas y herramientas de seguridad del paciente</small></div><span data-i="next"></span></a></div></div>
 <h3 class="hub-h">Inteligencia artificial</h3><div class="card"><div class="lst"><a class="lk off" href="#" data-go="tools" data-cat="IA herramientas y recursos"><div><b>IA herramientas y recursos</b><small>Asistentes y recursos de inteligencia artificial</small></div><span data-i="next"></span></a></div></div>
 <h3 class="hub-h">Otras recomendaciones</h3><div class="card"><div class="lst"><a class="lk off" href="#" data-go="bib"><div><b>Fórmulas y preparaciones</b><small>Fórmulas, dosis y preparaciones de la unidad</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-go="tips"><div><b>Notas prácticas</b><small>Notas prácticas de la unidad, con buscador</small></div><span data-i="next"></span></a></div></div>
-<h3 class="hub-h">La app</h3><div class="card"><div class="lst"><a class="lk off" href="#" data-tool="inst"><div><b>Instalar la app</b><small>Ícono en la pantalla de inicio</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="qr"><div><b>Compartir la app (QR)</b><small>Mostrá el código para que otra persona la instale</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="new"><div><b>Novedades de esta versión</b><small>Versión de prueba 0.62 (<span class="vfecha">7 de diciembre de 2026</span>)</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="about"><div><b>Acerca de esta versión</b><small>Autoría, aviso importante y fuentes citadas</small></div><span data-i="next"></span></a></div></div>
+<h3 class="hub-h">La app</h3><div class="card"><div class="lst"><a class="lk off" href="#" data-tool="inst"><div><b>Instalar la app</b><small>Ícono en la pantalla de inicio</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="qr"><div><b>Compartir la app (QR)</b><small>Mostrá el código para que otra persona la instale</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="new"><div><b>Novedades de esta versión</b><small>Versión de prueba 0.63 (<span class="vfecha">8 de diciembre de 2026</span>)</small></div><span data-i="next"></span></a><a class="lk off" href="#" data-tool="about"><div><b>Acerca de esta versión</b><small>Autoría, aviso importante y fuentes citadas</small></div><span data-i="next"></span></a></div></div>
 </section>
 <section class="view" id="v-tool" hidden><button class="btn g back" id="tback" type="button">‹ Volver</button><h2 id="tt"></h2><div id="tb"></div></section>
 </main>
@@ -1950,7 +1950,7 @@ const f1=v=>(Math.round(v*100)/100).toString().replace(".",","),u=(v,s)=>isFinit
 function calc(){const q=n("hp");o("h1",u(q,"ml"));o("h2",u(q*2,"ml"));o("h3",u(q*5,"ml"))}
 document.querySelectorAll("#calcs input").forEach(i=>i.oninput=calc);
 document.querySelectorAll("[data-i]").forEach(e=>e.innerHTML=ic(e.dataset.i));
-window.ARUCIP_TAB=function(v){return /^(sys|casos)$/.test(v)?"triage":v==="cards"?"triage":/^(ck|calc)$/.test(v)?"ind":/^(fav|tools|bib|tips|pocus|burn)$/.test(v)?"more":v};
+window.ARUCIP_TAB=function(v){return /^(sys|casos)$/.test(v)?"triage":v==="cards"?"triage":/^(ck|calc)$/.test(v)?"ind":/^(fav|tools|bib|tips|pocus|burn|acad)$/.test(v)?"more":v};
 window.ARUCIP_GO=function(v,o){go(v,o)};
 function go(v,open){if(window.ARUCIP_UNSLOT&&v!=="casos")ARUCIP_UNSLOT();document.querySelectorAll(".view").forEach(s=>{s.hidden=s.id!=="v-"+v;s.classList.remove("solo")});document.querySelectorAll(".solo-on").forEach(x=>x.classList.remove("solo-on"));document.querySelectorAll(".solo-all").forEach(x=>x.remove());if(open&&/^(calc|ck|pocus|burn)$/.test(v)){const vw=$("#v-"+v),t=$("#"+open);if(vw&&t){vw.classList.add("solo");t.classList.add("solo-on");const sb=document.createElement("button");sb.type="button";sb.className="btn g solo-all";sb.textContent="Ver todo";sb.onclick=()=>{vw.classList.remove("solo");t.classList.remove("solo-on");sb.remove()};const bk=vw.querySelector(".back");bk?bk.after(sb):vw.prepend(sb)}}document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===window.ARUCIP_TAB(v)));scrollTo(0,0);if(open){const d=$("#"+open);d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:"center"}))}}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();return go(g.dataset.go,g.dataset.open)}
@@ -3154,7 +3154,7 @@ if(kw>0&&kd!=null&&kz!=null){const dose=[0.5,1][kd],me=dose*kw,cap=Math.min(me,4
 setO(b,"k",ko)})};
 
 T.asinc=INFO("Asincronías paciente-ventilador",BX('<p class="sub">Tipos de asincronía paciente-ventilador según la fase del ciclo: disparo (trigger), ciclado y flujo. Las curvas son esquemas ilustrativos (P = presión, F = flujo); la flecha roja marca el hallazgo.</p><h3 class="ckg">Trigger (disparo)</h3><div class="bk"><h3>Esfuerzo inefectivo</h3><p><b>Definición.</b> Esfuerzos musculares que no son continuados por el ventilador como una respiración.</p><p><b>Factores determinantes:</b></p><ul><li>Trigger muy elevado (&gt; 3 L / &gt; 2 cmH2O).</li><li>Tiempo inspiratorio prolongado.</li><li>Debilidad muscular.</li><li>Debilidad del esfuerzo respiratorio.</li><li>Auto-PEEP.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 140" role="img" aria-label="Esquema de presión y flujo: esfuerzo inefectivo"><path d="M14,55 L296,55" class="az"/><text x="2" y="59" class="at">P</text><path d="M16,55 L30,55 L33,14 L36,12 L70,15 L74,55 L128,55 Q134,64 140,55 L176,55 L179,14 L182,12 L216,15 L220,55 L296,55" class="ac"/><path d="M14,108 L296,108" class="az"/><text x="2" y="112" class="at">F</text><path d="M16,108 L30,108 L32,76 Q52,86 72,104 L74,108 L76,134 Q92,112 122,110 Q134,96 144,108 L176,108 L178,76 Q198,86 218,104 L220,108 L222,134 Q238,112 268,110 L296,109" class="ac"/><path d="M134,22 L134,43" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M129,41 L139,41 L134,48 Z" fill="#D92D20"/><path d="M134,78 L134,93" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M129,91 L139,91 L134,98 Z" fill="#D92D20"/></svg></figure></div><div class="bk"><h3>Doble disparo</h3><p><b>Definición.</b> Dos respiraciones entregadas al paciente sin espiración entre ellas, son iniciadas por el paciente.</p><p><b>Factores determinantes:</b></p><ul><li>Tiempo inspiratorio corto.</li><li>Vt bajo.</li><li>Esfuerzo inspiratorio aumentado.</li><li>Trigger muy sensible (&lt; 1 L / &lt; 0.5 cmH2O).</li><li>Disparo reverso.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 140" role="img" aria-label="Esquema de presión y flujo: doble disparo"><path d="M14,58 L296,58" class="az"/><text x="2" y="62" class="at">P</text><path d="M16,58 L30,58 L80,16 L112,58 L162,16 L194,58 L296,58" class="ac"/><path d="M84,62 Q98,82 112,62" stroke="#D92D20" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/><path d="M14,112 L296,112" class="az"/><text x="2" y="116" class="at">F</text><path d="M16,112 L30,112 L30,84 L110,84 L108,112 L116,112 L116,84 L192,84 L192,112 L196,136 Q214,116 250,113 L296,112" class="ac"/><path d="M112,96 L112,69" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M107,71 L117,71 L112,64 Z" fill="#D92D20"/><path d="M112,134 L112,121" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M107,123 L117,123 L112,116 Z" fill="#D92D20"/></svg></figure></div><div class="bk"><h3>Disparo reverso</h3><p><b>Definición.</b> Activación del centro respiratorio en respuesta de la insuflación pasiva de los pulmones. Similar al doble disparo, pero estas respiraciones son iniciadas por el VM.</p><p><b>Factores determinantes:</b></p><ul><li>Esfuerzo muscular resultante de: sobredistensión, atrapamiento aéreo (hiperinsuflación), sobresedación.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 140" role="img" aria-label="Esquema de presión y flujo: disparo reverso"><path d="M14,58 L296,58" class="az"/><text x="2" y="62" class="at">P</text><path d="M16,58 L30,58 L80,16 L112,58 L162,16 L194,58 L296,58" class="ac"/><path d="M14,112 L296,112" class="az"/><text x="2" y="116" class="at">F</text><path d="M16,112 L30,112 L30,84 L110,84 L108,112 L116,112 L116,84 L192,84 L192,112 L196,136 Q214,116 250,113 L296,112" class="ac"/><path d="M112,96 L112,69" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M107,71 L117,71 L112,64 Z" fill="#D92D20"/><path d="M112,134 L112,121" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M107,123 L117,123 L112,116 Z" fill="#D92D20"/></svg></figure></div><h3 class="ckg">Ciclado</h3><div class="bk"><h3>Ciclado tardío, retrasado o prolongado</h3><p><b>Definición.</b> Ocurre cuando el tiempo inspiratorio del ventilador excede el tiempo inspiratorio neural del paciente.</p><p><b>Factores determinantes:</b></p><ul><li>Patologías obstructivas: EPOC, asma.</li><li>Fuga de aire.</li><li>Tiempo inspiratorio programado muy largo en relación con el paciente.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 104" role="img" aria-label="Esquema de presión: ciclado tardío"><path d="M14,92 L296,92" class="az"/><text x="2" y="96" class="at">P</text><text x="20" y="14" class="at">Presión</text><path d="M16,92 L30,92 Q33,100 37,92 C52,40 70,34 96,32 L206,30 L214,14 L220,32 L226,92 L296,92" class="ac"/><path d="M214,44 L214,25" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M209,27 L219,27 L214,20 Z" fill="#D92D20"/></svg></figure></div><div class="bk"><h3>Ciclado corto o prematuro</h3><p><b>Definición.</b> Ocurre cuando el tiempo neural es mayor que el tiempo inspiratorio del ventilador, éste termina la entrega de flujo, pero el esfuerzo inspiratorio del paciente continúa.</p><p><b>Factores determinantes:</b></p><ul><li>Puede condicionar un doble disparo.</li><li>Baja compliance.</li><li>SDRA.</li><li>Tiempo inspiratorio programado muy corto en relación con el paciente.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 104" role="img" aria-label="Esquema de presión: ciclado corto"><path d="M14,92 L296,92" class="az"/><text x="2" y="96" class="at">P</text><text x="20" y="14" class="at">Presión</text><path d="M16,92 L30,92 Q33,100 37,92 C52,40 70,34 96,32 L180,30 Q190,42 200,32 L208,30 L214,92 L296,92" class="ac"/><path d="M190,6 L190,27" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M185,25 L195,25 L190,32 Z" fill="#D92D20"/></svg></figure></div><h3 class="ckg">Flujo</h3><div class="bk"><h3>Flujo insuficiente</h3><p><b>Definición.</b> Se produce cuando el suministro de flujo no suple las demandas del paciente o cuando las demandas de flujo son altas y varían de una respiración a otra.</p><p><b>Factores determinantes:</b></p><ul><li>VCV: flujo programado muy bajo.</li><li>VCP y PS: presión programada muy baja.</li><li>Paciente con demanda ventilatoria y esfuerzo inspiratorio excesivo.</li></ul><figure class="asf"><svg class="asg" viewBox="0 0 300 140" role="img" aria-label="Esquema de presión y flujo: flujo insuficiente"><path d="M14,62 L296,62" class="az"/><text x="2" y="66" class="at">P</text><path d="M16,62 L30,62 Q33,70 38,58 Q52,36 66,44 Q78,50 88,26 L96,18 L104,24 L170,62 L296,62" class="ac"/><path d="M14,112 L296,112" class="az"/><text x="2" y="116" class="at">F</text><path d="M16,112 L30,112 L30,90 L104,90 L104,112 L108,136 Q126,116 162,113 L296,112" class="ac"/><path d="M66,10 L66,31" stroke="#D92D20" stroke-width="2.6" fill="none"/><path d="M61,29 L71,29 L66,36 Z" fill="#D92D20"/></svg></figure></div><p class="hint">Fuente: Holanda MA, Vasconcelos RS, Ferreira JC, Pinheiro BV. Patient-ventilator asynchrony. J Bras Pneumol. 2018. doi:10.1590/s1806-37562017000000185. Transcripción de una infografía en español; gráficos redibujados como esquemas. Puede contener errores: verificá con la fuente.</p>'));
-T.new=INFO("Novedades de esta versión",BX("<h3 class=\"th\">Versión 0.62 (<span class=\"vfecha\">7 de diciembre de 2026</span>) · versión de prueba</h3><ul><li>Botonera nueva: Emergencias y motivos de ingreso · Actividad diaria y cálculos · Estudios complementarios · Más.</li><li>«Actividad diaria y cálculos» junta las indicaciones del día y todas las calculadoras, que quedan primeras.</li><li>Nuevo «Estudios complementarios»: para pensar qué laboratorio, imágenes y otros estudios pedir, por motivo de ingreso, con buscador.</li><li>«Uso frecuente» pasa a estar dentro de Más.</li><li>Estética: encabezado compacto en todas las pantallas, íconos en Más, ajustes en una tarjeta, botonera más clara y transiciones suaves.</li><li>Cards: si cargaste el peso del paciente y hay tarjeta de ese peso, se abre directo en él.</li></ul><h3 class=\"th\">Versión 0.61 · versión de prueba</h3><ul><li>Nueva «Hoja del día» (Indicaciones y cálculos): cuidados generales para no olvidar, gases y respirador con diferencia PaCO₂−EtCO₂, inotrópicos, analgosedación, antibióticos, líquidos totales, balance y ritmo diurético. Se guarda solo en el teléfono y se comparte por WhatsApp o mail.</li><li>Buscador: reconoce siglas y nombres alternativos («tec», «sri», «iot», «pards»…) y pone primero el motivo correcto.</li><li>Botón «Volver» en todas las pantallas principales.</li><li>Motivos de ingreso: se quitó «Frecuentes».</li><li>Emergencias: triángulo de evaluación pediátrica dibujado, aclaración ¿ABC o CAB? y se quitó el bloque repetido de PARO (el botón EMERGENCIA está siempre arriba).</li><li>Fórmulas lácteas: el volumen por toma se muestra sin decimales.</li><li>Portada: la botonera pasa abajo, con el mismo formato que en el resto de la app, y el buscador es más grande y explica que busca en toda la app.</li><li>Más › La app › «Compartir la app (QR)»: mostrá el código para que otra persona instale Arucip en su teléfono.</li><li>Ícono de la app: ahora solo el emblema (cabeza con engranajes), sin letras, con los colores de la portada.</li><li>Portada más compacta: entra completa en PC y celular sin desplazarse; el logo va a la izquierda de ARUCIP en pantallas bajas.</li><li>Ícono nuevo de la app, con el logo y los colores de la portada. En Android se actualiza solo en unas horas o días; en iPhone hay que borrar el ícono de la pantalla de inicio y volver a agregarlo desde Safari.</li><li>Portada: nuevo pie con «Más información y créditos»; el logo de la Fundación Garrahan abre su sitio.</li><li>Los 87 motivos de ingreso tienen guía «Al recibirlo» y más enlaces a herramientas (en revisión médica).</li><li>Portada con buscador predictivo: signos, síntomas, motivos de ingreso, herramientas y más.</li><li>Barra inferior: Emergencias (PARO, secuencia PALS y Cards), Motivos de ingreso (por aspecto, con aparatos y sistemas adentro), Indicaciones y cálculos, Favoritos y Más.</li><li>Favoritos: fijá apartados y herramientas como tarjetas.</li><li>Más: Autocuidado y Calidad y seguridad como apartados propios.</li></ul><p class=\"hint\">Esta versión puede contener errores. Verificá siempre las dosis en la fuente original.</p>"));
+T.new=INFO("Novedades de esta versión",BX("<h3 class=\"th\">Versión 0.63 (<span class=\"vfecha\">8 de diciembre de 2026</span>) · versión de prueba</h3><ul><li>Portada con dos modos: <b>Modo emergencia</b> (lo esencial, sin distracciones: PARO, peso del paciente, Cards, signos vitales, intubación, shock, arritmias, status, anafilaxia, cuerpo extraño, intoxicaciones, Glasgow e hipoglucemia) y <b>Modo completo</b> (toda la información).</li><li>PARO en una sola pantalla, sin desplazarse: tiempo, alerta, metrónomo, fase, próximo análisis, ritmo, adrenalina y antiarrítmicos con la dosis para el peso, peso e hitos. Lo demás pasó a «Más información».</li><li>Órdenes por voz en el PARO: tocá «Voz» y decí «adrenalina», «amiodarona», «descarga», «desfibrilable», «pulso presente», «parches», «acceso», «intubado», «peso 20», «tiempo» o «resumen». La app sigue avisando en voz alta los cambios de ciclo.</li><li>Más › Académico: próximos congresos con fecha y fuente, revistas y formación.</li></ul><h3 class=\"th\">Versión 0.62 · versión de prueba</h3><ul><li>Botonera nueva: Emergencias y motivos de ingreso · Actividad diaria y cálculos · Estudios complementarios · Más.</li><li>«Actividad diaria y cálculos» junta las indicaciones del día y todas las calculadoras, que quedan primeras.</li><li>Nuevo «Estudios complementarios»: para pensar qué laboratorio, imágenes y otros estudios pedir, por motivo de ingreso, con buscador.</li><li>«Uso frecuente» pasa a estar dentro de Más.</li><li>Estética: encabezado compacto en todas las pantallas, íconos en Más, ajustes en una tarjeta, botonera más clara y transiciones suaves.</li><li>Cards: si cargaste el peso del paciente y hay tarjeta de ese peso, se abre directo en él.</li></ul><h3 class=\"th\">Versión 0.61 · versión de prueba</h3><ul><li>Nueva «Hoja del día» (Indicaciones y cálculos): cuidados generales para no olvidar, gases y respirador con diferencia PaCO₂−EtCO₂, inotrópicos, analgosedación, antibióticos, líquidos totales, balance y ritmo diurético. Se guarda solo en el teléfono y se comparte por WhatsApp o mail.</li><li>Buscador: reconoce siglas y nombres alternativos («tec», «sri», «iot», «pards»…) y pone primero el motivo correcto.</li><li>Botón «Volver» en todas las pantallas principales.</li><li>Motivos de ingreso: se quitó «Frecuentes».</li><li>Emergencias: triángulo de evaluación pediátrica dibujado, aclaración ¿ABC o CAB? y se quitó el bloque repetido de PARO (el botón EMERGENCIA está siempre arriba).</li><li>Fórmulas lácteas: el volumen por toma se muestra sin decimales.</li><li>Portada: la botonera pasa abajo, con el mismo formato que en el resto de la app, y el buscador es más grande y explica que busca en toda la app.</li><li>Más › La app › «Compartir la app (QR)»: mostrá el código para que otra persona instale Arucip en su teléfono.</li><li>Ícono de la app: ahora solo el emblema (cabeza con engranajes), sin letras, con los colores de la portada.</li><li>Portada más compacta: entra completa en PC y celular sin desplazarse; el logo va a la izquierda de ARUCIP en pantallas bajas.</li><li>Ícono nuevo de la app, con el logo y los colores de la portada. En Android se actualiza solo en unas horas o días; en iPhone hay que borrar el ícono de la pantalla de inicio y volver a agregarlo desde Safari.</li><li>Portada: nuevo pie con «Más información y créditos»; el logo de la Fundación Garrahan abre su sitio.</li><li>Los 87 motivos de ingreso tienen guía «Al recibirlo» y más enlaces a herramientas (en revisión médica).</li><li>Portada con buscador predictivo: signos, síntomas, motivos de ingreso, herramientas y más.</li><li>Barra inferior: Emergencias (PARO, secuencia PALS y Cards), Motivos de ingreso (por aspecto, con aparatos y sistemas adentro), Indicaciones y cálculos, Favoritos y Más.</li><li>Favoritos: fijá apartados y herramientas como tarjetas.</li><li>Más: Autocuidado y Calidad y seguridad como apartados propios.</li></ul><p class=\"hint\">Esta versión puede contener errores. Verificá siempre las dosis en la fuente original.</p>"));
 T.qr=INFO("Compartir la app (QR)",BX(`<p class="sub">Mostrale este código a otra persona para que instale Arucip en su teléfono.</p><div style="display:flex;justify-content:center;margin:14px 0"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAzNyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMzciIGhlaWdodD0iMzciIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMiAyaDF2MWgtMXpNMyAyaDF2MWgtMXpNNCAyaDF2MWgtMXpNNSAyaDF2MWgtMXpNNiAyaDF2MWgtMXpNNyAyaDF2MWgtMXpNOCAyaDF2MWgtMXpNMTAgMmgxdjFoLTF6TTExIDJoMXYxaC0xek0xMiAyaDF2MWgtMXpNMTQgMmgxdjFoLTF6TTE1IDJoMXYxaC0xek0xNyAyaDF2MWgtMXpNMTkgMmgxdjFoLTF6TTIwIDJoMXYxaC0xek0yMiAyaDF2MWgtMXpNMjMgMmgxdjFoLTF6TTI4IDJoMXYxaC0xek0yOSAyaDF2MWgtMXpNMzAgMmgxdjFoLTF6TTMxIDJoMXYxaC0xek0zMiAyaDF2MWgtMXpNMzMgMmgxdjFoLTF6TTM0IDJoMXYxaC0xek0yIDNoMXYxaC0xek04IDNoMXYxaC0xek0xMCAzaDF2MWgtMXpNMTEgM2gxdjFoLTF6TTEzIDNoMXYxaC0xek0xNiAzaDF2MWgtMXpNMTggM2gxdjFoLTF6TTIwIDNoMXYxaC0xek0yOCAzaDF2MWgtMXpNMzQgM2gxdjFoLTF6TTIgNGgxdjFoLTF6TTQgNGgxdjFoLTF6TTUgNGgxdjFoLTF6TTYgNGgxdjFoLTF6TTggNGgxdjFoLTF6TTExIDRoMXYxaC0xek0xMyA0aDF2MWgtMXpNMTYgNGgxdjFoLTF6TTE3IDRoMXYxaC0xek0yMSA0aDF2MWgtMXpNMjMgNGgxdjFoLTF6TTI0IDRoMXYxaC0xek0yNiA0aDF2MWgtMXpNMjggNGgxdjFoLTF6TTMwIDRoMXYxaC0xek0zMSA0aDF2MWgtMXpNMzIgNGgxdjFoLTF6TTM0IDRoMXYxaC0xek0yIDVoMXYxaC0xek00IDVoMXYxaC0xek01IDVoMXYxaC0xek02IDVoMXYxaC0xek04IDVoMXYxaC0xek0xMSA1aDF2MWgtMXpNMTIgNWgxdjFoLTF6TTE0IDVoMXYxaC0xek0xNSA1aDF2MWgtMXpNMTggNWgxdjFoLTF6TTIwIDVoMXYxaC0xek0yMiA1aDF2MWgtMXpNMjQgNWgxdjFoLTF6TTI1IDVoMXYxaC0xek0yNiA1aDF2MWgtMXpNMjggNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zMSA1aDF2MWgtMXpNMzIgNWgxdjFoLTF6TTM0IDVoMXYxaC0xek0yIDZoMXYxaC0xek00IDZoMXYxaC0xek01IDZoMXYxaC0xek02IDZoMXYxaC0xek04IDZoMXYxaC0xek0xMiA2aDF2MWgtMXpNMTcgNmgxdjFoLTF6TTE4IDZoMXYxaC0xek0xOSA2aDF2MWgtMXpNMjIgNmgxdjFoLTF6TTIzIDZoMXYxaC0xek0yNCA2aDF2MWgtMXpNMjggNmgxdjFoLTF6TTMwIDZoMXYxaC0xek0zMSA2aDF2MWgtMXpNMzIgNmgxdjFoLTF6TTM0IDZoMXYxaC0xek0yIDdoMXYxaC0xek04IDdoMXYxaC0xek0xMSA3aDF2MWgtMXpNMTMgN2gxdjFoLTF6TTE2IDdoMXYxaC0xek0xOCA3aDF2MWgtMXpNMTkgN2gxdjFoLTF6TTIxIDdoMXYxaC0xek0yNSA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zNCA3aDF2MWgtMXpNMiA4aDF2MWgtMXpNMyA4aDF2MWgtMXpNNCA4aDF2MWgtMXpNNSA4aDF2MWgtMXpNNiA4aDF2MWgtMXpNNyA4aDF2MWgtMXpNOCA4aDF2MWgtMXpNMTAgOGgxdjFoLTF6TTEyIDhoMXYxaC0xek0xNCA4aDF2MWgtMXpNMTYgOGgxdjFoLTF6TTE4IDhoMXYxaC0xek0yMCA4aDF2MWgtMXpNMjIgOGgxdjFoLTF6TTI0IDhoMXYxaC0xek0yNiA4aDF2MWgtMXpNMjggOGgxdjFoLTF6TTI5IDhoMXYxaC0xek0zMCA4aDF2MWgtMXpNMzEgOGgxdjFoLTF6TTMyIDhoMXYxaC0xek0zMyA4aDF2MWgtMXpNMzQgOGgxdjFoLTF6TTExIDloMXYxaC0xek0xMiA5aDF2MWgtMXpNMTYgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0yMCA5aDF2MWgtMXpNMjEgOWgxdjFoLTF6TTIyIDloMXYxaC0xek0yNSA5aDF2MWgtMXpNMyAxMGgxdjFoLTF6TTggMTBoMXYxaC0xek05IDEwaDF2MWgtMXpNMTAgMTBoMXYxaC0xek0xMSAxMGgxdjFoLTF6TTEyIDEwaDF2MWgtMXpNMTMgMTBoMXYxaC0xek0xNCAxMGgxdjFoLTF6TTE1IDEwaDF2MWgtMXpNMTYgMTBoMXYxaC0xek0xOSAxMGgxdjFoLTF6TTIxIDEwaDF2MWgtMXpNMjUgMTBoMXYxaC0xek0yNiAxMGgxdjFoLTF6TTI3IDEwaDF2MWgtMXpNMzMgMTBoMXYxaC0xek0zNCAxMGgxdjFoLTF6TTIgMTFoMXYxaC0xek0zIDExaDF2MWgtMXpNNCAxMWgxdjFoLTF6TTcgMTFoMXYxaC0xek0xMCAxMWgxdjFoLTF6TTExIDExaDF2MWgtMXpNMTIgMTFoMXYxaC0xek0xOSAxMWgxdjFoLTF6TTIwIDExaDF2MWgtMXpNMjEgMTFoMXYxaC0xek0yMyAxMWgxdjFoLTF6TTI0IDExaDF2MWgtMXpNMjUgMTFoMXYxaC0xek0zMCAxMWgxdjFoLTF6TTMxIDExaDF2MWgtMXpNMzIgMTFoMXYxaC0xek0zMyAxMWgxdjFoLTF6TTIgMTJoMXYxaC0xek0zIDEyaDF2MWgtMXpNNyAxMmgxdjFoLTF6TTggMTJoMXYxaC0xek05IDEyaDF2MWgtMXpNMTEgMTJoMXYxaC0xek0xNSAxMmgxdjFoLTF6TTE2IDEyaDF2MWgtMXpNMTkgMTJoMXYxaC0xek0yMiAxMmgxdjFoLTF6TTI0IDEyaDF2MWgtMXpNMzAgMTJoMXYxaC0xek0zMiAxMmgxdjFoLTF6TTMzIDEyaDF2MWgtMXpNMiAxM2gxdjFoLTF6TTQgMTNoMXYxaC0xek01IDEzaDF2MWgtMXpNOSAxM2gxdjFoLTF6TTEwIDEzaDF2MWgtMXpNMTEgMTNoMXYxaC0xek0xMiAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMTggMTNoMXYxaC0xek0xOSAxM2gxdjFoLTF6TTIwIDEzaDF2MWgtMXpNMjIgMTNoMXYxaC0xek0yMyAxM2gxdjFoLTF6TTI1IDEzaDF2MWgtMXpNMjYgMTNoMXYxaC0xek0yNyAxM2gxdjFoLTF6TTI5IDEzaDF2MWgtMXpNMzAgMTNoMXYxaC0xek0zMSAxM2gxdjFoLTF6TTMyIDEzaDF2MWgtMXpNMzMgMTNoMXYxaC0xek0zNCAxM2gxdjFoLTF6TTUgMTRoMXYxaC0xek04IDE0aDF2MWgtMXpNMTIgMTRoMXYxaC0xek0xNSAxNGgxdjFoLTF6TTE2IDE0aDF2MWgtMXpNMTcgMTRoMXYxaC0xek0xOCAxNGgxdjFoLTF6TTE5IDE0aDF2MWgtMXpNMjEgMTRoMXYxaC0xek0yMyAxNGgxdjFoLTF6TTI1IDE0aDF2MWgtMXpNMjggMTRoMXYxaC0xek0yOSAxNGgxdjFoLTF6TTIgMTVoMXYxaC0xek00IDE1aDF2MWgtMXpNNiAxNWgxdjFoLTF6TTkgMTVoMXYxaC0xek0xMSAxNWgxdjFoLTF6TTEzIDE1aDF2MWgtMXpNMTUgMTVoMXYxaC0xek0xNiAxNWgxdjFoLTF6TTE4IDE1aDF2MWgtMXpNMjAgMTVoMXYxaC0xek0yMyAxNWgxdjFoLTF6TTI2IDE1aDF2MWgtMXpNMjcgMTVoMXYxaC0xek0yOCAxNWgxdjFoLTF6TTI5IDE1aDF2MWgtMXpNMzIgMTVoMXYxaC0xek0zMyAxNWgxdjFoLTF6TTM0IDE1aDF2MWgtMXpNMyAxNmgxdjFoLTF6TTggMTZoMXYxaC0xek0xMSAxNmgxdjFoLTF6TTEyIDE2aDF2MWgtMXpNMTYgMTZoMXYxaC0xek0xOSAxNmgxdjFoLTF6TTIwIDE2aDF2MWgtMXpNMjIgMTZoMXYxaC0xek0yNCAxNmgxdjFoLTF6TTI3IDE2aDF2MWgtMXpNMjggMTZoMXYxaC0xek0yOSAxNmgxdjFoLTF6TTMwIDE2aDF2MWgtMXpNMzIgMTZoMXYxaC0xek0zMyAxNmgxdjFoLTF6TTIgMTdoMXYxaC0xek0zIDE3aDF2MWgtMXpNNSAxN2gxdjFoLTF6TTYgMTdoMXYxaC0xek05IDE3aDF2MWgtMXpNMTAgMTdoMXYxaC0xek0xMiAxN2gxdjFoLTF6TTE2IDE3aDF2MWgtMXpNMTcgMTdoMXYxaC0xek0xOCAxN2gxdjFoLTF6TTIwIDE3aDF2MWgtMXpNMjIgMTdoMXYxaC0xek0yNCAxN2gxdjFoLTF6TTI2IDE3aDF2MWgtMXpNMjcgMTdoMXYxaC0xek0zMCAxN2gxdjFoLTF6TTMxIDE3aDF2MWgtMXpNMzIgMTdoMXYxaC0xek0zNCAxN2gxdjFoLTF6TTIgMThoMXYxaC0xek0zIDE4aDF2MWgtMXpNNSAxOGgxdjFoLTF6TTYgMThoMXYxaC0xek04IDE4aDF2MWgtMXpNMTEgMThoMXYxaC0xek0xMiAxOGgxdjFoLTF6TTEzIDE4aDF2MWgtMXpNMTQgMThoMXYxaC0xek0xNiAxOGgxdjFoLTF6TTE3IDE4aDF2MWgtMXpNMTkgMThoMXYxaC0xek0yMiAxOGgxdjFoLTF6TTI0IDE4aDF2MWgtMXpNMjYgMThoMXYxaC0xek0yNyAxOGgxdjFoLTF6TTI5IDE4aDF2MWgtMXpNMzAgMThoMXYxaC0xek0zMSAxOGgxdjFoLTF6TTM0IDE4aDF2MWgtMXpNMiAxOWgxdjFoLTF6TTMgMTloMXYxaC0xek00IDE5aDF2MWgtMXpNNSAxOWgxdjFoLTF6TTkgMTloMXYxaC0xek0xMSAxOWgxdjFoLTF6TTEyIDE5aDF2MWgtMXpNMTUgMTloMXYxaC0xek0xNiAxOWgxdjFoLTF6TTE5IDE5aDF2MWgtMXpNMjEgMTloMXYxaC0xek0yMiAxOWgxdjFoLTF6TTI1IDE5aDF2MWgtMXpNMjggMTloMXYxaC0xek0zMSAxOWgxdjFoLTF6TTMyIDE5aDF2MWgtMXpNMzQgMTloMXYxaC0xek00IDIwaDF2MWgtMXpNNSAyMGgxdjFoLTF6TTggMjBoMXYxaC0xek0xMSAyMGgxdjFoLTF6TTEyIDIwaDF2MWgtMXpNMTUgMjBoMXYxaC0xek0xOCAyMGgxdjFoLTF6TTIwIDIwaDF2MWgtMXpNMjEgMjBoMXYxaC0xek0yMiAyMGgxdjFoLTF6TTIzIDIwaDF2MWgtMXpNMjQgMjBoMXYxaC0xek0yNSAyMGgxdjFoLTF6TTI3IDIwaDF2MWgtMXpNMjggMjBoMXYxaC0xek0yOSAyMGgxdjFoLTF6TTMxIDIwaDF2MWgtMXpNMzIgMjBoMXYxaC0xek0zMyAyMGgxdjFoLTF6TTM0IDIwaDF2MWgtMXpNMyAyMWgxdjFoLTF6TTQgMjFoMXYxaC0xek01IDIxaDF2MWgtMXpNNyAyMWgxdjFoLTF6TTkgMjFoMXYxaC0xek0xMCAyMWgxdjFoLTF6TTEyIDIxaDF2MWgtMXpNMTMgMjFoMXYxaC0xek0xNCAyMWgxdjFoLTF6TTE3IDIxaDF2MWgtMXpNMjQgMjFoMXYxaC0xek0yNyAyMWgxdjFoLTF6TTI4IDIxaDF2MWgtMXpNMzAgMjFoMXYxaC0xek0zMSAyMWgxdjFoLTF6TTMyIDIxaDF2MWgtMXpNMzMgMjFoMXYxaC0xek0zNCAyMWgxdjFoLTF6TTIgMjJoMXYxaC0xek01IDIyaDF2MWgtMXpNNyAyMmgxdjFoLTF6TTggMjJoMXYxaC0xek05IDIyaDF2MWgtMXpNMTEgMjJoMXYxaC0xek0xMyAyMmgxdjFoLTF6TTE0IDIyaDF2MWgtMXpNMTUgMjJoMXYxaC0xek0xNiAyMmgxdjFoLTF6TTE3IDIyaDF2MWgtMXpNMTggMjJoMXYxaC0xek0yMCAyMmgxdjFoLTF6TTIxIDIyaDF2MWgtMXpNMjMgMjJoMXYxaC0xek0yNiAyMmgxdjFoLTF6TTI5IDIyaDF2MWgtMXpNMzAgMjJoMXYxaC0xek0zMSAyMmgxdjFoLTF6TTMzIDIyaDF2MWgtMXpNMzQgMjJoMXYxaC0xek0yIDIzaDF2MWgtMXpNNiAyM2gxdjFoLTF6TTcgMjNoMXYxaC0xek05IDIzaDF2MWgtMXpNMTEgMjNoMXYxaC0xek0xNSAyM2gxdjFoLTF6TTE3IDIzaDF2MWgtMXpNMTggMjNoMXYxaC0xek0xOSAyM2gxdjFoLTF6TTI5IDIzaDF2MWgtMXpNMzAgMjNoMXYxaC0xek0zMiAyM2gxdjFoLTF6TTIgMjRoMXYxaC0xek04IDI0aDF2MWgtMXpNOSAyNGgxdjFoLTF6TTEyIDI0aDF2MWgtMXpNMTQgMjRoMXYxaC0xek0xNSAyNGgxdjFoLTF6TTE4IDI0aDF2MWgtMXpNMTkgMjRoMXYxaC0xek0yMCAyNGgxdjFoLTF6TTIxIDI0aDF2MWgtMXpNMjQgMjRoMXYxaC0xek0yNSAyNGgxdjFoLTF6TTI2IDI0aDF2MWgtMXpNMzMgMjRoMXYxaC0xek0yIDI1aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTYgMjVoMXYxaC0xek0xMCAyNWgxdjFoLTF6TTEyIDI1aDF2MWgtMXpNMTMgMjVoMXYxaC0xek0xNSAyNWgxdjFoLTF6TTE2IDI1aDF2MWgtMXpNMTcgMjVoMXYxaC0xek0xOSAyNWgxdjFoLTF6TTIxIDI1aDF2MWgtMXpNMjIgMjVoMXYxaC0xek0yNCAyNWgxdjFoLTF6TTI1IDI1aDF2MWgtMXpNMjcgMjVoMXYxaC0xek0yOSAyNWgxdjFoLTF6TTMxIDI1aDF2MWgtMXpNMzIgMjVoMXYxaC0xek0zMyAyNWgxdjFoLTF6TTIgMjZoMXYxaC0xek0zIDI2aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTcgMjZoMXYxaC0xek04IDI2aDF2MWgtMXpNOSAyNmgxdjFoLTF6TTEwIDI2aDF2MWgtMXpNMTEgMjZoMXYxaC0xek0xMiAyNmgxdjFoLTF6TTE0IDI2aDF2MWgtMXpNMTUgMjZoMXYxaC0xek0xNiAyNmgxdjFoLTF6TTE5IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI2IDI2aDF2MWgtMXpNMjcgMjZoMXYxaC0xek0yOCAyNmgxdjFoLTF6TTI5IDI2aDF2MWgtMXpNMzAgMjZoMXYxaC0xek0zMyAyNmgxdjFoLTF6TTM0IDI2aDF2MWgtMXpNMTAgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEyIDI3aDF2MWgtMXpNMTMgMjdoMXYxaC0xek0xNCAyN2gxdjFoLTF6TTE1IDI3aDF2MWgtMXpNMTYgMjdoMXYxaC0xek0xNyAyN2gxdjFoLTF6TTE4IDI3aDF2MWgtMXpNMjEgMjdoMXYxaC0xek0yMiAyN2gxdjFoLTF6TTIzIDI3aDF2MWgtMXpNMjUgMjdoMXYxaC0xek0yNiAyN2gxdjFoLTF6TTMwIDI3aDF2MWgtMXpNMzIgMjdoMXYxaC0xek0zNCAyN2gxdjFoLTF6TTIgMjhoMXYxaC0xek0zIDI4aDF2MWgtMXpNNCAyOGgxdjFoLTF6TTUgMjhoMXYxaC0xek02IDI4aDF2MWgtMXpNNyAyOGgxdjFoLTF6TTggMjhoMXYxaC0xek0xMCAyOGgxdjFoLTF6TTEyIDI4aDF2MWgtMXpNMTggMjhoMXYxaC0xek0xOSAyOGgxdjFoLTF6TTI0IDI4aDF2MWgtMXpNMjUgMjhoMXYxaC0xek0yNiAyOGgxdjFoLTF6TTI4IDI4aDF2MWgtMXpNMzAgMjhoMXYxaC0xek0zMiAyOGgxdjFoLTF6TTMzIDI4aDF2MWgtMXpNMiAyOWgxdjFoLTF6TTggMjloMXYxaC0xek0xMSAyOWgxdjFoLTF6TTEzIDI5aDF2MWgtMXpNMTQgMjloMXYxaC0xek0xNSAyOWgxdjFoLTF6TTE2IDI5aDF2MWgtMXpNMjAgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI0IDI5aDF2MWgtMXpNMjUgMjloMXYxaC0xek0yNiAyOWgxdjFoLTF6TTMwIDI5aDF2MWgtMXpNMzEgMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTMzIDI5aDF2MWgtMXpNMzQgMjloMXYxaC0xek0yIDMwaDF2MWgtMXpNNCAzMGgxdjFoLTF6TTUgMzBoMXYxaC0xek02IDMwaDF2MWgtMXpNOCAzMGgxdjFoLTF6TTEzIDMwaDF2MWgtMXpNMTUgMzBoMXYxaC0xek0xNiAzMGgxdjFoLTF6TTE4IDMwaDF2MWgtMXpNMjAgMzBoMXYxaC0xek0yMiAzMGgxdjFoLTF6TTIzIDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNiAzMGgxdjFoLTF6TTI3IDMwaDF2MWgtMXpNMjggMzBoMXYxaC0xek0yOSAzMGgxdjFoLTF6TTMwIDMwaDF2MWgtMXpNMzEgMzBoMXYxaC0xek0zNCAzMGgxdjFoLTF6TTIgMzFoMXYxaC0xek00IDMxaDF2MWgtMXpNNSAzMWgxdjFoLTF6TTYgMzFoMXYxaC0xek04IDMxaDF2MWgtMXpNMTEgMzFoMXYxaC0xek0xMyAzMWgxdjFoLTF6TTE0IDMxaDF2MWgtMXpNMTcgMzFoMXYxaC0xek0xOCAzMWgxdjFoLTF6TTIzIDMxaDF2MWgtMXpNMjcgMzFoMXYxaC0xek0yOSAzMWgxdjFoLTF6TTMwIDMxaDF2MWgtMXpNMzEgMzFoMXYxaC0xek0zMiAzMWgxdjFoLTF6TTM0IDMxaDF2MWgtMXpNMiAzMmgxdjFoLTF6TTQgMzJoMXYxaC0xek01IDMyaDF2MWgtMXpNNiAzMmgxdjFoLTF6TTggMzJoMXYxaC0xek0xMiAzMmgxdjFoLTF6TTE0IDMyaDF2MWgtMXpNMTUgMzJoMXYxaC0xek0xNiAzMmgxdjFoLTF6TTE3IDMyaDF2MWgtMXpNMTkgMzJoMXYxaC0xek0yMCAzMmgxdjFoLTF6TTIxIDMyaDF2MWgtMXpNMjMgMzJoMXYxaC0xek0yNCAzMmgxdjFoLTF6TTI1IDMyaDF2MWgtMXpNMjYgMzJoMXYxaC0xek0yOSAzMmgxdjFoLTF6TTMwIDMyaDF2MWgtMXpNMzIgMzJoMXYxaC0xek0zMyAzMmgxdjFoLTF6TTM0IDMyaDF2MWgtMXpNMiAzM2gxdjFoLTF6TTggMzNoMXYxaC0xek0xMCAzM2gxdjFoLTF6TTExIDMzaDF2MWgtMXpNMTIgMzNoMXYxaC0xek0xMyAzM2gxdjFoLTF6TTE0IDMzaDF2MWgtMXpNMTYgMzNoMXYxaC0xek0yNCAzM2gxdjFoLTF6TTI2IDMzaDF2MWgtMXpNMjcgMzNoMXYxaC0xek0yOCAzM2gxdjFoLTF6TTI5IDMzaDF2MWgtMXpNMzAgMzNoMXYxaC0xek0zMSAzM2gxdjFoLTF6TTMyIDMzaDF2MWgtMXpNMiAzNGgxdjFoLTF6TTMgMzRoMXYxaC0xek00IDM0aDF2MWgtMXpNNSAzNGgxdjFoLTF6TTYgMzRoMXYxaC0xek03IDM0aDF2MWgtMXpNOCAzNGgxdjFoLTF6TTExIDM0aDF2MWgtMXpNMTMgMzRoMXYxaC0xek0xNSAzNGgxdjFoLTF6TTE3IDM0aDF2MWgtMXpNMjAgMzRoMXYxaC0xek0yMiAzNGgxdjFoLTF6TTI0IDM0aDF2MWgtMXpNMjYgMzRoMXYxaC0xek0yNyAzNGgxdjFoLTF6TTI4IDM0aDF2MWgtMXpNMjkgMzRoMXYxaC0xek0zMyAzNGgxdjFoLTF6IiBmaWxsPSIjMTczODRBIi8+PC9zdmc+" alt="Código QR para instalar Arucip" width="240" height="240" style="width:min(70vw,260px);height:auto;border-radius:14px;border:1px solid var(--line);background:#fff"></div><p style="text-align:center;word-break:break-all"><b>https://arucip.github.io/pruebas/</b></p><h3 class="th">Quien lo escanea</h3><ol><li>Abre la cámara del celular y apunta al código.</li><li>Toca el aviso que aparece: se abre Arucip en el navegador.</li><li><b>Android (Chrome):</b> menú de tres puntos → «Instalar app».</li><li><b>iPhone (Safari):</b> botón Compartir → «Agregar a inicio». Tiene que ser Safari.</li></ol>`));
 T.inst={t:"Instalar la app",c:{html:"<p class=\"sub\">Instalada, Arucip se abre desde un ícono en la pantalla de inicio, a pantalla completa y sin conexión.</p><div class=\"card\"><div class=\"body\" style=\"padding-top:18px\"><div class=\"nt\" id=\"in-st\" role=\"status\" style=\"margin:0 0 14px\"></div><div class=\"row\" id=\"in-bw\" hidden><button class=\"btn pri w\" id=\"in-bt\" type=\"button\">Instalar ahora</button></div><h3 class=\"th\">iPhone y iPad (Safari)</h3><ol><li>Abrí el link de la app en Safari.</li><li>Tocá el botón Compartir (el cuadrado con la flecha hacia arriba).</li><li>Elegí «Agregar a inicio» y tocá «Agregar».</li></ol><h3 class=\"th\">Android (Chrome)</h3><ol><li>Abrí el link de la app en Chrome.</li><li>Tocá «Instalar ahora» (arriba) o el menú ⋮ › «Instalar app» o «Agregar a la pantalla principal».</li><li>Confirmá con «Instalar».</li></ol><h3 class=\"th\">Computadora (Chrome o Edge)</h3><ol><li>Abrí el link de la app.</li><li>Hacé clic en el ícono de instalar de la barra de direcciones o en el menú › «Instalar Arucip».</li></ol><h3 class=\"th\">Link de la app</h3><p class=\"in-lk\"><a href=\"https://gpereira-ucip.github.io/picu-pocket/\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--acc);font-weight:600;word-break:break-all\">gpereira-ucip.github.io/picu-pocket</a></p><div class=\"row\"><button class=\"btn g\" id=\"in-cp\" type=\"button\">Copiar link</button></div><p class=\"hint\">Después de instalarla, abrila una vez con internet para que quede guardada. Cuando haya una versión nueva, se actualiza al abrirla con conexión.</p></div></div>",init(b){var M={"s_inst": "Ya está instalada: la estás usando desde la pantalla de inicio.", "s_file": "Estás usando el archivo HTML descargado. Para instalarla, abrí el link de la app en el navegador.", "s_bip": "Este navegador permite instalarla con un toque.", "s_ios": "En iPhone y iPad se instala desde Safari (pasos abajo).", "s_oth": "Seguí los pasos de tu dispositivo.", "s_ok": "Listo: la app quedó instalada.", "s_no": "Instalación cancelada.", "s_cp": "Link copiado.", "s_cpno": "No se pudo copiar: mantené apretado el link para copiarlo."};var st=b.querySelector("#in-st"),bw=b.querySelector("#in-bw");function set(k){st.textContent=M[k]}function chk(){var sa=false;try{sa=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);bw.hidden=true;if(sa)set("s_inst");else if(location.protocol==="file:")set("s_file");else if(window.__bip){set("s_bip");bw.hidden=false}else if(ios)set("s_ios");else set("s_oth")}b.querySelector("#in-bt").onclick=function(){var p=window.__bip;if(!p)return;window.__bip=null;bw.hidden=true;try{p.prompt();p.userChoice.then(function(r){set(r&&r.outcome==="accepted"?"s_ok":"s_no")},function(){})}catch(e){chk()}};b.querySelector("#in-cp").onclick=function(){var u="https://gpereira-ucip.github.io/picu-pocket/";function fb(){try{var t=document.createElement("textarea");t.value=u;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=document.execCommand("copy");document.body.removeChild(t);set(ok?"s_cp":"s_cpno")}catch(e){set("s_cpno")}}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){set("s_cp")},fb)}else fb()};var on=function(){chk()};window.addEventListener("arucip-bip",on);chk();return function(){window.removeEventListener("arucip-bip",on)}}}};
 window.addEventListener("beforeinstallprompt",function(e){window.__bip=e;try{window.dispatchEvent(new Event("arucip-bip"))}catch(x){}});window.addEventListener("appinstalled",function(){window.__bip=null;try{window.dispatchEvent(new Event("arucip-bip"))}catch(x){}});
@@ -4898,7 +4898,7 @@ prefill()})()});</script><script>(function(){var t=document.querySelector(".tabs
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var VER="0.62";
+var VER="0.63";
 function sget(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
 function sset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function jget(k,d){try{return JSON.parse(sget(k,"")||"null")||d}catch(e){return d}}
@@ -7097,7 +7097,7 @@ window.ARUCIP_DATA = (function () {
   /* «‹ Volver» también en las pantallas secundarias (Checklists, Calculadoras, Cards, POCUS, Quemados, Herramientas,
      Fórmulas y Notas): vuelve a la pantalla desde la que se llegó, aunque no sea una pestaña de la barra. */
   (function () {
-    var SEC = ["ck", "calc", "tools", "burn", "bib", "pocus", "cards", "tips"], hist = [], cur = null, going = false;
+    var SEC = ["ck", "calc", "tools", "burn", "bib", "pocus", "cards", "tips", "acad"], hist = [], cur = null, going = false;
     function curView() { var v = document.querySelector(".view:not([hidden])"); return v ? v.id.slice(2) : null; }
     function ensure() {
       SEC.forEach(function (r) {
@@ -7203,6 +7203,18 @@ window.ARUCIP_DATA = (function () {
 .cw-note{margin:6px 2px 10px!important;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#B7791F 12%,var(--surf));color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.view:not([hidden]),#cover:not([hidden]) .cv-in>*{animation:none!important}}
+
+/* ---------- Académico ---------- */
+#v-acad .ac-c{display:flex;flex-direction:column;gap:10px}
+#v-acad .ac-k{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 10px 22px -18px rgba(16,42,52,.4)}
+#v-acad .ac-d{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,var(--surf));color:var(--acc);font:800 .95rem var(--disp)}
+#v-acad .ac-d.nd{background:color-mix(in srgb,#B7791F 14%,var(--surf));color:#A16207;font-size:.8rem}
+#v-acad .ac-k b{display:block;font:800 .93rem/1.25 var(--disp)}
+#v-acad .ac-k small{display:block;margin-top:3px;font-size:.8rem;line-height:1.35;color:var(--ink);opacity:.85}
+#v-acad .ac-k em{display:block;margin-top:4px;font-style:normal;font-size:.7rem;color:var(--mut)}
+#v-acad .ac-l{display:flex;align-items:center;gap:10px}
+#v-acad .ac-l>div{flex:1;min-width:0}
+#v-acad .ac-x{flex:none;color:var(--mut);font-weight:700}
 </style><script>/* Arucip · pulido final (7/12/2026): íconos en cada opción de «Más». Solo estética. */
 (function () {
   var P = {
@@ -7270,6 +7282,514 @@ window.ARUCIP_DATA = (function () {
     }
   }
   new MutationObserver(function (ms) { if (ms.some(function (m) { return m.target.id !== "cw-note"; })) check(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+})();
+</script>
+<style>/* Arucip · Paro en una sola pantalla (7/12/2026). Solo la pestaña «Paro»; «Más información» queda igual. */
+.pv.pv-1s:not(.pv-i){display:flex;flex-direction:column;gap:8px;min-height:100dvh;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.pv.pv-1s:not(.pv-i)>*{margin-top:0!important;margin-bottom:0!important}
+.pv.pv-1s .pv-top{padding-top:4px}
+.pv.pv-1s .pv-tb{display:flex;gap:8px;align-items:center}
+.pv.pv-1s .pv-tabs{order:1}
+.pv.pv-1s .pv-vc{order:2}
+.pv.pv-1s .pv-alert{order:3;max-height:96px;overflow:auto;font-size:.9rem!important;line-height:1.35!important;padding:9px 12px!important}
+.pv.pv-1s #pv-re{order:4}
+.pv.pv-1s .pv-met{order:5}
+.pv.pv-1s #pv-an{order:6}
+.pv.pv-1s .pv-act{order:7}
+.pv.pv-1s .pv-wb{order:8}
+.pv.pv-1s .pv-hb{order:9}
+.pv.pv-1s .pv-dots{display:none!important}
+
+/* Metrónomo · fase · próximo análisis en una fila */
+.pv.pv-1s .pv-met{display:grid!important;grid-template-columns:1.05fr .9fr 1.05fr;gap:8px}
+.pv.pv-1s .pv-met>*{min-width:0;margin:0!important;padding:8px 6px!important}
+.pv.pv-1s .pv-hr b{font-size:2.3rem!important;line-height:1}
+.pv.pv-1s .pv-hr small,.pv.pv-1s .pv-cnt small{font-size:.66rem!important;line-height:1.15}
+.pv.pv-1s .pv-cnt b{font-size:1.35rem!important}
+.pv.pv-1s .pv-cyc{display:flex;flex-direction:column;justify-content:center;text-align:center}
+.pv.pv-1s .pv-cyc .pv-row{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pv.pv-1s .pv-cyc .pv-row span{font-size:.66rem;line-height:1.15;opacity:.85}
+.pv.pv-1s .pv-cyc .pv-row b{font-size:1.45rem}
+.pv.pv-1s .pv-cyc .pv-bar{margin-top:6px}
+
+/* Análisis de ritmo: sin texto largo */
+.pv.pv-1s #pv-an>.pv-p{display:none}
+.pv.pv-1s #pv-an{padding:10px!important}
+.pv.pv-1s #pv-an .pv-sh{font-size:.88rem;line-height:1.35;margin-bottom:8px}
+.pv.pv-1s #pv-rb button{padding:10px 6px!important;min-height:58px}
+
+/* Adrenalina | antiarrítmicos */
+.pv.pv-1s .pv-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pv.pv-1s .pv-act>.pv-box{margin:0!important;padding:10px!important;display:flex;flex-direction:column;gap:6px}
+.pv.pv-1s .pv-act .pv-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 6px}
+.pv.pv-1s .pv-act .pv-row span{font-size:.82rem;font-weight:700;line-height:1.2}
+.pv.pv-1s .pv-act .pv-row b{font-size:.78rem;white-space:nowrap}
+.pv.pv-1s #pv-epd,.pv.pv-1s #pv-aad{display:none}
+.pv.pv-1s .pv-dl{margin:0;font-size:.78rem;line-height:1.3;opacity:.9}
+.pv.pv-1s .pv-act .pv-big{margin:0!important;min-height:50px;padding:8px 6px!important;font-size:.88rem!important;line-height:1.2}
+.pv.pv-1s .pv-act .pv-big+.pv-big{margin-top:6px!important}
+.pv.pv-1s #pv-epb{flex:1;max-height:110px}
+
+/* Peso compacto */
+.pv.pv-1s .pv-wb{padding:8px 10px!important}
+.pv.pv-1s .pv-wb .pv-w{display:flex;align-items:center;gap:10px}
+.pv.pv-1s .pv-wb .pv-w span{flex:none;font-size:.82rem;font-weight:700}
+.pv.pv-1s .pv-wb .pv-w input{flex:1;min-width:0;height:42px}
+.pv.pv-1s .pv-wb .pv-wa{margin-top:4px}
+.pv.pv-1s .pv-wb .pv-wa summary{font-size:.8rem}
+
+/* Hitos: una sola fila que se desliza de costado */
+.pv.pv-1s .pv-hb{padding:8px 10px!important}
+.pv.pv-1s .pv-hb .pv-sec{display:none}
+.pv.pv-1s .pv-hb .pv-hn{display:none}
+.pv.pv-1s .pv-hb .pv-chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px}
+.pv.pv-1s .pv-hb .pv-chips::-webkit-scrollbar{display:none}
+.pv.pv-1s .pv-hb .pv-chips button{flex:none;white-space:nowrap;font-size:.8rem;padding:8px 12px}
+
+/* «Más información»: lo que se movió */
+.pv-mv{margin:6px 0 14px}
+.pv-mvh{margin:6px 2px 10px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;opacity:.75}
+.pv-mv>.pv-box,.pv-mv>.pv-rate,.pv-mv>details{margin:0 0 10px!important}
+
+/* Micrófono y barra de voz */
+.pv-mic{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:700 .85rem var(--sans,system-ui);cursor:pointer;opacity:.85}
+.pv-mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pv-mic[aria-pressed="true"]{background:#C62828;border-color:#C62828;color:#fff;opacity:1;animation:pv-mic 1.4s ease-in-out infinite}
+@keyframes pv-mic{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.45)}50%{box-shadow:0 0 0 8px rgba(198,40,40,0)}}
+.pv-vc{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:rgba(127,127,127,.12);font-size:.82rem;line-height:1.3}
+.pv-vc i{flex:none;width:9px;height:9px;border-radius:50%;background:#9AA4A8}
+.pv-vc i.ok{background:#2E9E5B}
+@media (prefers-reduced-motion:reduce){.pv-mic[aria-pressed="true"]{animation:none}}
+
+/* Teléfonos bajos: un poco más compacto */
+@media (max-height:740px){
+  .pv.pv-1s:not(.pv-i){gap:6px}
+  .pv.pv-1s .pv-alert{max-height:72px}
+  .pv.pv-1s .pv-hr b{font-size:1.9rem!important}
+  .pv.pv-1s .pv-act .pv-big{min-height:44px}
+}
+
+/* Durante el análisis de ritmo, la botonera de ritmo ocupa el lugar de peso e hitos */
+.pv.pv-1s:not(.pv-i):has(#pv-an:not([hidden])) .pv-hb,
+.pv.pv-1s:not(.pv-i):has(#pv-an:not([hidden])) .pv-wb{display:none!important}
+@media (max-height:740px){
+  .pv.pv-1s .pv-alert{max-height:60px}
+  .pv.pv-1s .pv-met>*{padding:6px 4px!important}
+  .pv.pv-1s .pv-act>.pv-box{padding:8px!important;gap:4px}
+  .pv.pv-1s #pv-epb{max-height:84px}
+  .pv.pv-1s .pv-act .pv-big{min-height:40px;font-size:.82rem!important}
+  .pv.pv-1s .pv-wb .pv-wa{display:none}
+  .pv.pv-1s .pv-wb .pv-w input{height:38px}
+}
+</style><script>/* Arucip · Paro en UNA sola pantalla y órdenes por voz (pedido del 7/12/2026).
+   - Pestaña «Paro»: solo lo vital (tiempo, alerta, metrónomo, fase, próximo análisis, ritmo, adrenalina,
+     antiarrítmicos, peso e hitos), sin desplazarse. Todo lo demás (guía del ciclo, H y T, ritmos dibujados,
+     bradicardia, posparo, debriefing, informe, registro, frecuencia) pasa a «Más información».
+   - Órdenes por voz: con el micrófono activo, decir «adrenalina», «amiodarona», «descarga», «desfibrilable»,
+     «pulso presente», «parches», «acceso», «intubado», «peso 20», «tiempo» o «resumen» toca el botón que corresponde.
+   No cambia dosis ni lógica del paro: solo reacomoda la pantalla y aprieta los mismos botones. */
+(function () {
+  function init() {
+    var ov = document.getElementById("paro-ov");
+    var pv = ov && ov.querySelector(".pv");
+    var info = document.getElementById("pv-info");
+    if (!pv || !info || pv.classList.contains("pv-1s")) return !!pv;
+    var E = function (id) { return document.getElementById(id); };
+    var box = function (id) { var e = E(id); return e && e.closest(".pv-box"); };
+    pv.classList.add("pv-1s");
+
+    /* 1. Próximo análisis dentro de la fila del metrónomo */
+    var cyb = box("pv-cy"), met = pv.querySelector(".pv-met");
+    if (cyb && met) { cyb.classList.add("pv-cyc"); met.appendChild(cyb); }
+
+    /* 2. Adrenalina y antiarrítmicos lado a lado */
+    var epi = box("pv-epb"), aa = box("pv-aab"), act = document.createElement("div");
+    act.className = "pv-act";
+    if (epi && aa) { epi.parentNode.insertBefore(act, epi); act.appendChild(epi); act.appendChild(aa); }
+    var dl = document.createElement("p"); dl.className = "pv-dl"; dl.id = "pv1-epd"; if (epi) epi.insertBefore(dl, E("pv-epb"));
+    var dl2 = document.createElement("p"); dl2.className = "pv-dl"; dl2.id = "pv1-aad"; if (aa) aa.insertBefore(dl2, E("pv-aab"));
+
+    /* 3. Peso arriba de los hitos, compacto */
+    var wb = box("pv-w"), hb = box("pv-hit");
+    if (wb) wb.classList.add("pv-wb");
+    if (hb) hb.classList.add("pv-hb");
+    if (wb && hb) hb.parentNode.insertBefore(wb, hb);
+
+    /* 4. Lo no vital pasa a «Más información» (mismos elementos, mismos botones) */
+    var sec = document.createElement("div"); sec.className = "pv-mv";
+    sec.innerHTML = '<h3 class="pv-mvh">Durante el paro</h3>';
+    var dos = E("pv-dos"), cpd = E("pv-cpd");
+    var dbox = document.createElement("div"); dbox.className = "pv-box"; dbox.innerHTML = '<div class="pv-sec">Dosis para el peso cargado</div>';
+    if (dos) dbox.appendChild(dos); if (cpd) dbox.appendChild(cpd);
+    [E("pv-cgb"), pv.querySelector(".pv-rate"), dbox].forEach(function (n) { if (n) sec.appendChild(n); });
+    Array.prototype.slice.call(pv.children).forEach(function (n) {
+      if (n.tagName === "DETAILS") sec.appendChild(n);
+    });
+    var nt = pv.querySelector(":scope > .pv-nt"); if (nt) sec.appendChild(nt);
+    info.insertBefore(sec, info.firstChild);
+    /* «Ver cómo se ve cada ritmo» ahora abre la pestaña de información */
+    var rth = E("pv-rth");
+    if (rth) rth.addEventListener("click", function () { var t = E("pv-tab2"); if (t) t.click(); setTimeout(function () { var d = E("pv-rt"); if (d) { d.open = true; d.scrollIntoView({ block: "start" }); } }, 30); }, true);
+
+    /* 5. Dosis cortas debajo de cada botón (mismas fórmulas y topes que el modo PARO) */
+    var sf = function (v) { return isFinite(v) ? parseFloat(v.toPrecision(3)).toString().replace(".", ",") : "–"; };
+    function upd() {
+      var w = parseFloat((E("pv-w") || {}).value);
+      if (w > 0) {
+        dl.innerHTML = "<b>" + sf(Math.min(0.1 * w, 10)) + " mL</b> de 1:10.000 (" + sf(Math.min(0.01 * w, 1)) + " mg)";
+        dl2.innerHTML = "Amio <b>" + sf(Math.min(5 * w, 300)) + " mg</b> · Lido <b>" + sf(Math.min(w, 100)) + " mg</b>";
+      } else { dl.textContent = "Cargá el peso para ver la dosis"; dl2.textContent = "Cargá el peso para ver la dosis"; }
+    }
+    var wi = E("pv-w"); if (wi) wi.addEventListener("input", upd);
+    new MutationObserver(function () { if (!ov.hidden) upd(); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    upd();
+
+    voz(ov, E);
+    return true;
+  }
+
+  /* ---------- Órdenes por voz ---------- */
+  function voz(ov, E) {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var top = ov.querySelector(".pv-tb");
+    if (!top) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "pv-mic"; b.className = "pv-mic"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voz</span>';
+    b.title = "Órdenes por voz";
+    top.insertBefore(b, top.firstChild);
+    var bar = document.createElement("div"); bar.id = "pv-vc"; bar.className = "pv-vc"; bar.hidden = true; bar.setAttribute("aria-live", "polite");
+    var tabs = ov.querySelector(".pv-tabs"); tabs.parentNode.insertBefore(bar, tabs.nextSibling);
+
+    var rec = null, on = false, quietUntil = 0, last = {};
+    var nz = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    var vis = function (id) { var e = E(id); return e && !e.hidden && e.offsetParent !== null; };
+    function show(t, ok) { bar.hidden = false; bar.innerHTML = '<i class="' + (ok ? "ok" : "") + '"></i>' + t; }
+    function talk(t) {
+      try {
+        var s = window.speechSynthesis; if (!s) return;
+        var u = new SpeechSynthesisUtterance(t); u.lang = "es-AR";
+        var v = (s.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (v) { u.voice = v; u.lang = v.lang; }
+        quietUntil = Date.now() + 2500; s.speak(u);
+      } catch (e) {}
+    }
+    function press(id, label, cool) {
+      var el = E(id);
+      if (!el || el.hidden || el.disabled) { show("Dijiste «" + label + "», pero ahora no corresponde."); return; }
+      if (cool && last[id] && Date.now() - last[id] < cool) { show(label + ": ya registrado hace instantes. No se repitió."); return; }
+      last[id] = Date.now(); el.click(); show(label + " ✓", true); talk(label + " registrada");
+    }
+    function hit(h, label) {
+      var el = ov.querySelector('#pv-hit [data-h="' + h + '"]');
+      if (!el) return;
+      if (el.getAttribute("aria-pressed") === "true") { show(label + ": ya estaba marcado."); return; }
+      el.click(); show(label + " ✓", true); talk(label);
+    }
+    function rh(r, label) {
+      var el = ov.querySelector('#pv-rb [data-rh="' + r + '"]');
+      if (!vis("pv-an") || !el || E("pv-rb").hidden) { show("Dijiste «" + label + "»: se marca en el análisis de ritmo."); return; }
+      el.click(); show(label + " ✓", true); talk(label);
+    }
+    function act(raw) {
+      var t = nz(raw).trim();
+      if (!t) return;
+      var m;
+      if (/\b(no desfibrilable|asistolia|aesp|actividad electrica sin pulso)\b/.test(t)) return rh("ns", "No desfibrilable");
+      if (/\b(desfibrilable|fibrilacion|taquicardia ventricular)\b/.test(t)) return rh("sh", "Desfibrilable");
+      if (/\b(pulso presente|tiene pulso|recupero pulso|volvio el pulso|rosc|retorno de circulacion)\b/.test(t) && !/\b(no tiene|sin) pulso\b/.test(t)) return rh("rosc", "Pulso presente");
+      if (/\b(descarga|descargue|descargamos|choque)\b/.test(t)) return press("pv-shk", "Descarga", 20000);
+      if (/\badrenalina\b/.test(t) && !/\b(prepar|proxima|cuando)/.test(t)) return press("pv-epb", "Adrenalina", 60000);
+      if (/\bamiodarona\b/.test(t)) return press("pv-aab", "Amiodarona", 60000);
+      if (/\blidocaina\b/.test(t)) return press("pv-aal", "Lidocaína", 60000);
+      if (/\bparches?\b/.test(t)) return hit("Parches colocados", "Parches colocados");
+      if (/\b(acceso|intraosea|via venosa|via periferica)\b/.test(t)) return hit("Acceso IV/IO obtenido", "Acceso IV/IO");
+      if (/\boxigeno\b/.test(t)) return hit("Oxígeno al 100%", "Oxígeno al 100 %");
+      if (/\b(intubad|tubo|via aerea avanzada)/.test(t)) {
+        var adv = E("pv-adv"); if (adv && adv.getAttribute("aria-pressed") !== "true") { adv.click(); show("Vía aérea avanzada ✓", true); talk("Vía aérea avanzada"); } else show("Vía aérea avanzada: ya estaba marcada.");
+        return;
+      }
+      if ((m = t.match(/\bpeso\D{0,12}(\d+(?:[.,]\d+)?)/))) {
+        var w = E("pv-w"); if (w) { w.value = m[1].replace(",", "."); w.dispatchEvent(new Event("input", { bubbles: true })); show("Peso " + m[1] + " kg ✓", true); talk("Peso " + m[1] + " kilos"); }
+        return;
+      }
+      if (/\b(tiempo|cuanto llevamos)\b/.test(t)) { var tt = (E("pv-t") || {}).textContent || ""; var p = tt.split(":"); talk("Llevamos " + (+p[0]) + " minutos y " + (+p[1]) + " segundos"); show("Tiempo de RCP: " + tt, true); return; }
+      if (/\bresumen\b/.test(t)) { var sm = E("pv-sum"); if (sm) sm.click(); show("Resumen en voz alta ✓", true); return; }
+      show("Escuché «" + raw.trim() + "»: no es una orden.");
+    }
+    function startRec() {
+      if (!SR) { show("Este navegador no reconoce la voz. Probá con Chrome (Android) o Safari (iPhone)."); b.setAttribute("aria-pressed", "false"); return; }
+      try {
+        rec = new SR(); rec.lang = "es-AR"; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 1;
+        rec.onresult = function (ev) {
+          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+            if (!ev.results[i].isFinal) continue;
+            var speaking = window.speechSynthesis && window.speechSynthesis.speaking;
+            if (speaking || Date.now() < quietUntil) continue; /* no escuchar a la propia app */
+            act(ev.results[i][0].transcript);
+          }
+        };
+        rec.onerror = function (e) {
+          if (e.error === "not-allowed" || e.error === "service-not-allowed") { on = false; b.setAttribute("aria-pressed", "false"); show("Sin permiso para el micrófono. Habilitalo en el navegador."); }
+          else if (e.error === "network") show("El reconocimiento de voz necesita conexión en este teléfono.");
+        };
+        rec.onend = function () { if (on && !ov.hidden) { try { rec.start(); } catch (x) {} } };
+        rec.start(); show("Escuchando. Decí: adrenalina, descarga, desfibrilable, pulso presente, peso 20…", true);
+      } catch (e) { show("No se pudo activar el micrófono."); }
+    }
+    b.addEventListener("click", function () {
+      on = !on; b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) startRec(); else { try { rec && rec.stop(); } catch (e) {} bar.hidden = true; }
+    });
+    new MutationObserver(function () { if (ov.hidden && on) { on = false; b.setAttribute("aria-pressed", "false"); try { rec && rec.stop(); } catch (e) {} bar.hidden = true; } }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    window.ARUCIP_VOZ = { probar: act };
+  }
+
+  if (!init()) { var n = 0, t = setInterval(function () { if (init() || ++n > 40) clearInterval(t); }, 250); }
+})();
+</script>
+<style>/* Arucip · Modo emergencia y botones de modo en la portada (7/12/2026). */
+
+/* ---------- Portada: dos modos ---------- */
+.cv-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:4px 0 14px}
+.cv-mode{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 12px;border-radius:18px;border:1.5px solid var(--line,rgba(0,0,0,.12));background:var(--surf,#fff);color:var(--ink,#16323C);cursor:pointer;box-shadow:0 10px 24px -18px rgba(16,42,52,.45);font:inherit;min-height:68px;transition:transform .12s ease}
+.cv-mode:active{transform:scale(.97)}
+.cv-mode b{display:block;font:800 .95rem/1.15 var(--disp,Montserrat,system-ui)}
+.cv-mode small{display:block;margin-top:3px;font-size:.72rem;line-height:1.25;opacity:.75}
+.cv-mi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--acc,#1F4E5F) 12%,transparent);color:var(--acc,#1F4E5F)}
+.cv-mi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv-mode.cv-me{background:linear-gradient(150deg,#D84315,#B71C1C);border-color:transparent;color:#fff}
+.cv-mode.cv-me .cv-mi{background:rgba(255,255,255,.18);color:#fff}
+.cv-mode.cv-me small{opacity:.9}
+
+/* ---------- Pantalla del modo emergencia ---------- */
+body.emer .tabs{display:none!important}
+body.emer .view>.back[data-rb]{display:none!important}
+.em-bar{display:none}
+body.emer .em-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;padding:6px;border-radius:24px;background:var(--surf,#fff);border:1px solid var(--line,rgba(0,0,0,.1));box-shadow:0 14px 30px -14px rgba(0,0,0,.4)}
+.em-bar button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:0;border-radius:18px;background:transparent;color:var(--ink,#16323C);font:700 .9rem var(--disp,Montserrat,system-ui);cursor:pointer}
+.em-bar button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.em-bar #em-home{background:color-mix(in srgb,#C62828 12%,transparent);color:#B71C1C}
+:root[data-mode=dark] .em-bar #em-home{color:#FF8A80}
+body.emer main,body.emer .wrap{padding-bottom:96px}
+
+#v-emer .em-hd h2{margin:4px 0 0}
+#v-emer .em-hd .sub{margin:4px 0 12px}
+.em-paro{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:22px;background:linear-gradient(150deg,#E53935,#B71C1C);color:#fff;text-align:left;cursor:pointer;box-shadow:0 16px 30px -16px rgba(183,28,28,.8);font:inherit}
+.em-paro:active{transform:scale(.98)}
+.em-pi{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18)}
+.em-pi svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.em-paro b{display:block;font:800 1.35rem/1.1 var(--disp,Montserrat,system-ui);letter-spacing:.02em}
+.em-paro small{display:block;margin-top:4px;font-size:.82rem;opacity:.92}
+
+.em-w{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:18px;background:var(--surf,#fff);border:1.5px solid var(--line,rgba(0,0,0,.12))}
+.em-w span{flex:none;font:700 .92rem var(--disp,Montserrat,system-ui)}
+.em-w input{flex:1;min-width:0;height:44px;border:0;background:transparent;color:var(--ink);font:800 1.4rem var(--sans,system-ui);text-align:right;outline:none}
+.em-w em{font-style:normal;font-weight:700;opacity:.7}
+.em-wn{margin:6px 4px 12px;font-size:.78rem;color:var(--mut)}
+
+.em-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.em-t{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:18px;background:var(--surf,#fff);border:1px solid var(--line,rgba(0,0,0,.1));color:var(--ink);text-decoration:none;min-height:92px;box-shadow:0 10px 22px -18px rgba(16,42,52,.45);transition:transform .12s ease}
+.em-t:active{transform:scale(.97)}
+.em-t b{font:800 .95rem/1.2 var(--disp,Montserrat,system-ui)}
+.em-t small{font-size:.74rem;line-height:1.25;color:var(--mut)}
+.em-i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,#C62828 11%,transparent);color:#B71C1C;margin-bottom:4px}
+:root[data-mode=dark] .em-i{color:#FF8A80}
+.em-i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.em-ft{margin:14px 4px 0}
+@media (min-width:700px){.em-g{grid-template-columns:repeat(3,1fr)}}
+#v-emer{margin-top:-64px}
+</style><script>/* Arucip · Modo emergencia (pedido de Gonzalo del 7/12/2026).
+   Dos formas de usar la app desde la portada:
+   - «Modo emergencia»: una sola pantalla con lo esencial para las primeras horas de un paciente crítico,
+     sin barra de abajo ni distractores. Todo lo que abre es contenido que la app ya tenía.
+   - «Modo completo»: la app de siempre, con toda la información desarrollada.
+   La selección de herramientas es de diseño (qué mostrar primero); no agrega contenido clínico. */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var IC = {
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/>',
+    card: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    vital: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    tube: '<path d="M7 3v8a5 5 0 0 0 10 0V3"/><path d="M12 16v5M9 21h6"/>',
+    drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    slow: '<path d="M3 12h5l1.5-4 3 8 1.5-4H21"/><path d="M17 5l3 3-3 3"/>',
+    fast: '<path d="M2 12h3l1-3 2 6 1-3h2l1-3 2 6 1-3h2l1-3 2 6 1-3h1"/>',
+    brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+    alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+    lung: '<path d="M12 4v8M12 12c-2 0-3-2-5-2-2 0-3 3-3 6 0 2 1 4 3 4 3 0 5-2 5-5M12 12c2 0 3-2 5-2 2 0 3 3 3 6 0 2-1 4-3 4-3 0-5-2-5-5"/>',
+    flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    sugar: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6M12 9v6"/>',
+    shock: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
+  };
+  /* [título, subtítulo, ícono, tipo, destino] · tipo: tool | go | case */
+  var TILES = [
+    ["Cards", "Medicación por peso", "card", "go", "cards"],
+    ["Signos vitales", "Normales por edad", "vital", "tool", "pals"],
+    ["Intubación", "Secuencia rápida", "tube", "tool", "sri"],
+    ["Shock", "Reconocer y tipo", "shock", "tool", "recshock"],
+    ["Shock séptico", "Al recibirlo", "drop", "case", "shs"],
+    ["Bradicardia", "Con pulso", "slow", "tool", "bradi"],
+    ["Taquicardia", "Con pulso", "fast", "tool", "taqui"],
+    ["Status epiléptico", "Paso a paso", "brain", "tool", "stat"],
+    ["Anafilaxia", "Paso a paso", "alert", "tool", "anaf"],
+    ["Cuerpo extraño", "Vía aérea", "lung", "tool", "cuerpo"],
+    ["Intoxicaciones", "Antídotos por peso", "flask", "tool", "tox"],
+    ["Glasgow", "Lactante, niño, adulto", "eye", "tool", "gcs"],
+    ["Hipoglucemia grave", "Al recibirlo", "sugar", "case", "hip"]
+  ];
+  var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+
+  function gw() { try { return String(JSON.parse(localStorage.getItem("arucip") || "{}").gw || ""); } catch (e) { return ""; } }
+  function setW(v) {
+    var g = document.getElementById("gw");
+    if (g) { g.value = v; g.dataset.wt = "1"; g.dispatchEvent(new Event("input", { bubbles: true })); }
+    else { try { var s = JSON.parse(localStorage.getItem("arucip") || "{}"); s.gw = v; localStorage.setItem("arucip", JSON.stringify(s)); } catch (e) {} }
+  }
+
+  function render() {
+    var v = document.getElementById("v-emer");
+    if (!v) return;
+    v.innerHTML =
+      '<div class="em-hd"><div><h2>Modo emergencia</h2><p class="sub">Lo esencial, sin distracciones.</p></div></div>' +
+      '<button type="button" class="em-paro" id="em-paro"><span class="em-pi">' + svg("heart") + '</span><span><b>PARO · RCP</b><small>Metrónomo, ritmo, adrenalina y descargas</small></span></button>' +
+      '<label class="em-w"><span>Peso del paciente</span><input id="em-w" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + esc(gw()) + '"><em>kg</em></label>' +
+      '<p class="em-wn">Se usa en Cards, el paro y todas las calculadoras.</p>' +
+      '<div class="em-g">' + TILES.map(function (t) {
+        var attr = t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
+        return '<a href="#" class="em-t" ' + attr + '><span class="em-i">' + svg(t[2]) + '</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + "</small></a>";
+      }).join("") + "</div>" +
+      '<p class="hint em-ft">Contenido de la app, ⚕ pendiente de revisión médica. Para todo lo demás, volvé al modo completo.</p>';
+  }
+
+  function enter() {
+    document.body.classList.add("emer");
+    render();
+    if (window.ARUCIP_GO) window.ARUCIP_GO("emer");
+    try { sessionStorage.setItem("arucip-modo", "emer"); } catch (e) {}
+  }
+  function exit() {
+    document.body.classList.remove("emer");
+    try { sessionStorage.removeItem("arucip-modo"); } catch (e) {}
+    var t = document.querySelector('.tabs button[data-v="triage"]'); if (t) t.click();
+  }
+
+  function setup() {
+    var main = document.getElementById("v-est");
+    if (!main || document.getElementById("v-emer")) return;
+    var sec = document.createElement("section");
+    sec.className = "view"; sec.id = "v-emer"; sec.hidden = true;
+    main.parentNode.insertBefore(sec, main.nextSibling);
+
+    /* Barra inferior propia del modo emergencia */
+    var bar = document.createElement("nav");
+    bar.className = "em-bar"; bar.setAttribute("aria-label", "Modo emergencia");
+    bar.innerHTML = '<button type="button" id="em-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/></svg>Emergencia</button>' +
+      '<button type="button" id="em-exit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Modo completo</button>';
+    document.body.appendChild(bar);
+
+    /* Portada: dos botones de modo */
+    var panel = document.getElementById("cv-panel");
+    if (panel && !document.getElementById("cv-modes")) {
+      var m = document.createElement("div");
+      m.className = "cv-modes"; m.id = "cv-modes";
+      m.innerHTML = '<button type="button" class="cv-mode cv-me" id="cv-emer"><span class="cv-mi">' + svg("shock") + '</span><span><b>Modo emergencia</b><small>Lo esencial, sin distracciones</small></span></button>' +
+        '<button type="button" class="cv-mode" id="cv-full"><span class="cv-mi">' + svg("card") + '</span><span><b>Modo completo</b><small>Toda la información desarrollada</small></span></button>';
+      panel.parentNode.insertBefore(m, panel);
+    }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target : null; if (!t) return;
+      if (t.closest("#cv-emer") || t.closest("#cv-full")) {
+        var em = !!t.closest("#cv-emer");
+        var n = document.querySelector('#cover .cv-n[data-tab="triage"]');
+        if (n) n.click();
+        var k = 0, cv = document.getElementById("cover");
+        var w = setInterval(function () {
+          if ((cv && !cv.hidden) && ++k < 40) return;
+          clearInterval(w);
+          setTimeout(function () { if (em) enter(); else if (document.body.classList.contains("emer")) exit(); }, 80);
+        }, 50);
+        return;
+      }
+      if (t.closest("#em-home")) { if (window.ARUCIP_GO) window.ARUCIP_GO("emer"); return; }
+      if (t.closest("#em-exit")) { exit(); return; }
+      if (t.closest("#em-paro")) { var p = document.getElementById("paro"); if (p) p.click(); return; }
+      var g = t.closest("[data-em-go]"); if (g) { e.preventDefault(); window.ARUCIP_GO(g.getAttribute("data-em-go")); return; }
+      var c = t.closest("[data-em-case]"); if (c) { e.preventDefault(); window.ARUCIP_HUBS && window.ARUCIP_HUBS.openCase(c.getAttribute("data-em-case")); return; }
+    });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") setW(e.target.value); });
+    /* Si se toca la barra normal (no debería verse), sale del modo */
+    document.addEventListener("click", function (e) { if (e.isTrusted && e.target.closest && e.target.closest(".tabs button") && document.body.classList.contains("emer")) { document.body.classList.remove("emer"); try { sessionStorage.removeItem("arucip-modo"); } catch (x) {} } }, true);
+
+    render();
+    try { if (sessionStorage.getItem("arucip-modo") === "emer") { var cv = document.getElementById("cover"); if (!cv || cv.hidden) enter(); } } catch (e) {}
+    window.ARUCIP_EMER = { enter: enter, exit: exit };
+  }
+  if (document.readyState === "complete") setup(); else window.addEventListener("load", setup);
+})();
+</script><script>/* Arucip · «Académico» dentro de Más (pedido del 7/12/2026): próximos congresos, revistas y formación.
+   Fechas verificadas el 8/12/2026 en los sitios oficiales o de agenda citados en cada ítem.
+   Para actualizar: editar CONG (fecha ISO para ordenar y ocultar los que ya pasaron). */
+(function () {
+  var ACT = "8 de diciembre de 2026";
+  /* [fecha de fin ISO o "" si no hay fecha, título, cuándo y dónde, enlace, fuente] */
+  var CONG = [
+    ["2027-03-16", "2027 Critical Care Congress (SCCM)", "14 al 16 de marzo de 2027 · San Diego Convention Center, San Diego, EE. UU.", "https://www.sccm.org/Annual-Congress/Future-Congress-Dates", "sccm.org"],
+    ["2027-05-28", "XVIII Congreso Nacional de Medicina Crítica y Cuidado Intensivo (AMCI, Colombia)", "26 al 28 de mayo de 2027 · Ágora Bogotá. Tiene sección de cuidados intensivos pediátricos.", "https://www.congresoamci.com/conferencia/cuidados-intensivos-pediatricos/", "congresoamci.com"],
+    ["2027-06-30", "ESPNIC 2027 · 36.º congreso europeo de cuidados intensivos pediátricos y neonatales", "Junio de 2027 · días y sede a confirmar en el sitio oficial.", "https://www.espnic-online.org/", "agenda clocate.com; confirmar en espnic-online.org"],
+    ["2027-11-19", "XXI Congreso Latinoamericano de Pediatría (ALAPE)", "16 al 19 de noviembre de 2027 · Centro Parque, Santiago de Chile.", "https://www.sochipe.cl/", "sochipe.cl"],
+    ["", "Congreso Argentino e Internacional de Terapia Intensiva (SATI), con el Congreso de Terapia Intensiva Pediátrica", "Se hace todos los años; la fecha de 2027 todavía no está publicada.", "https://www.sati.org.ar/", "sati.org.ar"],
+    ["", "Congresos y Eventos SAP, con el Congreso Argentino de Emergencias y Cuidados Críticos en Pediatría", "La fecha de 2027 todavía no está publicada (2026 fue del 24 al 27 de septiembre).", "https://www.sap.org.ar/", "sap.org.ar"],
+    ["", "Congreso Latinoamericano de Cuidados Intensivos Pediátricos (SLACIP)", "El 17.º fue en Mérida (México), en noviembre de 2025; el próximo todavía no tiene fecha publicada.", "https://www.slacip.com/", "slacip.com"],
+    ["", "WFPICCS 2028 · 14.º Congreso Mundial de Cuidados Intensivos Pediátricos", "2028 · fecha y sede a confirmar (el 13.º fue en Melbourne, septiembre de 2026).", "https://wfpiccs.org/wfpiccs-congresses/", "wfpiccs.org"]
+  ];
+  var REV = [
+    ["Pediatric Critical Care Medicine", "Revista de la SCCM y la WFPICCS", "https://journals.lww.com/pccmjournal"],
+    ["Revista Argentina de Terapia Intensiva", "SATI, acceso abierto", "https://revista.sati.org.ar/"],
+    ["Archivos Argentinos de Pediatría", "SAP, acceso abierto", "https://www.sap.org.ar/archivos"],
+    ["Emergencias Pediátricas", "SEUP y SLEPE", "http://www.revistaemergenciaspediatricas.com/"],
+    ["Lo último en PubMed", "Terapia intensiva pediátrica, ordenado por fecha", "https://pubmed.ncbi.nlm.nih.gov/?term=pediatric+intensive+care&sort=date"]
+  ];
+  var FOR = [
+    ["PROTIPED", "Programa de actualización en terapia intensiva pediátrica (SATI y Editorial Panamericana)", "https://www.medicapanamericana.com/"],
+    ["Sociedad Argentina de Terapia Intensiva", "Cursos, comités y certificación", "https://www.sati.org.ar/"],
+    ["Sociedad Argentina de Pediatría", "Campus virtual, PRONAP y congresos", "https://www.sap.org.ar/"],
+    ["SLACIP", "Seminarios y comités latinoamericanos", "https://www.slacip.com/"]
+  ];
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+  var ext = function (t, s, u) { return '<a class="lk off ac-l" href="' + esc(u) + '" target="_blank" rel="noopener"><div><b>' + esc(t) + "</b><small>" + esc(s) + '</small></div><span class="ac-x" aria-hidden="true">↗</span></a>'; };
+
+  function render() {
+    var v = document.getElementById("v-acad");
+    if (!v) return;
+    var hoy = new Date().toISOString().slice(0, 10);
+    var c = CONG.filter(function (x) { return !x[0] || x[0] >= hoy; });
+    v.innerHTML = '<h2>Académico</h2><p class="sub">Próximos congresos, revistas y formación en cuidados intensivos pediátricos.</p>' +
+      '<h3 class="hub-h">Próximos congresos</h3><div class="ac-c">' + c.map(function (x) {
+        return '<a class="ac-k" href="' + esc(x[3]) + '" target="_blank" rel="noopener"><span class="ac-d' + (x[0] ? "" : " nd") + '">' + (x[0] ? esc(x[0].slice(0, 4)) : "s/f") + '</span><div><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + '</small><em>Fuente: ' + esc(x[4]) + "</em></div></a>";
+      }).join("") + "</div>" +
+      '<p class="hint">Datos verificados el ' + ACT + '. Antes de inscribirte o viajar, confirmá en el sitio oficial.</p>' +
+      '<h3 class="hub-h">Revistas y publicaciones</h3><div class="card"><div class="lst">' + REV.map(function (x) { return ext(x[0], x[1], x[2]); }).join("") + "</div></div>" +
+      '<h3 class="hub-h">Formación y sociedades</h3><div class="card"><div class="lst">' + FOR.map(function (x) { return ext(x[0], x[1], x[2]); }).join("") + "</div></div>" +
+      '<p class="hint">Los enlaces abren el sitio de cada sociedad o revista y necesitan conexión.</p>';
+  }
+  function setup() {
+    var more = document.getElementById("v-more");
+    if (!more || document.getElementById("v-acad")) return;
+    var sec = document.createElement("section"); sec.className = "view"; sec.id = "v-acad"; sec.hidden = true;
+    more.parentNode.insertBefore(sec, more.nextSibling);
+    /* Entrada en Más, antes de «Otras recomendaciones» */
+    var hs = more.querySelectorAll(".hub-h"), ref = null;
+    for (var i = 0; i < hs.length; i++) if (/Otras recomendaciones/.test(hs[i].textContent)) ref = hs[i];
+    var h = document.createElement("h3"); h.className = "hub-h"; h.textContent = "Académico";
+    var card = document.createElement("div"); card.className = "card";
+    card.innerHTML = '<div class="lst"><a class="lk off" href="#" data-go="acad"><span class="mx-ic g" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span><div><b>Académico</b><small>Próximos congresos, revistas y formación</small></div><span data-i="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a></div>';
+    if (ref) { more.insertBefore(h, ref); more.insertBefore(card, ref); } else { more.appendChild(h); more.appendChild(card); }
+    render();
+  }
+  if (document.readyState === "complete") setup(); else window.addEventListener("load", setup);
 })();
 </script>
 </body></html>

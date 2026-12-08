@@ -103,7 +103,7 @@
   /* «‹ Volver» también en las pantallas secundarias (Checklists, Calculadoras, Cards, POCUS, Quemados, Herramientas,
      Fórmulas y Notas): vuelve a la pantalla desde la que se llegó, aunque no sea una pestaña de la barra. */
   (function () {
-    var SEC = ["ck", "calc", "tools", "burn", "bib", "pocus", "cards", "tips"], hist = [], cur = null, going = false;
+    var SEC = ["ck", "calc", "tools", "burn", "bib", "pocus", "cards", "tips", "acad"], hist = [], cur = null, going = false;
     function curView() { var v = document.querySelector(".view:not([hidden])"); return v ? v.id.slice(2) : null; }
     function ensure() {
       SEC.forEach(function (r) {

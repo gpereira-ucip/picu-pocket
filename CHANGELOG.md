@@ -3,6 +3,13 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.63 · Modo emergencia, PARO en una pantalla, voz y Académico (sugerencias que recibió Gonzalo)
+- Portada: botones «Modo emergencia» y «Modo completo». El modo emergencia (js/emergencias/modo-emergencia.js) muestra solo PARO, peso del paciente y 13 accesos a contenido que la app ya tenía; sin barra de abajo (tiene la suya: Emergencia · Modo completo).
+- PARO en una sola pantalla en un teléfono de 844 px de alto (js/emergencias/paro-una-pantalla.js + css): fila metrónomo/fase/próximo análisis, adrenalina y antiarrítmicos lado a lado con la dosis corta (mismas fórmulas y topes), peso e hitos en una fila. Durante el análisis de ritmo se ocultan peso e hitos. La guía del ciclo, H y T, ritmos, bradicardia, posparo, debriefing, informe, registro, frecuencia y dosis completas pasan a «Más información» (mismos elementos, mismos botones).
+- Órdenes por voz (Web Speech API): botón «Voz» en el PARO. Ignora lo que dice la propia app y no repite un fármaco dentro de 60 s. En Android suele necesitar conexión.
+- Más › Académico (js/academico/academico.js): congresos verificados el 8/12/2026 con su fuente; los que ya pasaron se ocultan solos.
+- Pruebas nuevas en tests/smoke.js para las cuatro cosas.
+
 ## 7/12/2026 · v0.62 · Pulido para mostrar (pedido de Gonzalo: «que quede como una app paga»)
 - Encabezado compacto en todas las pantallas (antes Emergencias y las guías mostraban el grande; la portada ya lo tiene).
 - Botonera: ancho de cada botón según el largo del nombre, letra un poco más grande y botón activo resaltado.

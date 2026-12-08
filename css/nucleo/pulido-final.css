@@ -65,3 +65,15 @@
 .cw-note{margin:6px 2px 10px!important;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#B7791F 12%,var(--surf));color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.view:not([hidden]),#cover:not([hidden]) .cv-in>*{animation:none!important}}
+
+/* ---------- Académico ---------- */
+#v-acad .ac-c{display:flex;flex-direction:column;gap:10px}
+#v-acad .ac-k{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 10px 22px -18px rgba(16,42,52,.4)}
+#v-acad .ac-d{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,var(--surf));color:var(--acc);font:800 .95rem var(--disp)}
+#v-acad .ac-d.nd{background:color-mix(in srgb,#B7791F 14%,var(--surf));color:#A16207;font-size:.8rem}
+#v-acad .ac-k b{display:block;font:800 .93rem/1.25 var(--disp)}
+#v-acad .ac-k small{display:block;margin-top:3px;font-size:.8rem;line-height:1.35;color:var(--ink);opacity:.85}
+#v-acad .ac-k em{display:block;margin-top:4px;font-style:normal;font-size:.7rem;color:var(--mut)}
+#v-acad .ac-l{display:flex;align-items:center;gap:10px}
+#v-acad .ac-l>div{flex:1;min-width:0}
+#v-acad .ac-x{flex:none;color:var(--mut);font-weight:700}
