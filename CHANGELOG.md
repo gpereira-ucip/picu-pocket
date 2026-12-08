@@ -3,6 +3,13 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.66 · Emergencias en una pantalla, amiodarona AHA 2025, debriefing y voz con sinónimos
+- Emergencias (js/hubs.js + css/emergencias/emergencias-compacta.css): título solo para lectores de pantalla, «Volver» junto al buscador, accesos rápidos de una línea, triángulo compacto (dibujo + tres lados), «¿A dónde va? ¿ABCDE o masaje?» plegado, ABCDE en 5 botones (uno abierto por vez), «Motivos de ingreso» y «Más guías» plegados. De ~3200 px a ~1130 px.
+- Portada: «Más información y créditos» como tarjeta (motivos con guía, Cards 5–60 kg, PARO con voz, autores con iniciales). Botones de modo con título en una línea.
+- PARO: amiodarona según el algoritmo PALS 2025 de la AHA (5 mg/kg, máx 300 mg la 1.ª y 150 mg las siguientes, hasta 3 dosis). Antes ponía tope 300 mg en todas. Corregido en registro, guía por ciclo, dosis, frases y pantalla única. Lidocaína 1 mg/kg (tope 100 mg) sin cambios.
+- PARO: hoja de debriefing al «Terminar» (resumen + guía del equipo para tildar + copiar registro).
+- Voz: sinónimos y espera de 60 s también para lo tocado con el dedo.
+
 ## 8/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y enlaces completos. Se sacaron de `js/idiomas/traducciones-1.js` dos entradas de traducción huérfanas (en/pt) que mencionaban «Funciona sin conexión» y ya no se usaban. Sin cambios clínicos ni visuales.
 

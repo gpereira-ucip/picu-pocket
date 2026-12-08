@@ -1,0 +1,65 @@
+/* Arucip · Emergencias en una sola pantalla (8/12/2026, pedido de Gonzalo). */
+#v-triage .em-h2{font-size:1.32rem!important;line-height:1.15!important;margin:2px 0 10px!important}
+#v-triage .em-q{gap:8px!important;margin-bottom:10px!important}
+#v-triage .em-q .em-qb{padding:9px 10px!important;min-height:0!important}
+#v-triage .em-q .em-qb b{font-size:.88rem}
+#v-triage .em-q .em-qb small{font-size:.7rem;line-height:1.2}
+
+/* Triángulo compacto: dibujo a la izquierda, los tres lados a la derecha */
+#v-triage .tri-c>.calc{padding:12px 12px 10px!important}
+#v-triage .tri-c .th{font-size:.95rem;margin-bottom:6px!important}
+#v-triage .tri-row{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:center}
+#v-triage .tri-row>svg{width:118px!important;height:auto!important;max-height:112px;margin:0!important}
+#v-triage .tri-row .tri-ls{margin:0!important;display:flex;flex-direction:column;gap:6px}
+#v-triage .tri-row .tri-l{margin:0!important}
+#v-triage .tri-row .tri-l>summary{padding:7px 10px!important;min-height:0!important}
+#v-triage .tri-row .tri-l>summary b{font-size:.86rem}
+#v-triage .tri-row .tri-l[open]{position:relative;z-index:2}
+#v-triage .tri-row .tri-l ul{font-size:.82rem}
+#v-triage .tri-more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+#v-triage .tri-more>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-size:.86rem;color:var(--acc)}
+#v-triage .tri-more>summary::-webkit-details-marker{display:none}
+#v-triage .tri-more>summary svg{width:16px;height:16px;flex:none;transition:transform .2s}
+#v-triage .tri-more[open]>summary svg{transform:rotate(90deg)}
+
+/* ABCDE en cinco botones en una fila; el que se abre ocupa todo el ancho, debajo */
+#v-triage .abc-grid{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px}
+#v-triage .abc-grid>.abc{margin:0!important;min-width:0}
+#v-triage .abc-grid>.abc:not([open])>summary{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px!important;min-height:76px;text-align:center}
+#v-triage .abc-grid>.abc:not([open])>summary .abc-t,#v-triage .abc-grid>.abc:not([open])>summary>svg:last-child{display:none!important}
+#v-triage .abc-grid .abc-tl{display:none}
+#v-triage .abc-grid>.abc:not([open]) .abc-tl{display:block;font-size:.68rem;line-height:1.15;font-weight:700;color:var(--ink)}
+#v-triage .abc-grid .abc-tl b{display:block;font:800 1.15rem/1 var(--disp);margin-bottom:2px}
+#v-triage .abc-grid>.abc:not([open]) .abc-i{width:30px!important;height:30px!important}
+#v-triage .abc-grid>.abc:not([open]) .abc-i svg{width:17px!important;height:17px!important}
+#v-triage .abc-grid>.abc[open]{grid-column:1/-1;order:9}
+#v-triage .abc-grid>.abc.abc-A .abc-tl b{color:#1F7A8C}
+#v-triage .abc-grid>.abc.abc-B .abc-tl b{color:#2B6CB0}
+#v-triage .abc-grid>.abc.abc-C .abc-tl b{color:#C0392B}
+#v-triage .abc-grid>.abc.abc-D .abc-tl b{color:#6B46C1}
+#v-triage .abc-grid>.abc.abc-E .abc-tl b{color:#B7791F}
+:root[data-mode=dark] #v-triage .abc-grid>.abc .abc-tl b{filter:brightness(1.45)}
+
+/* Motivos y Más guías, más bajos */
+#v-triage .em-mot{margin-top:10px!important}
+#v-triage .em-mot>summary,#v-triage .em-mas>summary{padding:11px 14px!important;min-height:0!important}
+#v-triage .em-mot>summary small,#v-triage .em-mas>summary small{font-size:.74rem}
+#v-triage .em-mas-in>.fold{margin:0 0 8px!important}
+#v-triage .hub-h{margin-top:12px!important;margin-bottom:6px!important}
+
+/* Más compacto todavía: «Volver» al lado del buscador, título solo para lectores de pantalla (la barra ya dice dónde estás) */
+#v-triage>.back[data-rb]{float:left;margin:4px 8px 0 0!important;height:46px!important;min-height:46px!important}
+#v-triage>#tri-top{overflow:hidden;margin-bottom:10px}
+#v-triage>#tri-top .gs{margin:0!important}
+#v-triage #tri-body{clear:both}
+#v-triage .em-h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-triage .em-q .em-qb small{display:none}
+#v-triage .em-q .em-qb{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px!important;padding:6px 8px!important}
+#v-triage .em-q .em-qb b{font-size:.84rem;line-height:1.15}
+#v-triage .tri-more>summary b{font-weight:700}
+#v-triage .tri-c .th{margin-bottom:4px!important}
+#v-triage .tri-c>.calc{padding:10px 12px 8px!important}
+#v-triage .tri-more{margin-top:8px;padding-top:6px}
+#v-triage .abc-grid>.abc:not([open])>summary>svg{display:none!important}
+#v-triage .abc-grid>.abc:not([open]) .abc-tl{font-size:.6rem;letter-spacing:-.01em;max-width:100%;overflow-wrap:anywhere}
+#v-triage .abc-grid>.abc:not([open])>summary{padding:8px 1px!important}
