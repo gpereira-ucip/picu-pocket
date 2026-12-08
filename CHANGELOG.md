@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.68 · Pulido general
+- Menos aire entre «‹ Volver» y el título en todas las pantallas; botón «Anclar»/«Anclado» de una línea (el título completo queda como ayuda); filas de Más compactas (subtítulo en una línea).
+
 ## 8/12/2026 · v0.67 · Paro según PALS, voz con dosis y registro, portada fija
 - PARO (pantalla única): el recuadro de antiarrítmicos se oculta hasta que el registro tiene «Ritmo desfibrilable», una descarga o un antiarrítmico (AHA 2025: amiodarona o lidocaína en FV/TVsp, tras la 3.ª descarga; se muestra «van N»).
 - Voz: dosis habladas con las mismas fórmulas y topes del PARO; preguntas de dosis sin registrar; peso por voz («pesa/peso N», «N kilos») documentado; vía aérea avanzada con sinónimos (intubado, invadida, asegurada, máscara laríngea, i-gel, supraglótico); cada orden queda en el registro como «Por voz: …». window.ARUCIP_PLOG.add(t) expuesto para eso.

@@ -1,3 +1,8 @@
+## Pedido de Gonzalo 8/12 (mañana): emergencias sin desplazarse, paro según PALS, voz y estética (HECHO, v0.66–0.68)
+- [x] Emergencias casi en una pantalla; portada en una pantalla; tarjeta de créditos; amiodarona AHA 2025; antiarrítmicos solo en desfibrilable; voz con sinónimos, dosis habladas, peso y registro; debriefing para escuchar y reconfirmar; dosis por peso en modo emergencia; vibración; pulido.
+- [ ] Fuente de cada dosis a un toque en todas las herramientas (hoy: PARO y modo emergencia dicen AHA 2025; Cards, Garrahan).
+- [ ] Probar la voz en teléfonos reales (Android con y sin conexión, iPhone).
+
 ## Pedido de Gonzalo 8/12: Quemados según Benaim (HECHO, v0.64)
 - [x] Profundidad A eritematosa / A flictenular / AB / B con equivalencia en grados; los cuatro en el mapa; Garcés con Artigas en menores de 2 años.
 - [ ] ⚕ Confirmar con Gonzalo: cortes de gravedad de Garcés (hoy los del Garrahan) y si el score DEMI original usa «AB» o «AB-B».

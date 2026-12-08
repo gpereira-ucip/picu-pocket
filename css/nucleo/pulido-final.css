@@ -147,3 +147,15 @@
 .cover .cv-mode small{white-space:normal!important;line-height:1.2}
 .cover .cv-mode b{font-size:.86rem!important;letter-spacing:-.01em}
 .cover .cv-mode{padding:10px 12px!important}
+
+/* ---------- Menos aire entre «‹ Volver» y el título de cada pantalla (8/12) ---------- */
+.view>.back[data-rb]+h2,.view>.back[data-sb]+h2,.view>.back+h2,.view>.back+.hub-hd,.view>.back+p+h2{margin-top:10px!important}
+.view>.back+#tb>h2,.view>.back+div>h2:first-child{margin-top:10px!important}
+.view>.sub,.view>p.sub{margin-bottom:12px!important}
+
+/* ---------- Más: filas más compactas (8/12) ---------- */
+#v-more .card{margin-bottom:8px!important}
+#v-more .lk{padding:10px 12px!important;min-height:0!important}
+#v-more .lk>div small{display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#v-more .lk>div b{font-size:.98rem}
+#v-more .hub-h{margin-top:16px!important}
