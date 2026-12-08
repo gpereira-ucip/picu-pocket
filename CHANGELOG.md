@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.77 · 58 cuadros
+- Estudios: pcr/hie (Topjian 2019), neu y pnt (Bradley 2011), del (Smith 2022).
+
 ## 8/12/2026 · v0.76 · 53 cuadros y accesos en Actividad diaria
 - Estudios: tto, apn, gol, hid, nef, tap, hp (Holmes 2013, Tieder 2016, Epstein 2019, Jayanth 2021, Vivarelli 2023, Pérez-Casares 2017, Abman 2016).
 - data.js: t:gasi y t:labv en EAB; bloque «Prequirúrgico y laboratorio». Nombres de las herramientas nuevas en D.LBL.t.
