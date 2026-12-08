@@ -1,6 +1,7 @@
 ## Pedido de Gonzalo 8/12 (tarde): estudios complementarios por cuadro (HECHO en parte, v0.71)
 - [x] 16 cuadros con qué pedir y qué tener en cuenta, con fuente PubMed. Gases paso a paso, prequirúrgico, valores útiles.
-- [ ] Seguir con el resto de los motivos de ingreso (bronquiolitis, asma, intoxicaciones con niveles, falla hepática, hemorragia digestiva, hiperkalemia, sodio, Kawasaki/PIMS, etc.).
+- [x] v0.75: 46 cuadros con estudios.
+- [ ] Faltan: cardiopatías congénitas, posoperatorio cardíaco, arritmias, HTP, taponamiento, neumonía/empiema, crup/epiglotitis, neumotórax, coqueluche, FQ, partes blandas, dispositivos, dengue/hantavirus, tétanos, HTE no traumática, hidrocefalia, posop. neuroquirúrgico, delirium, trauma de tórax/abdomen, golpe de calor, mordeduras, síndrome nefrótico, abdomen agudo, NEC, anemia/drepanocitosis, trasplante de médula, cáusticos, alcohol y drogas, trasplantes, ORL, dependencia tecnológica, paliativos, apneas del lactante, deterioro en sala, traslado.
 - [ ] ⚕ Revisión médica de todo el bloque nuevo.
 
 ## Pedido de Gonzalo 8/12 (mañana): emergencias sin desplazarse, paro según PALS, voz y estética (HECHO, v0.66–0.68)

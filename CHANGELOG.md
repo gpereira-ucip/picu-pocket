@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.75 · Estudios complementarios: 46 cuadros
+- js/estudios-complementarios/estudios-guias-2.js: 29 cuadros más con fuente PubMed y DOI (Ralston 2014, Mahesh 2022, PALICC-2 2023, WAO 2020, AHA Kawasaki 2017, ACR MIS-C 2022, AHA miocarditis 2021, NASPGHAN falla hepática 2022, Novak 2023, NASPGHAN pancreatitis 2018, Coiffier 2008, Gando 2016, HLH-2004, Endocrine Society 2016, Greer 2023, Leonhard 2019, ASPEN 2020, AAP HTA 2017, KDIGO 2012, Szugye 2020, Szpilman 2012, Dart 2023, Eddleston 2008, Pearson 2015, Bockenhauer 2014). ⚕ pendiente de revisión médica.
+
 ## 8/12/2026 · v0.74 · PARO: preparación de adrenalina 1:10.000 a la vista
 - Línea «Cómo preparar 1:10.000» en el recuadro de adrenalina (mismo texto que ya tenía la app en la guía completa). Contador «0 dadas». Ajuste para pantallas bajas.
 

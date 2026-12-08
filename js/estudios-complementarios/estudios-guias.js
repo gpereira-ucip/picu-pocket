@@ -30,6 +30,7 @@
   };
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
   function refs(keys) {
+    if (!keys || !keys.length) return "";
     return '<p class="hint gx-src">Fuente (PubMed): ' + keys.map(function (k) {
       var r = REF[k]; return r ? esc(r[0]) + ' · <a href="https://doi.org/' + r[1] + '" target="_blank" rel="noopener">doi ' + r[1] + "</a>" : "";
     }).join(" — ") + "</p>";
@@ -155,7 +156,7 @@
   /* Alias: cuadros que comparten la misma guía */
   EX.pol = { l: ["Hemograma, grupo y factor, coagulograma, gases y lactato, glucemia, ionograma, función renal, hepatograma, amilasa, orina completa, β-hCG en adolescentes."], i: ["eFAST en la evaluación primaria; Rx de tórax y pelvis; TAC según mecanismo y examen.", "Columna cervical: regla PECARN (ver «Trauma raquimedular»)."], o: [], t: ["Transaminasas elevadas o hematuria orientan a lesión abdominal."], r: ["pecarn"] };
 
-  window.ARUCIP_EST_EX = { EX: EX, html: function (id) {
+  window.ARUCIP_EST_EX = { EX: EX, REF: REF, html: function (id) {
     var x = EX[id]; if (!x) return "";
     var sec = function (t, a) { return a && a.length ? '<div class="gx-s"><b>' + t + '</b><ul class="hub-ul">' + a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div>" : ""; };
     return '<div class="gx">' + sec("Laboratorio", x.l) + sec("Imágenes", x.i) + sec("Otros estudios", x.o) + sec("Tené en cuenta", x.t) + refs(x.r) + "</div>";
