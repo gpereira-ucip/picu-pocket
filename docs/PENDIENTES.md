@@ -1,3 +1,7 @@
+## Pedido de Gonzalo 8/12: Quemados según Benaim (HECHO, v0.64)
+- [x] Profundidad A eritematosa / A flictenular / AB / B con equivalencia en grados; los cuatro en el mapa; Garcés con Artigas en menores de 2 años.
+- [ ] ⚕ Confirmar con Gonzalo: cortes de gravedad de Garcés (hoy los del Garrahan) y si el score DEMI original usa «AB» o «AB-B».
+
 ## Pedido de Gonzalo 8/12: sugerencias recibidas (HECHO, v0.63)
 - [x] Modo emergencia / modo completo en la portada. [x] PARO en una pantalla sin scroll, lo no vital en «Más información». [x] Voz: la app ya hablaba; ahora también recibe órdenes por voz. [x] Más › Académico.
 - [ ] Académico: actualizar fechas de SATI 2027, SAP 2027, SLACIP y ESPNIC cuando se publiquen (editar CONG en js/academico/academico.js, siempre con fuente).

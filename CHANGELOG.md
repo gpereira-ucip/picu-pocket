@@ -3,6 +3,12 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.64 · Quemados: profundidad según Benaim (pedido de Gonzalo)
+- Error encontrado: el mapa mezclaba dos criterios. Llamaba «A» al 1.er grado y tenía oculto el botón de 2.º superficial, así que una quemadura con ampollas (A flictenular) no se podía marcar como tal: quedaba fuera de la SCQ si se marcaba A, o sobrestimada si se marcaba AB.
+- Ahora sigue la clasificación original de Benaim (Bolgiani, Serra, Benaim; Manual de Cirugía del Trauma, AAC, cap. 22): A eritematosa = 1.er grado (no cuenta en SCQ); A flictenular = 2.º superficial; AB = 2.º profundo, que evoluciona a AB-A o AB-B; B = 3.er grado (4.º si llega a músculo o hueso). Los cuatro se marcan en el mapa.
+- Garcés: A flictenular × 1, AB × 2, B × 3 (igual cálculo que antes con las categorías bien nombradas) y, en menores de 2 años, la modificación de Artigas (A × 2 y + 20). Cortes del Garrahan (0–60/61–90/91–120/>120) y nota con los cortes chilenos.
+- Tabla nueva «Profundidad: Benaim y grados». Textos de SCQ, ABA, Galveston/Parkland, DEMI y Fórmulas rápidas al día.
+
 ## 8/12/2026 · v0.63 · Modo emergencia, PARO en una pantalla, voz y Académico (sugerencias que recibió Gonzalo)
 - Portada: botones «Modo emergencia» y «Modo completo». El modo emergencia (js/emergencias/modo-emergencia.js) muestra solo PARO, peso del paciente y 13 accesos a contenido que la app ya tenía; sin barra de abajo (tiene la suya: Emergencia · Modo completo).
 - PARO en una sola pantalla en un teléfono de 844 px de alto (js/emergencias/paro-una-pantalla.js + css): fila metrónomo/fase/próximo análisis, adrenalina y antiarrítmicos lado a lado con la dosis corta (mismas fórmulas y topes), peso e hitos en una fila. Durante el análisis de ritmo se ocultan peso e hitos. La guía del ciclo, H y T, ritmos, bradicardia, posparo, debriefing, informe, registro, frecuencia y dosis completas pasan a «Más información» (mismos elementos, mismos botones).

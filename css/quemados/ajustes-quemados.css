@@ -1,1 +1,17 @@
 #b-cs,#b-an{display:none!important}.bside{width:92px}.bdc{min-height:34px;padding:2px 8px}.bdc small{display:none}.bdc span b{font-size:.82rem}
+
+/* Tabla de profundidad Benaim ↔ grados (8/12/2026): en el teléfono, una tarjeta por tipo */
+.bz-t{width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.4;margin:4px 0 8px;display:block}
+.bz-t thead{display:none}
+.bz-t tbody{display:flex;flex-direction:column;gap:8px}
+.bz-t tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 12px;border-radius:14px;background:var(--surf);border:1px solid var(--line);border-left-width:5px}
+.bz-t tr:nth-child(1){border-left-color:#FACC15}
+.bz-t tr:nth-child(2){border-left-color:#FB923C}
+.bz-t tr:nth-child(3){border-left-color:#EF4444}
+.bz-t tr:nth-child(4){border-left-color:#7F1D1D}
+.bz-t td{display:block;padding:0}
+.bz-t td:nth-child(3),.bz-t td:nth-child(4){grid-column:1/-1}
+.bz-t td:nth-child(3)::before{content:"Cómo se ve: ";font-weight:700}
+.bz-t td:nth-child(4)::before{content:"Evolución: ";font-weight:700}
+.bz-t td small{display:block;color:var(--mut);font-size:.72rem}
+.bz-t td:first-child b{font-size:.95rem}
