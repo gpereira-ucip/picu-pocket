@@ -3,6 +3,14 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.67 · Paro según PALS, voz con dosis y registro, portada fija
+- PARO (pantalla única): el recuadro de antiarrítmicos se oculta hasta que el registro tiene «Ritmo desfibrilable», una descarga o un antiarrítmico (AHA 2025: amiodarona o lidocaína en FV/TVsp, tras la 3.ª descarga; se muestra «van N»).
+- Voz: dosis habladas con las mismas fórmulas y topes del PARO; preguntas de dosis sin registrar; peso por voz («pesa/peso N», «N kilos») documentado; vía aérea avanzada con sinónimos (intubado, invadida, asegurada, máscara laríngea, i-gel, supraglótico); cada orden queda en el registro como «Por voz: …». window.ARUCIP_PLOG.add(t) expuesto para eso.
+- Debriefing: registro completo para escuchar y tildar (reconfirmar); lo dicho por voz marcado.
+- Portada: entra en 844 y 740 px sin desplazarse (sin el rótulo del buscador, botones de modo en una línea, tarjeta de créditos compacta; en pantallas bajas se ocultan los datos).
+- Modo emergencia: «Dosis de paro para este peso» (copia la tabla de dosis del PARO).
+- Vibración corta en botones críticos.
+
 ## 8/12/2026 · v0.66 · Emergencias en una pantalla, amiodarona AHA 2025, debriefing y voz con sinónimos
 - Emergencias (js/hubs.js + css/emergencias/emergencias-compacta.css): título solo para lectores de pantalla, «Volver» junto al buscador, accesos rápidos de una línea, triángulo compacto (dibujo + tres lados), «¿A dónde va? ¿ABCDE o masaje?» plegado, ABCDE en 5 botones (uno abierto por vez), «Motivos de ingreso» y «Más guías» plegados. De ~3200 px a ~1130 px.
 - Portada: «Más información y créditos» como tarjeta (motivos con guía, Cards 5–60 kg, PARO con voz, autores con iniciales). Botones de modo con título en una línea.

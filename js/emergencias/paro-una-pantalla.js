@@ -64,6 +64,19 @@
     new MutationObserver(function () { if (!ov.hidden) upd(); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
     upd();
 
+    /* AHA 2025 (algoritmo PALS de paro): amiodarona o lidocaína solo en FV/TVsp, después de la 3.ª descarga.
+       Hasta que haya un ritmo desfibrilable o una descarga, el recuadro no se muestra y la adrenalina ocupa todo el ancho. */
+    var logEl = E("pv-log");
+    function aaVis() {
+      var t = logEl ? logEl.textContent : "";
+      var sh = (t.match(/Descarga n\.º/g) || []).length, des = /Ritmo desfibrilable|Descarga n\.º|Amiodarona n\.º|Lidocaína n\.º/.test(t);
+      act.classList.toggle("pv-noaa", !des);
+      var h = E("pv1-aah");
+      if (!h && aa) { h = document.createElement("p"); h.id = "pv1-aah"; h.className = "pv-dl pv-aah"; aa.insertBefore(h, dl2); }
+      if (h) h.textContent = sh < 3 ? "AHA: después de la 3.ª descarga (van " + sh + ")" : "FV/TVsp refractaria: indicado ahora";
+    }
+    if (logEl) new MutationObserver(aaVis).observe(logEl, { childList: true });
+    aaVis();
     voz(ov, E);
     return true;
   }
@@ -95,22 +108,38 @@
         quietUntil = Date.now() + 2500; s.speak(u);
       } catch (e) {}
     }
-    function press(id, label, cool) {
+    var P = function () { return window.ARUCIP_PLOG; };
+    var addLog = function (t) { var p = P(); if (p && p.add) p.add(t); };
+    var nf = function (v) { return String(parseFloat(v.toPrecision(3))).replace(".", ","); };
+    var W = function () { var w = parseFloat((E("pv-w") || {}).value); return w > 0 ? w : 0; };
+    var cnt = function (re) { var l = E("pv-log"); return l ? (l.textContent.match(re) || []).length : 0; };
+    /* Lo que la app dice de cada dosis (mismas fórmulas y topes que el PARO; AHA 2025). */
+    function doseSay(id) {
+      var w = W(); if (!w) return "Sin peso cargado: decí, por ejemplo, el paciente pesa 20 kilos.";
+      if (id === "pv-epb") return "Adrenalina " + nf(Math.min(0.1 * w, 10)) + " mililitros de uno en diez mil, " + nf(Math.min(0.01 * w, 1)) + " miligramos.";
+      if (id === "pv-aab") { var n = cnt(/Amiodarona n\.º/g); return "Amiodarona " + nf(Math.min(5 * w, n ? 150 : 300)) + " miligramos."; }
+      if (id === "pv-aal") return "Lidocaína " + nf(Math.min(w, 100)) + " miligramos.";
+      if (id === "pv-shk") { var s = cnt(/Descarga n\.º/g); return "Descarga " + nf(Math.min((s ? 4 : 2) * w, 200)) + " joules."; }
+      return "";
+    }
+    function press(id, label, cool, raw) {
       var el = E(id);
-      if (!el || el.hidden || el.disabled) { show("Dijiste «" + label + "», pero ahora no corresponde."); return; }
-      if (cool && last[id] && Date.now() - last[id] < cool) { show(label + ": ya registrado hace instantes. No se repitió."); return; }
-      last[id] = Date.now(); el.click(); show(label + " ✓", true); talk(label + " registrada");
+      if (!el || el.hidden || el.disabled || el.offsetParent === null) { show("Dijiste «" + label + "», pero ahora no corresponde."); return; }
+      if (cool && last[id] && Date.now() - last[id] < cool) { show(label + ": ya registrado hace instantes. No se repitió."); talk(label + " ya estaba registrada. No la repetí."); return; }
+      var say = doseSay(id);
+      addLog("Por voz: «" + (raw || label).trim() + "»");
+      last[id] = Date.now(); el.click(); show(label + " ✓ " + say, true); talk(label + " registrada. " + say);
     }
     function hit(h, label) {
       var el = ov.querySelector('#pv-hit [data-h="' + h + '"]');
       if (!el) return;
       if (el.getAttribute("aria-pressed") === "true") { show(label + ": ya estaba marcado."); return; }
-      el.click(); show(label + " ✓", true); talk(label);
+      addLog("Por voz: " + label); el.click(); show(label + " ✓", true); talk(label + " registrado");
     }
     function rh(r, label) {
       var el = ov.querySelector('#pv-rb [data-rh="' + r + '"]');
       if (!vis("pv-an") || !el || E("pv-rb").hidden) { show("Dijiste «" + label + "»: se marca en el análisis de ritmo."); return; }
-      el.click(); show(label + " ✓", true); talk(label);
+      addLog("Por voz: ritmo " + label.toLowerCase()); el.click(); show(label + " ✓", true); talk(label);
     }
     function act(raw) {
       var t = nz(raw).trim();
@@ -119,19 +148,30 @@
       if (/\b(no desfibrilable|no chocable|asistolia|asistole|aesp|actividad electrica sin pulso|disociacion electromecanica|linea isoelectrica|plano)\b/.test(t)) return rh("ns", "No desfibrilable");
       if (/\b(desfibrilable|chocable|fibrilacion|fv|taquicardia ventricular|tv sin pulso)\b/.test(t)) return rh("sh", "Desfibrilable");
       if (/\b(pulso presente|tiene pulso|hay pulso|con pulso|recupero pulso|volvio el pulso|rosc|retorno de circulacion)\b/.test(t) && !/\b(no tiene|sin) pulso\b/.test(t)) return rh("rosc", "Pulso presente");
-      if (/\b(descarga|descargue|descargamos|descargado|choque|chocamos|desfibrile|desfibrilamos|desfibrilado)\b/.test(t)) return press("pv-shk", "Descarga", 20000);
-      if (/\b(adrenalina|epinefrina|adrena|epi)\b/.test(t) && !/\b(prepar|proxima|cuando)/.test(t)) return press("pv-epb", "Adrenalina", 60000);
-      if (/\b(amiodarona|amio|atlansil)\b/.test(t)) return press("pv-aab", "Amiodarona", 60000);
-      if (/\b(lidocaina|lido|xilocaina)\b/.test(t)) return press("pv-aal", "Lidocaína", 60000);
+      /* Preguntas: decir la dosis sin registrar nada */
+      if (/\b(dosis|cuanto|cuanta|cuantos|cuantas)\b/.test(t)) {
+        var q = /amio/.test(t) ? "pv-aab" : /lido|xiloca/.test(t) ? "pv-aal" : /descarga|joule|choque|energia/.test(t) ? "pv-shk" : /adrena|epinef|epi\b/.test(t) ? "pv-epb" : "";
+        if (/\b(tiempo|llevamos)\b/.test(t) && !q) { /* sigue abajo */ }
+        else { var ds = q ? doseSay(q) : "Decí de qué: adrenalina, amiodarona, lidocaína o descarga."; show(ds, true); talk(ds); return; }
+      }
+      if (/\b(descarga|descargue|descargamos|descargado|choque|chocamos|desfibrile|desfibrilamos|desfibrilado)\b/.test(t)) return press("pv-shk", "Descarga", 20000, raw);
+      if (/\b(adrenalina|epinefrina|adrena|epi)\b/.test(t) && !/\b(prepar|proxima|cuando)/.test(t)) return press("pv-epb", "Adrenalina", 60000, raw);
+      if (/\b(amiodarona|amio|atlansil)\b/.test(t)) return press("pv-aab", "Amiodarona", 60000, raw);
+      if (/\b(lidocaina|lido|xilocaina)\b/.test(t)) return press("pv-aal", "Lidocaína", 60000, raw);
       if (/\bparches?\b/.test(t)) return hit("Parches colocados", "Parches colocados");
       if (/\b(acceso|intraosea|io|via venosa|via periferica|vena|canalizado|canalizamos)\b/.test(t)) return hit("Acceso IV/IO obtenido", "Acceso IV/IO");
       if (/\boxigeno\b/.test(t)) return hit("Oxígeno al 100%", "Oxígeno al 100 %");
-      if (/\b(intubad|tubo|via aerea avanzada|mascara laringea|supraglotico)/.test(t)) {
-        var adv = E("pv-adv"); if (adv && adv.getAttribute("aria-pressed") !== "true") { adv.click(); show("Vía aérea avanzada ✓", true); talk("Vía aérea avanzada"); } else show("Vía aérea avanzada: ya estaba marcada.");
+      if (/\b(intubad\w*|intubamos|intube\w*|tubo|via aerea (avanzada|invadida|asegurada|definitiva)|invadido|invadida|mascara laringea|supraglotic\w*|ventilacion asincronica|igel|i gel)\b/.test(t)) {
+        var adv = E("pv-adv"); if (adv && adv.getAttribute("aria-pressed") !== "true") { addLog("Por voz: «" + raw.trim() + "»"); adv.click(); show("Vía aérea avanzada ✓ Compresiones continuas, una ventilación cada 2 a 3 segundos.", true); talk("Vía aérea avanzada registrada. Compresiones continuas y una ventilación cada 2 a 3 segundos."); } else show("Vía aérea avanzada: ya estaba marcada.");
         return;
       }
-      if ((m = t.match(/\bpeso\D{0,12}(\d+(?:[.,]\d+)?)/))) {
-        var w = E("pv-w"); if (w) { w.value = m[1].replace(",", "."); w.dispatchEvent(new Event("input", { bubbles: true })); show("Peso " + m[1] + " kg ✓", true); talk("Peso " + m[1] + " kilos"); }
+      if ((m = t.match(/\b(?:peso|pesa|pesaria)\D{0,15}(\d+(?:[.,]\d+)?)/) || t.match(/\b(\d+(?:[.,]\d+)?)\s*(?:kilos|kilogramos|kg)\b/))) {
+        var w = E("pv-w"), kg = m[1].replace(",", ".");
+        if (w && parseFloat(kg) > 0 && parseFloat(kg) <= 150) {
+          w.value = kg; w.dispatchEvent(new Event("input", { bubbles: true }));
+          addLog("Peso cargado por voz: " + kg.replace(".", ",") + " kg");
+          var ep = doseSay("pv-epb"); show("Peso " + kg.replace(".", ",") + " kg ✓ " + ep, true); talk("Peso " + kg.replace(".", ",") + " kilos registrado. " + ep);
+        }
         return;
       }
       if (/\b(tiempo|cuanto llevamos)\b/.test(t)) { var tt = (E("pv-t") || {}).textContent || ""; var p = tt.split(":"); talk("Llevamos " + (+p[0]) + " minutos y " + (+p[1]) + " segundos"); show("Tiempo de RCP: " + tt, true); return; }
@@ -184,13 +224,30 @@
     var chip = function (v, l) { return "<span><b>" + v + "</b><small>" + l + "</small></span>"; };
     d.innerHTML = '<div class="dbf-c"><div class="dbf-h"><div><small>Paro terminado</small><b>Debriefing del equipo</b></div><button type="button" class="dbf-x" aria-label="Cerrar">✕</button></div>' +
       '<div class="dbf-s">' + chip(dur, "duración") + chip(m.epi, "adrenalina") + chip(m.sh, "descargas") + chip(m.am + m.li, "antiarrítmico") + chip(m.rosc ? "Sí" : "No", "retorno de circulación") + "</div>" +
+      '<div class="dbf-rh"><b>Registro del paro</b><button type="button" class="dbf-sp">▶ Escuchar</button></div>' +
+      '<p class="dbf-p">Tildá cada evento que el equipo reconfirma. Lo dicho por voz está marcado.</p>' +
+      '<ol class="dbf-ev">' + L.map(function (x, i) {
+        var tx = String(x[1]).replace(/<[^>]+>/g, ""), v = /^Por voz/.test(tx);
+        return '<li class="' + (v ? "v" : "") + '"><label><input type="checkbox"><span><b>' + P.mmss(x[0]) + "</b> " + tx + "</span></label></li>";
+      }).join("") + "</ol>" +
+      '<div class="dbf-rh"><b>Debriefing del equipo</b></div>' +
       '<p class="dbf-p">Hacelo cuando el paciente esté estable: 5 a 10 minutos, sin buscar culpables.</p>' +
       '<ul class="dbf-l">' + items.map(function (t) { return '<li><label><input type="checkbox"><span>' + t + "</span></label></li>"; }).join("") + "</ul>" +
       '<div class="dbf-b"><button type="button" class="dbf-cp">Copiar registro</button><button type="button" class="dbf-ok">Listo</button></div></div>';
     document.body.appendChild(d);
-    var close = function () { d.remove(); };
+    var close = function () { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (x) {} d.remove(); };
     d.querySelector(".dbf-x").onclick = close; d.querySelector(".dbf-ok").onclick = close;
     d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    var spk = d.querySelector(".dbf-sp");
+    spk.onclick = function () {
+      var S = window.speechSynthesis; if (!S) { spk.textContent = "Sin voz en este teléfono"; return; }
+      if (S.speaking) { S.cancel(); spk.textContent = "▶ Escuchar"; return; }
+      var txt = "Duración " + dur.replace(":", " minutos ") + " segundos. " + L.map(function (x) { var mm = P.mmss(x[0]).split(":"); return "Minuto " + (+mm[0]) + ": " + String(x[1]).replace(/<[^>]+>/g, "").replace(/n\.º/g, "número") + "."; }).join(" ");
+      var u = new SpeechSynthesisUtterance(txt); u.lang = "es-AR";
+      var vv = (S.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (vv) { u.voice = vv; u.lang = vv.lang; }
+      u.onend = function () { spk.textContent = "▶ Escuchar"; };
+      S.speak(u); spk.textContent = "■ Detener";
+    };
     d.querySelector(".dbf-cp").onclick = function (e) {
       var b = e.currentTarget, t = P.text(rec);
       var ok = function () { b.textContent = "Copiado ✓"; setTimeout(function () { b.textContent = "Copiar registro"; }, 2000); };

@@ -117,3 +117,19 @@
 .dbf-cp{border:1.5px solid var(--acc,#1F4E5F);background:transparent;color:var(--acc,#1F4E5F)}
 .dbf-ok{border:0;background:var(--acc,#1F4E5F);color:#fff}
 @media (prefers-reduced-motion:reduce){.dbf-c{animation:none}}
+
+/* Antiarrítmicos ocultos hasta que haya ritmo desfibrilable (AHA 2025) */
+.pv.pv-1s .pv-act.pv-noaa{grid-template-columns:1fr}
+.pv.pv-1s .pv-act.pv-noaa>.pv-box:nth-child(2){display:none!important}
+.pv.pv-1s .pv-aah{font-weight:700;color:#B45309}
+:root[data-mode=dark] .pv.pv-1s .pv-aah{color:#F6C177}
+.dbf-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.dbf-rh b{font:800 .95rem var(--disp,Montserrat,system-ui)}
+.dbf-sp{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--acc,#1F4E5F);background:transparent;color:var(--acc,#1F4E5F);font:700 .82rem var(--disp,Montserrat,system-ui);cursor:pointer}
+.dbf-ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:34dvh;overflow:auto}
+.dbf-ev label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:12px;font-size:.82rem;line-height:1.35;cursor:pointer}
+.dbf-ev li:nth-child(odd) label{background:color-mix(in srgb,var(--acc,#1F4E5F) 5%,transparent)}
+.dbf-ev li.v label{box-shadow:inset 3px 0 #C62828}
+.dbf-ev input{flex:none;width:18px;height:18px;accent-color:var(--acc,#1F4E5F)}
+.dbf-ev b{font-variant-numeric:tabular-nums}
+.pv.pv-1s .pv-cnt b{font-size:1.12rem!important;line-height:1.1;overflow-wrap:anywhere}

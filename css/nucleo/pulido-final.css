@@ -112,3 +112,38 @@
 .cm-card .cm-av i:nth-child(3){background:#D9A441;color:#16323C}
 .cm-card .cm-by small{font-size:.72rem;line-height:1.3;color:var(--mut);font-weight:600}
 .cover .cv-by.cm-hidden{display:none!important}
+
+/* ---------- Portada en una sola pantalla, sin desplazarse (8/12, pedido de Gonzalo) ---------- */
+.cover{overscroll-behavior:none}
+.cover .cv-sl{display:none!important}
+.cover .cv-tag{font-size:.86rem!important;line-height:1.3!important;margin:4px 0 10px!important}
+.cover .cv-orn{margin:6px auto!important}
+.cover .cv-panel{margin-top:12px!important;padding-top:10px!important}
+.cover .cv-ecg{margin-top:4px!important;max-height:40px;overflow:hidden}
+.cover .cv-modes{margin:10px 0 0!important}
+.cover .cv-mode{flex-direction:row!important;align-items:center!important;gap:10px!important;padding:10px 12px!important}
+.cover .cv-mode b{font-size:.92rem!important}
+.cover .cv-mode small{font-size:.68rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cover .cv-mode>span:last-child{min-width:0}
+.cover .cv-mi{width:32px!important;height:32px!important}
+.cover .cv-more.cm-card{margin-top:10px!important;padding:10px 12px!important}
+.cm-card .cm-t small{display:none}
+.cm-card .cm-go{width:28px;height:28px;font-size:1.05rem}
+.cm-card .cm-st{margin-top:8px;gap:6px}
+.cm-card .cm-st>span{padding:6px 6px}
+.cm-card .cm-st b{font-size:.95rem}
+.cm-card .cm-st small{font-size:.6rem}
+.cm-card .cm-by{margin-top:8px;padding-top:6px}
+.cm-card .cm-av i{width:24px;height:24px;font-size:.56rem}
+.cm-card .cm-by small{font-size:.66rem}
+@media (max-height:780px){.cm-card .cm-st{display:none}.cover .cv-orn{display:none!important}.cover .cv-ecg{max-height:30px}}
+@media (max-height:700px){.cm-card .cm-by{display:none}}
+.cover .cv-modes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.cover .cv-mode{min-width:0;overflow:hidden}
+.cover .cv-mode b{font-size:.88rem!important;overflow:hidden;text-overflow:ellipsis}
+.cover .cv-mode .cv-mi{display:none!important}
+.cover .cv-mode{padding:10px 14px!important;justify-content:center}
+.cover .cv-mode b{font-size:.95rem!important}
+.cover .cv-mode small{white-space:normal!important;line-height:1.2}
+.cover .cv-mode b{font-size:.86rem!important;letter-spacing:-.01em}
+.cover .cv-mode{padding:10px 12px!important}
