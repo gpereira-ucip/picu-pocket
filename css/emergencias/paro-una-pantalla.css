@@ -95,3 +95,25 @@
   .pv.pv-1s .pv-wb .pv-wa{display:none}
   .pv.pv-1s .pv-wb .pv-w input{height:38px}
 }
+
+/* Hoja de debriefing al terminar */
+.dbf{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,20,26,.55);backdrop-filter:blur(3px)}
+.dbf-c{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:var(--surf,#fff);color:var(--ink,#16323C);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 40px -20px rgba(0,0,0,.5);animation:dbf-up .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes dbf-up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.dbf-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dbf-h small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dbf-h b{display:block;font:800 1.25rem/1.2 var(--disp,Montserrat,system-ui);margin-top:2px}
+.dbf-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;font-size:1rem;cursor:pointer}
+.dbf-s{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 8px}
+.dbf-s span{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 2px;border-radius:12px;background:color-mix(in srgb,var(--acc,#1F4E5F) 9%,transparent)}
+.dbf-s b{font:800 1.05rem/1.1 var(--disp,Montserrat,system-ui);color:var(--acc,#1F4E5F)}
+.dbf-s small{font-size:.6rem;line-height:1.15;color:var(--mut);margin-top:2px}
+.dbf-p{margin:6px 2px 10px;font-size:.84rem;color:var(--mut)}
+.dbf-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dbf-l label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1px solid var(--line);font-size:.86rem;line-height:1.4;cursor:pointer}
+.dbf-l input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--acc,#1F4E5F)}
+.dbf-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.dbf-b button{height:50px;border-radius:16px;font:700 .92rem var(--disp,Montserrat,system-ui);cursor:pointer}
+.dbf-cp{border:1.5px solid var(--acc,#1F4E5F);background:transparent;color:var(--acc,#1F4E5F)}
+.dbf-ok{border:0;background:var(--acc,#1F4E5F);color:#fff}
+@media (prefers-reduced-motion:reduce){.dbf-c{animation:none}}

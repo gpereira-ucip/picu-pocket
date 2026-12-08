@@ -135,13 +135,16 @@
     var abc = T.abc.map(function (s) { return abcRow(s.l, s.n, '<ul class="hub-ul">' + li(s.pts) + '</ul><div class="hl-l">' + s.t.map(link).join("") + "</div>"); }).join("");
     var quick = '<div class="em-q">' +
       '<a class="em-qb" href="#" data-go="cards"><b>Cards</b><small>Medicación por peso</small></a>' +
-      '<a class="em-qb" href="#" ' + attrs("c:age") + '><b>Peso estimado</b><small>Por edad</small></a>' +
+      '<a class="em-qb" href="#" ' + attrs("c:age") + '><b>Peso por edad</b><small>Peso estimado</small></a>' +
       '<a class="em-qb" href="#" data-tool="pals"><b>Signos vitales</b><small>Normales por edad</small></a></div>';
     host.innerHTML =
-      '<h2>Emergencias y motivos de ingreso</h2><p class="sub">Llega el paciente: primera impresión, ABCDE y después orientá el diagnóstico.</p>' + quick +
-      '<div class="card tri-t"><div class="calc"><h3 class="th" style="margin-top:0">' + esc(T.tri.n) + '</h3><p class="hint" style="margin-top:0">' + esc(T.tri.d) + '</p>' + TRI_SVG + ladosHtml(T) + TRI_TRIAGE + '<button class="btn pri w" type="button" id="em-paro">PARO: si hay que reanimar</button><p class="hint">⚕ Pendiente de revisión médica.</p></div></div>' +
-      '<h3 class="hub-h">Evaluación primaria: ABCDE</h3><div class="abc-w">' + abc + "</div>" +
-      '<details class="card fold em-mot" id="em-mot"><summary><b>Orientar el diagnóstico: motivos de ingreso</b><small>¿Qué aparato o sistema está alterado?</small>' + CHEV + '</summary><div class="calc"><div id="cs-search"></div>' + grpTiles() + "</div></details>" +
+      /* Pedido de Gonzalo (8/12/2026): Emergencias en una sola pantalla, sin desplazarse. Lo largo queda a un toque. */
+      '<h2 class="em-h2">Emergencias y motivos de ingreso</h2>' + quick +
+      '<div class="card tri-t tri-c"><div class="calc"><h3 class="th" style="margin-top:0">' + esc(T.tri.n) + '</h3><div class="tri-row">' + TRI_SVG + ladosHtml(T) + '</div>' +
+      '<details class="tri-more"><summary><b>¿A dónde va? ¿ABCDE o masaje?</b>' + CHEV + '</summary><p class="hint" style="margin-top:6px">' + esc(T.tri.d) + '</p>' + TRI_TRIAGE + '<button class="btn pri w" type="button" id="em-paro">PARO: si hay que reanimar</button><p class="hint">⚕ Pendiente de revisión médica.</p></details></div></div>' +
+      '<h3 class="hub-h">Evaluación primaria: ABCDE</h3><div class="abc-w abc-grid">' + abc + "</div>" +
+      '<details class="card fold em-mot" id="em-mot"><summary><b>Motivos de ingreso</b><small>Orientar el diagnóstico por aparato o sistema</small>' + CHEV + '</summary><div class="calc"><div id="cs-search"></div>' + grpTiles() + "</div></details>" +
+      '<details class="card fold em-mas"><summary><b>Más guías</b><small>Enfoque sistemático, después de evaluar y novedades AHA 2025</small>' + CHEV + '</summary><div class="calc em-mas-in">' +
       fold("Enfoque sistemático: paso a paso", '<p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Estructura basada en el algoritmo de enfoque sistemático del PALS, redactada con palabras propias.</p><ol class="hub-ol">' +
         '<li><b>Impresión inicial</b> (triángulo de arriba): apariencia, esfuerzo respiratorio y coloración, antes de tocar al paciente.</li>' +
         '<li><b>¿No responde o necesita una intervención inmediata?</b> Sí: pedí ayuda y activá el equipo de emergencias. No: seguí con el punto 5.</li>' +
@@ -154,6 +157,7 @@
         '<li><b>Si en cualquier momento aparece un paro:</b> C-A-B. Tras recuperar la circulación, cuidados posparo y retomá evaluar–identificar–intervenir.</li></ol>') +
       fold("Después de evaluar", '<ul class="hub-ul">' + li(T.prox) + "</ul>") +
       fold("Novedades de las guías AHA 2025 (pediatría)", '<p class="hint" style="margin-top:0">⚕ Pendiente de revisión médica. Resumen cualitativo de «Aspectos destacados de las Guías AHA 2025 para RCP y ACE», redactado con palabras propias y sin dosis.</p><ul class="hub-ul">' + li(T.nov) + "</ul>") +
+      '</div></details>' +
       NOTE;
     var sh = $("#cs-search");
     if (sh && window.ARUCIP_SEARCH) window.ARUCIP_SEARCH.mount(sh, { scope: "motivos", placeholder: "Buscar signo, síntoma, aparato o motivo" });

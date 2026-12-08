@@ -81,3 +81,45 @@
   var tb = document.getElementById("v-tool");
   if (tb) new MutationObserver(deco).observe(tb, { childList: true, subtree: true });
 })();
+
+/* Emergencias en una pantalla (8/12): ABCDE como cinco botones; se abre uno por vez. */
+(function () {
+  var SHORT = { A: "Vía aérea", B: "Respiración", C: "Circulación", D: "Neurológico", E: "Exposición" };
+  function deco() {
+    var w = document.querySelector("#v-triage .abc-grid"); if (!w) return;
+    Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc"), function (d) {
+      var sm = d.querySelector(":scope > summary"); if (!sm || sm.querySelector(".abc-tl")) return;
+      var L = (d.className.match(/abc-([A-F])\b/) || [])[1] || "";
+      var t = document.createElement("span"); t.className = "abc-tl"; t.innerHTML = "<b>" + L + "</b>" + (SHORT[L] || "");
+      sm.appendChild(t);
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc[open]"), function (o) { if (o !== d) o.open = false; });
+      });
+    });
+  }
+  deco();
+  var tb = document.getElementById("tri-body");
+  if (tb) new MutationObserver(deco).observe(tb, { childList: true });
+})();
+
+/* Portada (8/12, pedido de Gonzalo: «mejorar el destacado de Más información, no sacarlo; que quede para mostrar a inversores»):
+   el botón «Más información y créditos» pasa a ser una tarjeta con lo que tiene la app y quiénes la hacen. Mismo botón, misma acción. */
+(function () {
+  var b = document.getElementById("cv-more");
+  if (!b || b.querySelector(".cm-t")) return;
+  var D = window.ARUCIP_DATA || {}, n = (D.CASES || []).length;
+  var by = document.querySelector(".cover .cv-by");
+  var names = by ? by.textContent.replace(/\.$/, "").split(/,\s*|\s+y\s+/) : [];
+  var ini = function (s) { return s.split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚÑ]/.test(w); }).map(function (w) { return w[0]; }).slice(0, 2).join(""); };
+  b.classList.add("cm-card");
+  b.innerHTML =
+    '<span class="cm-top"><span class="cm-t"><b>Más información y créditos</b><small>Quiénes la hacen, fuentes y novedades</small></span><span class="cm-go" aria-hidden="true">›</span></span>' +
+    '<span class="cm-st">' +
+      (n ? '<span><b>' + n + '</b><small>motivos de ingreso con guía</small></span>' : "") +
+      '<span><b>5–60 kg</b><small>Cards Garrahan por peso</small></span>' +
+      '<span><b>PARO</b><small>guiado, con voz</small></span>' +
+    "</span>" +
+    (names.length ? '<span class="cm-by"><span class="cm-av">' + names.map(function (x) { return '<i title="' + x + '">' + ini(x) + "</i>"; }).join("") + '</span><small>' + names.join(" · ") + "</small></span>" : "");
+  if (by) by.classList.add("cm-hidden");
+})();

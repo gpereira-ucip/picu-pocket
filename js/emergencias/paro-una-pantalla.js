@@ -54,10 +54,13 @@
       var w = parseFloat((E("pv-w") || {}).value);
       if (w > 0) {
         dl.innerHTML = "<b>" + sf(Math.min(0.1 * w, 10)) + " mL</b> de 1:10.000 (" + sf(Math.min(0.01 * w, 1)) + " mg)";
-        dl2.innerHTML = "Amio <b>" + sf(Math.min(5 * w, 300)) + " mg</b> · Lido <b>" + sf(Math.min(w, 100)) + " mg</b>";
+        var an = parseInt(((E("pv-aa") || {}).textContent || "").match(/(\d+)\s*amio/) ? RegExp.$1 : "0", 10) || 0;
+        /* AHA 2025: amiodarona 5 mg/kg, máx 300 mg la 1.ª y 150 mg las siguientes, hasta 3 dosis. */
+        dl2.innerHTML = (an >= 3 ? "Amio: <b>ya 3 dosis</b>" : "Amio " + (an ? (an + 1) + ".ª " : "") + "<b>" + sf(Math.min(5 * w, an ? 150 : 300)) + " mg</b>") + " · Lido <b>" + sf(Math.min(w, 100)) + " mg</b>";
       } else { dl.textContent = "Cargá el peso para ver la dosis"; dl2.textContent = "Cargá el peso para ver la dosis"; }
     }
     var wi = E("pv-w"); if (wi) wi.addEventListener("input", upd);
+    var aac = E("pv-aa"); if (aac) new MutationObserver(upd).observe(aac, { childList: true, characterData: true, subtree: true });
     new MutationObserver(function () { if (!ov.hidden) upd(); }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
     upd();
 
@@ -79,6 +82,8 @@
     var tabs = ov.querySelector(".pv-tabs"); tabs.parentNode.insertBefore(bar, tabs.nextSibling);
 
     var rec = null, on = false, quietUntil = 0, last = {};
+    /* El tiempo de espera entre dosis cuenta también los toques con el dedo, no solo la voz. */
+    ["pv-epb", "pv-aab", "pv-aal", "pv-shk"].forEach(function (id) { var el = E(id); if (el) el.addEventListener("click", function (ev) { if (ev.isTrusted) last[id] = Date.now(); }); });
     var nz = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
     var vis = function (id) { var e = E(id); return e && !e.hidden && e.offsetParent !== null; };
     function show(t, ok) { bar.hidden = false; bar.innerHTML = '<i class="' + (ok ? "ok" : "") + '"></i>' + t; }
@@ -111,17 +116,17 @@
       var t = nz(raw).trim();
       if (!t) return;
       var m;
-      if (/\b(no desfibrilable|asistolia|aesp|actividad electrica sin pulso)\b/.test(t)) return rh("ns", "No desfibrilable");
-      if (/\b(desfibrilable|fibrilacion|taquicardia ventricular)\b/.test(t)) return rh("sh", "Desfibrilable");
-      if (/\b(pulso presente|tiene pulso|recupero pulso|volvio el pulso|rosc|retorno de circulacion)\b/.test(t) && !/\b(no tiene|sin) pulso\b/.test(t)) return rh("rosc", "Pulso presente");
-      if (/\b(descarga|descargue|descargamos|choque)\b/.test(t)) return press("pv-shk", "Descarga", 20000);
-      if (/\badrenalina\b/.test(t) && !/\b(prepar|proxima|cuando)/.test(t)) return press("pv-epb", "Adrenalina", 60000);
-      if (/\bamiodarona\b/.test(t)) return press("pv-aab", "Amiodarona", 60000);
-      if (/\blidocaina\b/.test(t)) return press("pv-aal", "Lidocaína", 60000);
+      if (/\b(no desfibrilable|no chocable|asistolia|asistole|aesp|actividad electrica sin pulso|disociacion electromecanica|linea isoelectrica|plano)\b/.test(t)) return rh("ns", "No desfibrilable");
+      if (/\b(desfibrilable|chocable|fibrilacion|fv|taquicardia ventricular|tv sin pulso)\b/.test(t)) return rh("sh", "Desfibrilable");
+      if (/\b(pulso presente|tiene pulso|hay pulso|con pulso|recupero pulso|volvio el pulso|rosc|retorno de circulacion)\b/.test(t) && !/\b(no tiene|sin) pulso\b/.test(t)) return rh("rosc", "Pulso presente");
+      if (/\b(descarga|descargue|descargamos|descargado|choque|chocamos|desfibrile|desfibrilamos|desfibrilado)\b/.test(t)) return press("pv-shk", "Descarga", 20000);
+      if (/\b(adrenalina|epinefrina|adrena|epi)\b/.test(t) && !/\b(prepar|proxima|cuando)/.test(t)) return press("pv-epb", "Adrenalina", 60000);
+      if (/\b(amiodarona|amio|atlansil)\b/.test(t)) return press("pv-aab", "Amiodarona", 60000);
+      if (/\b(lidocaina|lido|xilocaina)\b/.test(t)) return press("pv-aal", "Lidocaína", 60000);
       if (/\bparches?\b/.test(t)) return hit("Parches colocados", "Parches colocados");
-      if (/\b(acceso|intraosea|via venosa|via periferica)\b/.test(t)) return hit("Acceso IV/IO obtenido", "Acceso IV/IO");
+      if (/\b(acceso|intraosea|io|via venosa|via periferica|vena|canalizado|canalizamos)\b/.test(t)) return hit("Acceso IV/IO obtenido", "Acceso IV/IO");
       if (/\boxigeno\b/.test(t)) return hit("Oxígeno al 100%", "Oxígeno al 100 %");
-      if (/\b(intubad|tubo|via aerea avanzada)/.test(t)) {
+      if (/\b(intubad|tubo|via aerea avanzada|mascara laringea|supraglotico)/.test(t)) {
         var adv = E("pv-adv"); if (adv && adv.getAttribute("aria-pressed") !== "true") { adv.click(); show("Vía aérea avanzada ✓", true); talk("Vía aérea avanzada"); } else show("Vía aérea avanzada: ya estaba marcada.");
         return;
       }
@@ -162,4 +167,44 @@
   }
 
   if (!init()) { var n = 0, t = setInterval(function () { if (init() || ++n > 40) clearInterval(t); }, 250); }
+})();
+
+/* Debriefing al terminar el paro (8/12/2026). Al tocar «Terminar», si hubo registro, se abre una hoja con el resumen
+   (duración, adrenalinas, descargas, antiarrítmicos, retorno de circulación) y la guía de debriefing del equipo
+   que ya estaba en «Más información» (AHA: debriefing breve después de cada paro). */
+(function () {
+  function sheet() {
+    var P = window.ARUCIP_PLOG; if (!P) return;
+    var rec = P.load(); if (!rec || !rec.log || rec.log.length < 2) return;
+    var m = P.sum(rec), L = rec.log, dur = L.length ? P.mmss(L[L.length - 1][0]) : "00:00";
+    var db = document.getElementById("pv-db");
+    var items = db ? Array.prototype.map.call(db.querySelectorAll("li"), function (li) { return li.innerHTML; }) : [];
+    var old = document.getElementById("dbf"); if (old) old.remove();
+    var d = document.createElement("div"); d.id = "dbf"; d.className = "dbf"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Debriefing del equipo");
+    var chip = function (v, l) { return "<span><b>" + v + "</b><small>" + l + "</small></span>"; };
+    d.innerHTML = '<div class="dbf-c"><div class="dbf-h"><div><small>Paro terminado</small><b>Debriefing del equipo</b></div><button type="button" class="dbf-x" aria-label="Cerrar">✕</button></div>' +
+      '<div class="dbf-s">' + chip(dur, "duración") + chip(m.epi, "adrenalina") + chip(m.sh, "descargas") + chip(m.am + m.li, "antiarrítmico") + chip(m.rosc ? "Sí" : "No", "retorno de circulación") + "</div>" +
+      '<p class="dbf-p">Hacelo cuando el paciente esté estable: 5 a 10 minutos, sin buscar culpables.</p>' +
+      '<ul class="dbf-l">' + items.map(function (t) { return '<li><label><input type="checkbox"><span>' + t + "</span></label></li>"; }).join("") + "</ul>" +
+      '<div class="dbf-b"><button type="button" class="dbf-cp">Copiar registro</button><button type="button" class="dbf-ok">Listo</button></div></div>';
+    document.body.appendChild(d);
+    var close = function () { d.remove(); };
+    d.querySelector(".dbf-x").onclick = close; d.querySelector(".dbf-ok").onclick = close;
+    d.addEventListener("click", function (e) { if (e.target === d) close(); });
+    d.querySelector(".dbf-cp").onclick = function (e) {
+      var b = e.currentTarget, t = P.text(rec);
+      var ok = function () { b.textContent = "Copiado ✓"; setTimeout(function () { b.textContent = "Copiar registro"; }, 2000); };
+      try { navigator.clipboard.writeText(t).then(ok, function () { b.textContent = "No se pudo copiar"; }); } catch (x) { b.textContent = "No se pudo copiar"; }
+    };
+  }
+  function hook() {
+    var x = document.getElementById("pv-x"), ov = document.getElementById("paro-ov");
+    if (!x || !ov || x.dataset.dbf) return !!x;
+    x.dataset.dbf = "1";
+    /* Solo cuando se cierra con «Terminar» (no al minimizar): se mira que el overlay se haya ocultado justo después. */
+    x.addEventListener("click", function () { setTimeout(function () { if (ov.hidden) sheet(); }, 60); });
+    return true;
+  }
+  if (!hook()) { var n = 0, t = setInterval(function () { if (hook() || ++n > 40) clearInterval(t); }, 250); }
+  window.ARUCIP_DEBRIEF = { open: sheet };
 })();
