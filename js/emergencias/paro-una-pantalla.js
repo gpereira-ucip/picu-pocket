@@ -195,14 +195,34 @@
           else if (e.error === "network") show("El reconocimiento de voz necesita conexión en este teléfono.");
         };
         rec.onend = function () { if (on && !ov.hidden) { try { rec.start(); } catch (x) {} } };
-        rec.start(); show("Escuchando. Decí: adrenalina, descarga, desfibrilable, pulso presente, peso 20…", true);
+        rec.start(); show("🎙 Te escucho: «adrenalina», «descarga», «peso 20»… (se apaga en Más información)", true);
       } catch (e) { show("No se pudo activar el micrófono."); }
     }
     b.addEventListener("click", function () {
       on = !on; b.setAttribute("aria-pressed", on ? "true" : "false");
       if (on) startRec(); else { try { rec && rec.stop(); } catch (e) {} bar.hidden = true; }
     });
-    new MutationObserver(function () { if (ov.hidden && on) { on = false; b.setAttribute("aria-pressed", "false"); try { rec && rec.stop(); } catch (e) {} bar.hidden = true; } }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    /* 8/12 (Gonzalo): la voz se activa sola al abrir el PARO, con aviso. Se puede apagar en «Más información». */
+    var KEY = "arucip-voz-off";
+    var isOff = function () { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+    var info = E("pv-info");
+    if (info && !E("pv-vopt")) {
+      var op = document.createElement("div"); op.className = "pv-box pv-vopt"; op.id = "pv-vopt";
+      op.innerHTML = '<label class="pv-vsw"><input type="checkbox" id="pv-vchk"' + (isOff() ? "" : " checked") + '><span><b>Escuchar mi voz al abrir el PARO</b><small>La app escucha órdenes como «adrenalina», «descarga» o «peso 20» y las registra. Destildalo si no querés que use el micrófono; el botón «Voz» lo vuelve a activar cuando quieras.</small></span></label>';
+      info.appendChild(op);
+      op.querySelector("input").addEventListener("change", function (e) {
+        try { if (e.target.checked) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "1"); } catch (x) {}
+        if (!e.target.checked && on) { on = false; b.setAttribute("aria-pressed", "false"); try { rec && rec.stop(); } catch (x) {} bar.hidden = true; }
+        if (e.target.checked && !on && SR) { on = true; b.setAttribute("aria-pressed", "true"); startRec(); }
+      });
+    }
+    var wasHidden = ov.hidden;
+    new MutationObserver(function () {
+      if (ov.hidden && on) { on = false; b.setAttribute("aria-pressed", "false"); try { rec && rec.stop(); } catch (e) {} bar.hidden = true; }
+      if (wasHidden && !ov.hidden && !on && SR && !isOff()) { on = true; b.setAttribute("aria-pressed", "true"); startRec(); }
+      wasHidden = ov.hidden;
+    }).observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    if (!ov.hidden && !on && SR && !isOff()) { on = true; b.setAttribute("aria-pressed", "true"); startRec(); }
     window.ARUCIP_VOZ = { probar: act };
   }
 
