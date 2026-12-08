@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.69 · ABCDE fijo y modo emergencia sin desplazarse
+- ABCDE: fila fija A-B-C-D-E (antes la letra abierta se iba al final y cambiaba el orden); el contenido se despliega debajo.
+- Modo emergencia: botón «Quemado» (abre «Recepción del paciente quemado», contenido ya existente); grilla de 3 columnas con botones chicos; dosis de paro plegadas hasta tocarlas; entra en una pantalla en 390×844 y 360×740.
+
 ## 8/12/2026 · v0.68 · Pulido general
 - Menos aire entre «‹ Volver» y el título en todas las pantallas; botón «Anclar»/«Anclado» de una línea (el título completo queda como ayuda); filas de Más compactas (subtítulo en una línea).
 

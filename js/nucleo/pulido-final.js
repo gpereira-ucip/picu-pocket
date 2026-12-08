@@ -82,25 +82,49 @@
   if (tb) new MutationObserver(deco).observe(tb, { childList: true, subtree: true });
 })();
 
-/* Emergencias en una pantalla (8/12): ABCDE como cinco botones; se abre uno por vez. */
+/* Emergencias en una pantalla (8/12): ABCDE como cinco botones; se abre uno por vez.
+   8/12 tarde (Gonzalo: «las letras se cambian de orden, no se entiende»): las cinco letras quedan
+   siempre fijas en una fila A-B-C-D-E y lo que se despliega aparece debajo, sin mover las letras. */
 (function () {
   var SHORT = { A: "Vía aérea", B: "Respiración", C: "Circulación", D: "Neurológico", E: "Exposición" };
+  function sync(w, bar) {
+    Array.prototype.forEach.call(bar.children, function (b) {
+      var d = w.querySelector(":scope > .abc-" + b.getAttribute("data-l"));
+      var on = !!(d && d.open); b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
   function deco() {
     var w = document.querySelector("#v-triage .abc-grid"); if (!w) return;
+    var bar = w.previousElementSibling && w.previousElementSibling.classList.contains("abc-bar") ? w.previousElementSibling : null;
+    if (!bar) {
+      bar = document.createElement("div"); bar.className = "abc-bar"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "ABCDE");
+      w.parentNode.insertBefore(bar, w); w.classList.add("abc-tb");
+    }
     Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc"), function (d) {
-      var sm = d.querySelector(":scope > summary"); if (!sm || sm.querySelector(".abc-tl")) return;
       var L = (d.className.match(/abc-([A-F])\b/) || [])[1] || "";
-      var t = document.createElement("span"); t.className = "abc-tl"; t.innerHTML = "<b>" + L + "</b>" + (SHORT[L] || "");
-      sm.appendChild(t);
+      if (!L || d.dataset.tb) return; d.dataset.tb = "1";
+      var ic = d.querySelector(":scope > summary .abc-i");
+      var b = document.createElement("button"); b.type = "button"; b.className = "abc-bt abc-" + L; b.setAttribute("data-l", L);
+      b.innerHTML = (ic ? ic.outerHTML : "") + '<span class="abc-tl"><b>' + L + "</b>" + (SHORT[L] || "") + "</span>";
+      b.addEventListener("click", function () {
+        var open = !d.open;
+        Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc[open]"), function (o) { o.open = false; });
+        d.open = open; sync(w, bar);
+        if (open) setTimeout(function () { var r = d.getBoundingClientRect(); if (r.top > innerHeight * 0.6) d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
+      });
+      bar.appendChild(b);
       d.addEventListener("toggle", function () {
-        if (!d.open) return;
-        Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc[open]"), function (o) { if (o !== d) o.open = false; });
+        if (d.open) Array.prototype.forEach.call(w.querySelectorAll(":scope > .abc[open]"), function (o) { if (o !== d) o.open = false; });
+        sync(w, bar);
       });
     });
+    /* orden fijo A→E en la fila */
+    Array.prototype.slice.call(bar.children).sort(function (a, b) { return a.getAttribute("data-l") < b.getAttribute("data-l") ? -1 : 1; }).forEach(function (b) { bar.appendChild(b); });
+    sync(w, bar);
   }
   deco();
   var tb = document.getElementById("tri-body");
-  if (tb) new MutationObserver(deco).observe(tb, { childList: true });
+  if (tb) new MutationObserver(function () { var w = document.querySelector("#v-triage .abc-grid"); if (w && !w.classList.contains("abc-tb")) deco(); }).observe(tb, { childList: true });
 })();
 
 /* Portada (8/12, pedido de Gonzalo: «mejorar el destacado de Más información, no sacarlo; que quede para mostrar a inversores»):

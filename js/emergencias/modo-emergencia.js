@@ -20,6 +20,7 @@
     flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/>',
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     sugar: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6M12 9v6"/>',
+    flame: '<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6z"/>',
     shock: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
   };
   /* [título, subtítulo, ícono, tipo, destino] · tipo: tool | go | case */
@@ -31,12 +32,13 @@
     ["Shock séptico", "Al recibirlo", "drop", "case", "shs"],
     ["Bradicardia", "Con pulso", "slow", "tool", "bradi"],
     ["Taquicardia", "Con pulso", "fast", "tool", "taqui"],
-    ["Status epiléptico", "Paso a paso", "brain", "tool", "stat"],
+    ["Quemado", "Recepción ABCDEF", "flame", "case", "que"],
+    ["Status", "Epiléptico", "brain", "tool", "stat"],
     ["Anafilaxia", "Paso a paso", "alert", "tool", "anaf"],
     ["Cuerpo extraño", "Vía aérea", "lung", "tool", "cuerpo"],
-    ["Intoxicaciones", "Antídotos por peso", "flask", "tool", "tox"],
-    ["Glasgow", "Lactante, niño, adulto", "eye", "tool", "gcs"],
-    ["Hipoglucemia grave", "Al recibirlo", "sugar", "case", "hip"]
+    ["Intoxicaciones", "Antídotos", "flask", "tool", "tox"],
+    ["Glasgow", "Por edad", "eye", "tool", "gcs"],
+    ["Hipoglucemia", "Grave", "sugar", "case", "hip"]
   ];
   var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; };
   var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
@@ -52,16 +54,16 @@
     var v = document.getElementById("v-emer");
     if (!v) return;
     v.innerHTML =
-      '<div class="em-hd"><div><h2>Modo emergencia</h2><p class="sub">Lo esencial, sin distracciones.</p></div></div>' +
+      '<div class="em-hd"><h2>Modo emergencia</h2></div>' +
       '<button type="button" class="em-paro" id="em-paro"><span class="em-pi">' + svg("heart") + '</span><span><b>PARO · RCP</b><small>Metrónomo, ritmo, adrenalina y descargas</small></span></button>' +
       '<label class="em-w"><span>Peso del paciente</span><input id="em-w" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + esc(gw()) + '"><em>kg</em></label>' +
-      '<p class="em-wn">Se usa en Cards, el paro y todas las calculadoras.</p>' +
-      '<details class="em-dz" id="em-dz"' + (gw() ? " open" : "") + '><summary><b>Dosis de paro para este peso</b><small id="em-dzs">' + (gw() ? esc(gw()) + " kg" : "Cargá el peso") + '</small></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details>' +
+      
+      '<details class="em-dz" id="em-dz"><summary><b>Dosis de paro para este peso</b><small id="em-dzs">' + (gw() ? esc(gw()) + " kg" : "Cargá el peso") + '</small></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details>' +
       '<div class="em-g">' + TILES.map(function (t) {
         var attr = t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
         return '<a href="#" class="em-t" ' + attr + '><span class="em-i">' + svg(t[2]) + '</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + "</small></a>";
       }).join("") + "</div>" +
-      '<p class="hint em-ft">Contenido de la app, ⚕ pendiente de revisión médica. Para todo lo demás, volvé al modo completo.</p>';
+      '<p class="hint em-ft">⚕ Pendiente de revisión médica · el peso se usa en toda la app.</p>';
   }
 
   /* Dosis de paro por peso: usa el mismo cálculo del PARO (se le pasa el peso y se copia su tabla de dosis). */
@@ -129,7 +131,7 @@
       var g = t.closest("[data-em-go]"); if (g) { e.preventDefault(); window.ARUCIP_GO(g.getAttribute("data-em-go")); return; }
       var c = t.closest("[data-em-case]"); if (c) { e.preventDefault(); window.ARUCIP_HUBS && window.ARUCIP_HUBS.openCase(c.getAttribute("data-em-case")); return; }
     });
-    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); setTimeout(dz, 30); var d = document.getElementById("em-dz"); if (d && parseFloat(e.target.value) > 0) d.open = true; } });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); setTimeout(dz, 30); } });
     /* Si se toca la barra normal (no debería verse), sale del modo */
     document.addEventListener("click", function (e) { if (e.isTrusted && e.target.closest && e.target.closest(".tabs button") && document.body.classList.contains("emer")) { document.body.classList.remove("emer"); try { sessionStorage.removeItem("arucip-modo"); } catch (x) {} } }, true);
 
