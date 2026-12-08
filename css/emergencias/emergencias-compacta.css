@@ -63,3 +63,19 @@
 #v-triage .abc-grid>.abc:not([open])>summary>svg{display:none!important}
 #v-triage .abc-grid>.abc:not([open]) .abc-tl{font-size:.6rem;letter-spacing:-.01em;max-width:100%;overflow-wrap:anywhere}
 #v-triage .abc-grid>.abc:not([open])>summary{padding:8px 1px!important}
+
+/* ABCDE con letras fijas (8/12 tarde): fila A-B-C-D-E que no se mueve; lo abierto va debajo */
+#v-triage .abc-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 6px}
+#v-triage .abc-bt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:8px 1px;border-radius:16px;border:1px solid var(--line,rgba(0,0,0,.1));background:var(--surf,#fff);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 8px 18px -16px rgba(16,42,52,.5);transition:transform .1s ease,background .15s ease}
+#v-triage .abc-bt:active{transform:scale(.96)}
+#v-triage .abc-bt .abc-i{width:30px!important;height:30px!important;margin:0!important}
+#v-triage .abc-bt .abc-i svg{width:17px!important;height:17px!important}
+#v-triage .abc-bt .abc-tl{display:block!important;font-size:.6rem;line-height:1.15;font-weight:700;letter-spacing:-.01em;max-width:100%;overflow-wrap:anywhere;text-align:center}
+#v-triage .abc-bt .abc-tl b{display:block;font:800 1.15rem/1 var(--disp);margin-bottom:2px}
+#v-triage .abc-bt.abc-A .abc-tl b{color:#1F7A8C}#v-triage .abc-bt.abc-B .abc-tl b{color:#2B6CB0}#v-triage .abc-bt.abc-C .abc-tl b{color:#C0392B}#v-triage .abc-bt.abc-D .abc-tl b{color:#6B46C1}#v-triage .abc-bt.abc-E .abc-tl b{color:#B7791F}
+:root[data-mode=dark] #v-triage .abc-bt .abc-tl b{filter:brightness(1.45)}
+#v-triage .abc-bt.on{border-color:var(--acc,#1F4E5F);border-width:2px;background:color-mix(in srgb,var(--acc,#1F4E5F) 9%,var(--surf,#fff))}
+#v-triage .abc-grid.abc-tb{display:block!important}
+#v-triage .abc-grid.abc-tb>.abc:not([open]){display:none!important}
+#v-triage .abc-grid.abc-tb>.abc[open]{order:0;margin:0!important}
+#v-triage .abc-grid.abc-tb>.abc[open] .abc-tl{display:none!important}

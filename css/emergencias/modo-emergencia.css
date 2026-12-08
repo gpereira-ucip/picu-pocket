@@ -67,3 +67,32 @@ body.emer main,body.emer .wrap{padding-bottom:96px}
 .em-dzb{padding:0 14px 6px;font-size:.86rem;line-height:1.55}
 .em-dzb b{color:var(--ink)}
 .em-dz .hint{margin:0 14px 12px}
+
+/* Modo emergencia en una pantalla sin desplazarse (8/12 tarde, pedido de Gonzalo): 3 columnas, botones chicos */
+#v-emer .em-hd h2{margin:2px 0 8px!important;font-size:1.25rem}
+#v-emer .em-paro{padding:10px 14px;gap:12px;border-radius:18px}
+#v-emer .em-pi{width:42px;height:42px;border-radius:13px}
+#v-emer .em-pi svg{width:24px;height:24px}
+#v-emer .em-paro b{font-size:1.15rem}
+#v-emer .em-paro small{font-size:.74rem;margin-top:2px}
+#v-emer .em-w{margin:8px 0;padding:4px 12px;border-radius:14px}
+#v-emer .em-w input{height:38px;font-size:1.25rem}
+#v-emer .em-dz{margin:0 0 8px;border-radius:14px}
+#v-emer .em-dz>summary{padding:9px 12px}
+#v-emer .em-dz>summary b{font-size:.86rem}
+#v-emer .em-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#v-emer .em-t{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-height:0;padding:8px 4px;border-radius:14px}
+#v-emer .em-i{width:28px;height:28px;border-radius:9px;margin:0 0 2px}
+#v-emer .em-i svg{width:16px;height:16px}
+#v-emer .em-t b{font-size:.76rem;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#v-emer .em-t small{font-size:.62rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#v-emer .em-ft{margin:8px 4px 0;font-size:.68rem}
+@media (min-width:700px){#v-emer .em-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-height:720px){#v-emer .em-t small{display:none}#v-emer .em-t{padding:7px 4px}}
+#v-emer .em-hd h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#v-emer .em-hd{height:6px}
+#v-emer .em-t{padding:6px 4px}
+#v-emer .em-ft{margin:6px 4px 0}
+@media (max-height:800px){#v-emer .em-ft{display:none}#v-emer .em-paro small{display:none}}@media (max-height:700px){#v-emer .em-t small{display:none}}
+@media (max-height:760px){#v-emer .em-paro{padding:7px 12px}#v-emer .em-w input{height:32px}#v-emer .em-w{margin:6px 0}#v-emer .em-dz>summary{padding:7px 12px}#v-emer .em-dz{margin-bottom:6px}#v-emer .em-g{gap:5px}}
+#v-emer{margin-top:-112px!important;position:relative;z-index:2}
