@@ -21,6 +21,7 @@
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     sugar: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 12h6M12 9v6"/>',
     flame: '<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6z"/>',
+    check: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/>',
     shock: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'
   };
   /* [título, subtítulo, ícono, tipo, destino] · tipo: tool | go | case */
@@ -38,6 +39,7 @@
     ["Cuerpo extraño", "Vía aérea", "lung", "tool", "cuerpo"],
     ["Intoxicaciones", "Antídotos", "flask", "tool", "tox"],
     ["Glasgow", "Por edad", "eye", "tool", "gcs"],
+    ["Checklists", "Intubar, trasladar…", "check", "cklist", ""],
     ["Hipoglucemia", "Grave", "sugar", "case", "hip"]
   ];
   var svg = function (k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + "</svg>"; };
@@ -60,10 +62,22 @@
       
       '<details class="em-dz" id="em-dz"><summary><b>Dosis de paro para este peso</b><small id="em-dzs">' + (gw() ? esc(gw()) + " kg" : "Cargá el peso") + '</small></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details>' +
       '<div class="em-g">' + TILES.map(function (t) {
-        var attr = t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
+        var attr = t[3] === "cklist" ? 'data-em-ck="1"' : t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
         return '<a href="#" class="em-t" ' + attr + '><span class="em-i">' + svg(t[2]) + '</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + "</small></a>";
       }).join("") + "</div>" +
       '<p class="hint em-ft">⚕ Pendiente de revisión médica · el peso se usa en toda la app.</p>';
+  }
+
+  /* Botón «Checklists» (8/12, pedido de Gonzalo): elegir entre los checklists importantes de la app. */
+  var CKS = [["intub", "Intubación", "tube"], ["tras", "Traslado", "card"], ["vasc", "Acceso vascular", "drop"], ["extub", "Extubación", "lung"],
+    ["pleur", "Tubo de avenamiento pleural", "lung"], ["tr65", "Traslado UCI 65 (quemados)", "flame"], ["ipass", "Pase de guardia (I-PASS)", "check"]];
+  function ckSheet() {
+    var o = document.getElementById("em-cks");
+    if (!o) { o = document.createElement("div"); o.id = "em-cks"; o.className = "em-cks"; document.body.appendChild(o); }
+    o.innerHTML = '<div class="em-ckb" role="dialog" aria-label="Checklists"><div class="em-ckh"><b>Checklists</b><button type="button" class="em-ckx" aria-label="Cerrar">✕</button></div>' +
+      CKS.map(function (c) { return '<a href="#" class="em-ckr" data-go="ck" data-open="d-' + c[0] + '"><span class="em-i">' + svg(c[2]) + "</span><b>" + esc(c[1]) + "</b></a>"; }).join("") +
+      '<a href="#" class="em-ckr em-cka" data-go="ck"><b>Ver todos los checklists</b></a></div>';
+    o.hidden = false;
   }
 
   /* Dosis de paro por peso: usa el mismo cálculo del PARO (se le pasa el peso y se copia su tabla de dosis). */
@@ -129,6 +143,9 @@
       if (t.closest("#em-exit")) { exit(); return; }
       if (t.closest("#em-paro")) { var p = document.getElementById("paro"); if (p) p.click(); return; }
       var g = t.closest("[data-em-go]"); if (g) { e.preventDefault(); window.ARUCIP_GO(g.getAttribute("data-em-go")); return; }
+      if (t.closest("[data-em-ck]")) { e.preventDefault(); ckSheet(); return; }
+      var ck = document.getElementById("em-cks");
+      if (ck && !ck.hidden && (t.closest(".em-ckx") || t === ck || t.closest(".em-ckr"))) { ck.hidden = true; if (!t.closest(".em-ckr")) { e.preventDefault(); return; } }
       var c = t.closest("[data-em-case]"); if (c) { e.preventDefault(); window.ARUCIP_HUBS && window.ARUCIP_HUBS.openCase(c.getAttribute("data-em-case")); return; }
     });
     document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); setTimeout(dz, 30); } });

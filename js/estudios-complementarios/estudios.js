@@ -20,6 +20,15 @@
     ["Imágenes", "Cuándo Rx, ecografía, ecocardiograma, TAC o resonancia."],
     ["Estudios extra según la sospecha", "Metabólicos, toxicológicos, inmunológicos, genéticos y otros."]
   ];
+  /* POCUS dentro de Estudios (8/12, pedido de Gonzalo: «lo de POCUS tiene que figurar»). Abre las secciones que ya tiene la app. */
+  var POCUS = [["5", "eFAST pediátrico y ascitis", "Trauma, líquido libre"], ["1", "Ecografía pulmonar", "Consolidación, derrame, neumotórax"], ["3", "Ecocardiografía funcional", "Función, derrame, volemia"],
+    ["2", "Vía aérea y diafragma", "Intubación, parálisis diafragmática"], ["0", "Accesos vasculares ecoguiados", "Central, periférico, arterial"], ["4", "Otros procedimientos ecoguiados", "Punciones y drenajes"]];
+  var pocusHtml = function () {
+    var CH = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;opacity:.5"><path d="M9 6l6 6-6 6"/></svg>';
+    return '<h3 class="hub-h">Ecografía a la cabecera (POCUS)</h3><div class="hl-l">' + POCUS.map(function (x) {
+      return '<a class="hl" href="#" data-go="pocus" data-open="pc-' + x[0] + '"><span class="hl-t"><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + "</small></span>" + CH + "</a>";
+    }).join("") + '<a class="hl" href="#" data-go="pocus"><span class="hl-t"><b>Todo POCUS</b><small>Fundamentos, eFAST paso a paso y referencias</small></span>' + CH + "</a></div>";
+  };
   var INTERP = ["t:eab", "c:elec", "t:lact", "t:natr", "t:gfr", "c:hk", "c:hg"];
 
   var q = "";
@@ -55,6 +64,7 @@
     var link = window.ARUCIP_HUBS && window.ARUCIP_HUBS.link;
     v.innerHTML = '<h2>Estudios complementarios</h2><p class="sub">Para pensar qué laboratorio, imágenes u otros estudios pedirle a un paciente. Por ahora junta, por motivo de ingreso, lo que ya dicen las guías «Al recibirlo» de la app.</p>' +
       '<div class="gs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="est-q" type="search" placeholder="Buscar motivo o estudio" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" aria-label="Buscar motivo o estudio"></div>' +
+      pocusHtml() +
       '<h3 class="hub-h">Por motivo de ingreso</h3><div id="est-l">' + lista() + "</div>" +
       (link ? '<h3 class="hub-h">Para interpretar los resultados</h3><div class="hl-l">' + INTERP.map(link).join("") + "</div>" : "") +
       '<h3 class="hub-h">En preparación</h3><div class="card"><div class="calc"><ul class="hub-ul">' +

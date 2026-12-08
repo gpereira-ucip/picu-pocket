@@ -93,6 +93,20 @@ body.emer main,body.emer .wrap{padding-bottom:96px}
 #v-emer .em-hd{height:6px}
 #v-emer .em-t{padding:6px 4px}
 #v-emer .em-ft{margin:6px 4px 0}
-@media (max-height:800px){#v-emer .em-ft{display:none}#v-emer .em-paro small{display:none}}@media (max-height:700px){#v-emer .em-t small{display:none}}
+@media (max-height:800px){#v-emer .em-ft{display:none}#v-emer .em-paro small{display:none}}@media (max-height:760px){#v-emer .em-t small{display:none}}
 @media (max-height:760px){#v-emer .em-paro{padding:7px 12px}#v-emer .em-w input{height:32px}#v-emer .em-w{margin:6px 0}#v-emer .em-dz>summary{padding:7px 12px}#v-emer .em-dz{margin-bottom:6px}#v-emer .em-g{gap:5px}}
 #v-emer{margin-top:-112px!important;position:relative;z-index:2}
+
+/* Hoja «Checklists» del modo emergencia (8/12) */
+.em-cks{position:fixed;inset:0;z-index:80;background:rgba(10,20,25,.45);display:flex;align-items:flex-end;justify-content:center}
+.em-cks[hidden]{display:none}
+.em-ckb{width:100%;max-width:520px;background:var(--bg,#F5F1EA);border-radius:24px 24px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px -10px rgba(0,0,0,.35);animation:emup .18s ease-out}
+@keyframes emup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+.em-ckh{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}
+.em-ckh b{font:800 1.1rem var(--disp,Montserrat,system-ui)}
+.em-ckx{width:38px;height:38px;border-radius:50%;border:0;background:var(--surf,#fff);color:var(--ink);font-size:1rem;cursor:pointer}
+.em-ckr{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:var(--surf,#fff);border:1px solid var(--line,rgba(0,0,0,.1));color:var(--ink);text-decoration:none}
+.em-ckr b{font:700 .95rem var(--disp,Montserrat,system-ui)}
+.em-ckr .em-i{margin:0;width:32px;height:32px}
+.em-cka{justify-content:center;background:transparent;border-style:dashed}
+.em-cka b{color:var(--acc,#1F4E5F)}
