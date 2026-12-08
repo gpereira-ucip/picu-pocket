@@ -435,4 +435,5 @@ Aparatos y sistemas · cardio
 - [x] Tanda 4 (28/11): tarjetas de Emergencias (triángulo, ABCDE, «lo que sigue»; 32 frases por idioma; js/idiomas/frances-aleman-4.js). ⚕ traducción asistida. Quedan en español las 12 novedades AHA 2025 y las guías «Al recibirlo».
 - [ ] Tanda 5 en adelante: copiar en fr y de, por tandas, las claves de js/idiomas/traducciones-1.js y -2.js (empezar por Emergencias y Motivos de ingreso). Sin tocar dosis ni números.
 
-- [ ] (5/12) Quedan menciones antiguas de «Biblia»/«Tips» en `src/` (fuentes legacy ocultas) y en las traducciones `js/…/000-i18n.js` (claves de traducción). No se ven en pantalla; limpiar de a poco cuando se toque ese sector.
+- [ ] (5/12, actualizado 8/12) Quedan menciones antiguas de «Biblia»/«Tips»/«Funciona sin conexión» solo en `src/` (fuentes legacy ocultas, incluida la clave de traducción de `src/data/12-i18n-es-en-pt/000-i18n.js`). No se ven en pantalla; limpiar de a poco cuando se toque ese sector. (8/12: sacadas de `js/idiomas/traducciones-1.js` las dos entradas huérfanas en/pt de «Portada: «Funciona sin conexión»…», que ya no se usaban.)
+- [ ] Propuesta (no implementada): cuando Gonzalo defina «Estudios complementarios» y «Actividad diaria y cálculos», cargar su contenido ⚕ con fuente; hasta entonces las prioridades 2 y 3 de la corrida diaria están completas (87/87 «Al recibirlo» y enlaces).

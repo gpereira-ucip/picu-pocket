@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · Corrida diaria
+- Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y enlaces completos. Se sacaron de `js/idiomas/traducciones-1.js` dos entradas de traducción huérfanas (en/pt) que mencionaban «Funciona sin conexión» y ya no se usaban. Sin cambios clínicos ni visuales.
+
 ## 8/12/2026 · v0.65 · Intubación clara y corta (pedido de Gonzalo)
 - El tubo sale de la edad (real o estimada), con las fórmulas que pidió Gonzalo: con balón = edad ÷ 4 + 3,5; sin balón = edad ÷ 4 + 4 (redondeo al medio número de abajo, como antes); fijación en el labio = tubo × 3 cm. Menores de 2 años o sin edad: tarjeta Garrahan por peso (hasta 35 kg). Se quitó «No figura» y «Edad (opcional)».
 - Paso 1 «Tubo y equipo»: tres números grandes; fórmulas, fuentes y discrepancias plegadas («Cómo se calcula y fuentes» y botón «Ver discrepancias entre fuentes» para el resto de la herramienta). Texto de entrada más corto y el enlace al checklist abajo.
