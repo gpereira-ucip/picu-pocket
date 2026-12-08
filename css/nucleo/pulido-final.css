@@ -77,3 +77,16 @@
 #v-acad .ac-l{display:flex;align-items:center;gap:10px}
 #v-acad .ac-l>div{flex:1;min-width:0}
 #v-acad .ac-x{flex:none;color:var(--mut);font-weight:700}
+
+/* ---------- Intubación: tubo en grande y corto ---------- */
+.sr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+.sr-b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,var(--surf));border:1px solid color-mix(in srgb,var(--acc) 25%,transparent)}
+.sr-b small{font-size:.7rem;font-weight:700;line-height:1.15;color:var(--mut)}
+.sr-b b{font:800 1.7rem/1.1 var(--disp);color:var(--acc);margin-top:4px}
+.sr-b em{font-style:normal;font-size:.68rem;color:var(--mut);margin-top:2px;line-height:1.2}
+.sr-o{margin:0 0 8px;font-size:.8rem;color:var(--mut)}
+.sr-f{margin-top:8px}
+.sr-f summary{cursor:pointer;font-size:.82rem;font-weight:700;color:var(--acc)}
+.dk.sr-hide #sr-out .rv{display:none}
+.dk.sr-hide #sr-out .sr-f[open] .rv{display:block}
+.sr-tg{margin:10px 0 0}

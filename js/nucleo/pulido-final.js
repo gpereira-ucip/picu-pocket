@@ -66,3 +66,18 @@
   }
   new MutationObserver(function (ms) { if (ms.some(function (m) { return m.target.id !== "cw-note"; })) check(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
 })();
+
+/* Intubación (8/12, pedido de Gonzalo: «claro y corto»): las discrepancias entre fuentes quedan plegadas,
+   con un botón para verlas. El contenido es el mismo. */
+(function () {
+  function deco() {
+    var out = document.getElementById("sr-out"); if (!out) return;
+    var dk = out.closest(".dk"); if (!dk || dk.querySelector(".sr-tg")) return;
+    dk.classList.add("sr-hide");
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn g bsm sr-tg"; b.textContent = "Ver discrepancias entre fuentes";
+    b.onclick = function () { var on = dk.classList.toggle("sr-hide"); b.textContent = on ? "Ver discrepancias entre fuentes" : "Ocultar discrepancias entre fuentes"; };
+    out.parentNode.insertBefore(b, out.nextSibling);
+  }
+  var tb = document.getElementById("v-tool");
+  if (tb) new MutationObserver(deco).observe(tb, { childList: true, subtree: true });
+})();

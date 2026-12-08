@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.65 · Intubación clara y corta (pedido de Gonzalo)
+- El tubo sale de la edad (real o estimada), con las fórmulas que pidió Gonzalo: con balón = edad ÷ 4 + 3,5; sin balón = edad ÷ 4 + 4 (redondeo al medio número de abajo, como antes); fijación en el labio = tubo × 3 cm. Menores de 2 años o sin edad: tarjeta Garrahan por peso (hasta 35 kg). Se quitó «No figura» y «Edad (opcional)».
+- Paso 1 «Tubo y equipo»: tres números grandes; fórmulas, fuentes y discrepancias plegadas («Cómo se calcula y fuentes» y botón «Ver discrepancias entre fuentes» para el resto de la herramienta). Texto de entrada más corto y el enlace al checklist abajo.
+
 ## 8/12/2026 · v0.64 · Quemados: profundidad según Benaim (pedido de Gonzalo)
 - Error encontrado: el mapa mezclaba dos criterios. Llamaba «A» al 1.er grado y tenía oculto el botón de 2.º superficial, así que una quemadura con ampollas (A flictenular) no se podía marcar como tal: quedaba fuera de la SCQ si se marcaba A, o sobrestimada si se marcaba AB.
 - Ahora sigue la clasificación original de Benaim (Bolgiani, Serra, Benaim; Manual de Cirugía del Trauma, AAC, cap. 22): A eritematosa = 1.er grado (no cuenta en SCQ); A flictenular = 2.º superficial; AB = 2.º profundo, que evoluciona a AB-A o AB-B; B = 3.er grado (4.º si llega a músculo o hueso). Los cuatro se marcan en el mapa.
