@@ -20,7 +20,7 @@ window.ARUCIP_DATA = (function () {
     p: { 0: "Accesos vasculares ecoguiados", 1: "Ecografía pulmonar", 2: "Vía aérea y diafragma", 3: "Ecocardiografía funcional",
          4: "Otros procedimientos ecoguiados", 5: "eFAST pediátrico" },
     b: { pa: "Datos del paciente quemado", ch: "Mapa de quemaduras", to: "Superficie corporal quemada (SCQ)", fl: "Reanimación con fluidos",
-         nb: "Necesidades basales y pérdidas", sc: "Scores de gravedad (DEMI, Garcés)", "in": "Gravedad y derivación" },
+         nb: "Necesidades basales y pérdidas", nut: "Nutrición: fórmulas lácteas (Schofield + 30 %)", sc: "Scores de gravedad (DEMI, Garcés)", "in": "Gravedad y derivación" },
     x: { ck: "Checklists: traslado, intubación, accesos y más", calc: "Calculadoras: infusiones, electrolitos, peso y nutrición", pocus: "POCUS: ecografía a la cabecera", cards: "Cards: medicación por peso", bib: "Otras recomendaciones: fórmulas y preparaciones", tips: "Otras recomendaciones: notas prácticas de la unidad" }
   };
 
@@ -113,7 +113,7 @@ window.ARUCIP_DATA = (function () {
     { id: "to", n: "Toxicología", ic: "flask", d: "Antídotos por peso",
       t: ["t:tox", "x:cards", "t:vade", "t:urea"] },
     { id: "tr", n: "Trauma y quemados", ic: "alert", d: "eFAST, quemaduras, TEC",
-      t: ["p:5", "t:tec", "b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:transf", "t:hemoder"] },
+      t: ["p:5", "t:tec", "b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:nut", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:transf", "t:hemoder"] },
     { id: "pr", n: "Procedimientos y accesos", ic: "clip", d: "Checklists y ecografía guiada",
       t: ["k:intub", "k:extub", "k:vasc", "k:pleur", "k:recl", "k:no", "p:0", "p:4", "t:cron"] },
     { id: "ca", n: "Calidad, traslado y fin de vida", ic: "shield", d: "Pase, traslado, escalas de riesgo y procuración",
@@ -471,7 +471,7 @@ window.ARUCIP_DATA = (function () {
             "F: fluidoterapia según la superficie quemada (Parkland o Galveston), titulando por diuresis, más las basales. Es la F de la evaluación primaria del quemado (ABCDEF: «F — Fluid resuscitation», ABC of burns, BMJ 2004, y curso ABLS de la American Burn Association).",
             "F: familia. En la evaluación de trauma de enfermería (TNCC, de la ENA) la F es «signos vitales completos y presencia de la familia»: ofrecé a la familia acompañar con alguien del equipo que explique.",
             "Registrá peso, talla y antecedentes; vacuna antitetánica; pensá en maltrato si el patrón no concuerda; definí la derivación a centro de quemados."],
-      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox", "t:gapq"] },
+      t: ["b:pa", "b:ch", "b:to", "b:fl", "b:nb", "b:nut", "b:sc", "b:in", "k:tr65", "k:pocusq", "c:sc", "t:analgo", "k:intub", "t:sri", "k:vasc", "c:age", "t:tox", "t:gapq"] },
     { id: "inh", n: "Inhalación de humo / monóxido de carbono / cianuro", g: ["tr", "to"],
       rec: ["Oxígeno al 100% con máscara con reservorio desde el inicio; protegé la vía aérea ante quemadura facial, hollín, estridor, voz ronca o alteración del sensorio.",
             "La saturación por oxímetro puede ser engañosa: confirmá con gasometría y cooximetría.",
