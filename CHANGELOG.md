@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.73 · Logo completo lleva a la portada
+- js/portada.js: todo .ph-main (cabeza + palabra ARUCIP) es botón a la portada.
+
 ## 8/12/2026 · v0.72 · PARO: voz siempre activa y pantalla sin cortes
 - Voz: se activa sola al abrir el PARO (aviso «Te escucho…»); opción para apagarla en Más información (localStorage «arucip-voz-off»).
 - Cuadro de guía sin altura máxima (no se corta); hitos en grilla de 2 columnas sin deslizar; «sin dosis» → «ninguna dada». Probado en 390×844, 360×740 y 412×915.

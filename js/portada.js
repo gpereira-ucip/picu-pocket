@@ -34,6 +34,12 @@
   Array.prototype.forEach.call(document.querySelectorAll(".ph-mark"), function (m) {
     if (m !== first) { m.setAttribute("role", "button"); m.addEventListener("click", function () { first.click(); }); }
   });
+  /* 8/12 (Gonzalo): la cabeza Y la palabra ARUCIP llevan a la portada (botón más amplio). */
+  var main = first && first.closest(".ph-main");
+  if (main) {
+    main.setAttribute("role", "button"); main.setAttribute("aria-label", "Ir a la portada"); main.style.cursor = "pointer";
+    main.addEventListener("click", function (e) { if (e.target.closest(".ph-mark") || e.target.closest("button,a,input")) return; first.click(); });
+  }
   /* Buscador general de la portada: al elegir un resultado se cierra la portada y se abre ese contenido. */
   var sh = document.getElementById("cv-search");
   if (sh && window.ARUCIP_SEARCH) window.ARUCIP_SEARCH.mount(sh, { scope: "all", placeholder: "Buscá: fiebre, shock, midazolam…", before: go });
