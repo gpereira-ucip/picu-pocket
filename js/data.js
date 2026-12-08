@@ -819,13 +819,14 @@ window.ARUCIP_DATA = (function () {
   var IND = [
     { n: "Calculadoras (todas, con el peso del paciente)", t: ["x:calc"] },
     { n: "Cuidados generales y hoja del día", t: ["t:diario"] },
-    { n: "Estado ácido-base (EAB) y electrolitos", t: ["t:eab", "c:elec", "t:lact"] },
+    { n: "Estado ácido-base (EAB) y electrolitos", t: ["t:gasi", "t:eab", "c:elec", "t:lact", "t:labv"] },
     { n: "Setting del respirador", t: ["t:pards", "t:peep", "t:irab", "t:vchg", "t:vdvt", "t:vafo", "t:asinc"] },
     { n: "Inotrópicos y vasoactivos", t: ["c:inf", "t:ccv", "t:vis"] },
     { n: "Analgosedación: primero la analgesia", t: ["c:sed", "c:opi", "c:int", "t:analgo", "t:wat", "t:comfb"] },
     { n: "Antibióticos", pend: "⚕ Pendiente de redacción y validación por el servicio (antibióticos según fiebre y estado del paciente)." },
     { n: "Líquidos, balance y riñón", t: ["t:diario", "t:natr", "t:gfr", "c:hk", "c:sc"] },
     { n: "Nutrición y glucemia", t: ["c:leche", "c:hg", "t:gluc", "t:antro"] },
+    { n: "Prequirúrgico y laboratorio", t: ["t:preq", "t:labv", "t:gasi"] },
     { n: "Fórmulas y todo el día a día", t: ["x:bib", "x:calc", "x:ck", "x:pocus"] },
     { n: "Peso, dosis y medicación", t: ["c:age", "x:cards", "x:bib"] },
     { n: "Pase, traslado y escalas", t: ["k:ipass", "k:tras", "t:pelod", "t:pim3"] }

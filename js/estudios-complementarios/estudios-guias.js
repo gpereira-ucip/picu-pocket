@@ -261,6 +261,10 @@
     "</div>" + refs(["pes", "ucd", "ab", "ispad", "inh", "plq"]) + PEND + "</div></div>",
     init: function () { return function () {}; } } };
 
+  /* Nombres para los accesos de los hubs */
+  var DD = window.ARUCIP_DATA;
+  if (DD && DD.LBL) { DD.LBL.t = DD.LBL.t || {}; DD.LBL.t.gasi = T.gasi.t; DD.LBL.t.preq = T.preq.t; DD.LBL.t.labv = T.labv.t; }
+
   /* Estilos mínimos */
   var st = document.createElement("style");
   st.textContent = ".gx{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc,#1F4E5F) 6%,var(--surf,#fff));border:1px solid color-mix(in srgb,var(--acc,#1F4E5F) 18%,transparent)}" +
