@@ -65,7 +65,7 @@
       l: ["Hemograma, ionograma, función renal, glucemia, albúmina, gases y lactato, grupo y factor.", "Si hubo humo en lugar cerrado: cooximetría (COHb). Si fue eléctrica: CK y orina (mioglobinuria)."],
       i: ["Rx de tórax si hay sospecha de inhalación o trauma asociado."],
       o: ["ECG en quemadura eléctrica."],
-      t: ["Ver también «Inhalación de humo / monóxido de carbono / cianuro» y la calculadora de superficie quemada y fluidos."],
+      t: ["Ver también «Inhalación de humo / monóxido de carbono / cianuro», la superficie quemada y los fluidos, y «Nutrición: fórmulas lácteas (Schofield + 30 %)» en Quemados."],
       r: ["inh"]
     },
     tec: {

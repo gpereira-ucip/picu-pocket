@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.78 · Quemados: nutrición a la vista
+- js/quemados/quemados-nutricion.js: tarjeta «Nutrición: fórmulas lácteas (Schofield + 30 %)» después de b-nb; abre c-leche en modo quemado (factor 1,3 ya existente) con el peso de Quemados, y T.gapq. Sin contenido clínico nuevo. b:nut en data.js.
+
 ## 8/12/2026 · v0.77 · 58 cuadros
 - Estudios: pcr/hie (Topjian 2019), neu y pnt (Bradley 2011), del (Smith 2022).
 
