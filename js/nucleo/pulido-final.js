@@ -123,3 +123,12 @@
     (names.length ? '<span class="cm-by"><span class="cm-av">' + names.map(function (x) { return '<i title="' + x + '">' + ini(x) + "</i>"; }).join("") + '</span><small>' + names.join(" · ") + "</small></span>" : "");
   if (by) by.classList.add("cm-hidden");
 })();
+
+/* Vibración corta al tocar los botones críticos (8/12). Si el teléfono no vibra, no pasa nada. */
+(function () {
+  var SEL = "#paro, #cv-paro, #em-paro, #pv-epb, #pv-aab, #pv-aal, #pv-shk, #pv-rb button, #pv-x, #pv-mic, #cv-emer";
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted || !e.target.closest || !e.target.closest(SEL)) return;
+    try { if (navigator.vibrate) navigator.vibrate(e.target.closest("#pv-shk") ? [20, 40, 20] : 25); } catch (x) {}
+  }, true);
+})();

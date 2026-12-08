@@ -56,3 +56,14 @@ body.emer main,body.emer .wrap{padding-bottom:96px}
 .cv-mode b{font-size:.98rem!important;white-space:nowrap}
 .cv-mode small{margin-top:2px!important}
 .cv-mi{width:34px!important;height:34px!important;border-radius:11px!important}
+
+/* Dosis de paro por peso en el modo emergencia (8/12) */
+.em-dz{margin:0 0 12px;border-radius:18px;background:var(--surf,#fff);border:1.5px solid color-mix(in srgb,#C62828 30%,var(--line,rgba(0,0,0,.12)));overflow:hidden}
+.em-dz>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}
+.em-dz>summary::-webkit-details-marker{display:none}
+.em-dz>summary b{font:800 .95rem var(--disp,Montserrat,system-ui);color:#B71C1C}
+:root[data-mode=dark] .em-dz>summary b{color:#FF8A80}
+.em-dz>summary small{font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#C62828 12%,transparent)}
+.em-dzb{padding:0 14px 6px;font-size:.86rem;line-height:1.55}
+.em-dzb b{color:var(--ink)}
+.em-dz .hint{margin:0 14px 12px}

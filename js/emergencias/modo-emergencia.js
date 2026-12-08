@@ -56,6 +56,7 @@
       '<button type="button" class="em-paro" id="em-paro"><span class="em-pi">' + svg("heart") + '</span><span><b>PARO · RCP</b><small>Metrónomo, ritmo, adrenalina y descargas</small></span></button>' +
       '<label class="em-w"><span>Peso del paciente</span><input id="em-w" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + esc(gw()) + '"><em>kg</em></label>' +
       '<p class="em-wn">Se usa en Cards, el paro y todas las calculadoras.</p>' +
+      '<details class="em-dz" id="em-dz"' + (gw() ? " open" : "") + '><summary><b>Dosis de paro para este peso</b><small id="em-dzs">' + (gw() ? esc(gw()) + " kg" : "Cargá el peso") + '</small></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details>' +
       '<div class="em-g">' + TILES.map(function (t) {
         var attr = t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
         return '<a href="#" class="em-t" ' + attr + '><span class="em-i">' + svg(t[2]) + '</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + "</small></a>";
@@ -63,9 +64,18 @@
       '<p class="hint em-ft">Contenido de la app, ⚕ pendiente de revisión médica. Para todo lo demás, volvé al modo completo.</p>';
   }
 
+  /* Dosis de paro por peso: usa el mismo cálculo del PARO (se le pasa el peso y se copia su tabla de dosis). */
+  function dz() {
+    var b = document.getElementById("em-dzb"), sm = document.getElementById("em-dzs"), pw = document.getElementById("pv-w"), src = document.getElementById("pv-dos");
+    if (!b || !pw || !src) return;
+    var w = gw();
+    if (!(parseFloat(w) > 0)) { b.innerHTML = '<p class="hint">Cargá el peso arriba para ver adrenalina, descargas, antiarrítmicos y más.</p>'; if (sm) sm.textContent = "Cargá el peso"; return; }
+    if (pw.value !== w) { pw.value = w; pw.dispatchEvent(new Event("input", { bubbles: true })); }
+    b.innerHTML = src.innerHTML; if (sm) sm.textContent = String(w).replace(".", ",") + " kg";
+  }
   function enter() {
     document.body.classList.add("emer");
-    render();
+    render(); setTimeout(dz, 30);
     if (window.ARUCIP_GO) window.ARUCIP_GO("emer");
     try { sessionStorage.setItem("arucip-modo", "emer"); } catch (e) {}
   }
@@ -119,7 +129,7 @@
       var g = t.closest("[data-em-go]"); if (g) { e.preventDefault(); window.ARUCIP_GO(g.getAttribute("data-em-go")); return; }
       var c = t.closest("[data-em-case]"); if (c) { e.preventDefault(); window.ARUCIP_HUBS && window.ARUCIP_HUBS.openCase(c.getAttribute("data-em-case")); return; }
     });
-    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") setW(e.target.value); });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); setTimeout(dz, 30); var d = document.getElementById("em-dz"); if (d && parseFloat(e.target.value) > 0) d.open = true; } });
     /* Si se toca la barra normal (no debería verse), sale del modo */
     document.addEventListener("click", function (e) { if (e.isTrusted && e.target.closest && e.target.closest(".tabs button") && document.body.classList.contains("emer")) { document.body.classList.remove("emer"); try { sessionStorage.removeItem("arucip-modo"); } catch (x) {} } }, true);
 
