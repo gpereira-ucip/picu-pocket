@@ -53,11 +53,12 @@
     function upd() {
       var w = parseFloat((E("pv-w") || {}).value);
       if (w > 0) {
-        dl.innerHTML = "<b>" + sf(Math.min(0.1 * w, 10)) + " mL</b> de 1:10.000 (" + sf(Math.min(0.01 * w, 1)) + " mg)";
+        dl.innerHTML = "<b>" + sf(Math.min(0.1 * w, 10)) + " mL</b> de 1:10.000 (" + sf(Math.min(0.01 * w, 1)) + " mg)" +
+          '<span class="pv-prep">Cómo preparar 1:10.000: 1 mL de ampolla (1 mg/mL) + 9 mL de SF = 0,1 mg/mL</span>';
         var an = parseInt(((E("pv-aa") || {}).textContent || "").match(/(\d+)\s*amio/) ? RegExp.$1 : "0", 10) || 0;
         /* AHA 2025: amiodarona 5 mg/kg, máx 300 mg la 1.ª y 150 mg las siguientes, hasta 3 dosis. */
         dl2.innerHTML = (an >= 3 ? "Amio: <b>ya 3 dosis</b>" : "Amio " + (an ? (an + 1) + ".ª " : "") + "<b>" + sf(Math.min(5 * w, an ? 150 : 300)) + " mg</b>") + " · Lido <b>" + sf(Math.min(w, 100)) + " mg</b>";
-      } else { dl.textContent = "Cargá el peso para ver la dosis"; dl2.textContent = "Cargá el peso para ver la dosis"; }
+      } else { dl.innerHTML = 'Cargá el peso para ver la dosis<span class="pv-prep">Cómo preparar 1:10.000: 1 mL de ampolla (1 mg/mL) + 9 mL de SF = 0,1 mg/mL</span>'; dl2.textContent = "Cargá el peso para ver la dosis"; }
     }
     var wi = E("pv-w"); if (wi) wi.addEventListener("input", upd);
     var aac = E("pv-aa"); if (aac) new MutationObserver(upd).observe(aac, { childList: true, characterData: true, subtree: true });
