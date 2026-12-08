@@ -159,3 +159,4 @@
 #v-more .lk>div small{display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 #v-more .lk>div b{font-size:.98rem}
 #v-more .hub-h{margin-top:16px!important}
+.est-new{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font:700 .66rem var(--sans,system-ui);vertical-align:middle;background:color-mix(in srgb,var(--acc,#1F4E5F) 14%,transparent);color:var(--acc,#1F4E5F)}

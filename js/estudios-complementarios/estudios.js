@@ -32,26 +32,29 @@
   var INTERP = ["t:eab", "c:elec", "t:lact", "t:natr", "t:gfr", "c:hk", "c:hg"];
 
   var q = "";
+  var hasEx = function (id) { return !!(window.ARUCIP_EST_EX && window.ARUCIP_EST_EX.EX[id]); };
   function grupos() {
     var out = [];
     (D.GROUPS || []).forEach(function (g) {
       var cs = (D.CASES || []).filter(function (c) { return c.g && c.g[0] === g.id; }).map(function (c) {
         var ls = (c.rec || []).filter(hasEst);
         return { c: c, ls: ls };
-      }).filter(function (x) { return x.ls.length; });
+      }).filter(function (x) { return x.ls.length || hasEx(x.c.id); });
       if (cs.length) out.push({ g: g, cs: cs });
     });
     return out;
   }
   function caseHtml(x) {
-    return '<div class="est-c"><button class="est-o" type="button" data-est-case="' + esc(x.c.id) + '"><b>' + esc(x.c.n) + '</b><small>Ver la guía completa ›</small></button><ul class="hub-ul">' +
-      x.ls.map(function (l) { return "<li>" + mark(l) + "</li>"; }).join("") + "</ul></div>";
+    var ex = hasEx(x.c.id) ? window.ARUCIP_EST_EX.html(x.c.id) : "";
+    return '<div class="est-c"><button class="est-o" type="button" data-est-case="' + esc(x.c.id) + '"><b>' + esc(x.c.n) + (ex ? ' <span class="est-new">Qué pedir</span>' : "") + '</b><small>Ver la guía completa ›</small></button>' + ex +
+      (x.ls.length ? (ex ? '<p class="hint" style="margin:4px 0 2px">En la guía «Al recibirlo»:</p>' : "") + '<ul class="hub-ul">' + x.ls.map(function (l) { return "<li>" + mark(l) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
   }
   function lista() {
     var G = grupos(), n = nz(q.trim());
     if (n) {
       var hits = [];
-      G.forEach(function (gg) { gg.cs.forEach(function (x) { if (nz(x.c.n + " " + x.ls.join(" ")).indexOf(n) >= 0) hits.push(x); }); });
+      G.forEach(function (gg) { gg.cs.forEach(function (x) { var ext = hasEx(x.c.id) ? (function (e) { return [].concat(e.l, e.i, e.o, e.t).join(" "); })(window.ARUCIP_EST_EX.EX[x.c.id]) : "";
+        if (nz(x.c.n + " " + x.ls.join(" ") + " " + ext).indexOf(n) >= 0) hits.push(x); }); });
       return hits.length ? '<div class="card"><div class="calc">' + hits.map(caseHtml).join("") + "</div></div>" : '<p class="sub">Sin resultados.</p>';
     }
     return G.map(function (gg) {
@@ -62,8 +65,12 @@
     var v = $("#v-est");
     if (!v) return;
     var link = window.ARUCIP_HUBS && window.ARUCIP_HUBS.link;
-    v.innerHTML = '<h2>Estudios complementarios</h2><p class="sub">Para pensar qué laboratorio, imágenes u otros estudios pedirle a un paciente. Por ahora junta, por motivo de ingreso, lo que ya dicen las guías «Al recibirlo» de la app.</p>' +
+    v.innerHTML = '<h2>Estudios complementarios</h2><p class="sub">Qué pedir según el cuadro, cómo interpretar los resultados y qué tener en cuenta.</p>' +
       '<div class="gs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="est-q" type="search" placeholder="Buscar motivo o estudio" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" aria-label="Buscar motivo o estudio"></div>' +
+      '<h3 class="hub-h">Para interpretar y decidir</h3><div class="hl-l">' +
+      [["gasi", "Interpretar gases paso a paso", "Acidemia o alcalemia, metabólico o respiratorio, compensación y anión gap"], ["preq", "Prequirúrgico", "Qué pedir; ECG y coagulograma: ¿apto?"], ["labv", "Valores de laboratorio útiles", "Amonio, glucemia, lactato, osmolalidad y más"]].map(function (x) {
+        return '<a class="hl" href="#" data-tool="' + x[0] + '"><span class="hl-t"><b>' + esc(x[1]) + "</b><small>" + esc(x[2]) + '</small></span><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;opacity:.5"><path d="M9 6l6 6-6 6"/></svg></a>';
+      }).join("") + "</div>" +
       pocusHtml() +
       '<h3 class="hub-h">Por motivo de ingreso</h3><div id="est-l">' + lista() + "</div>" +
       (link ? '<h3 class="hub-h">Para interpretar los resultados</h3><div class="hl-l">' + INTERP.map(link).join("") + "</div>" : "") +
