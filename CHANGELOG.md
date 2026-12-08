@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.74 · PARO: preparación de adrenalina 1:10.000 a la vista
+- Línea «Cómo preparar 1:10.000» en el recuadro de adrenalina (mismo texto que ya tenía la app en la guía completa). Contador «0 dadas». Ajuste para pantallas bajas.
+
 ## 8/12/2026 · v0.73 · Logo completo lleva a la portada
 - js/portada.js: todo .ph-main (cabeza + palabra ARUCIP) es botón a la portada.
 
