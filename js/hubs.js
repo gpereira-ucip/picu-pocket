@@ -122,9 +122,12 @@
     var x = ABCX[l] || ["clip", ""];
     return '<details class="abc abc-' + l + '"' + (open ? " open" : "") + '><summary><span class="abc-i">' + svg(x[0]) + '</span><span class="abc-t"><b><span class="abc-k">' + l + '</span> · ' + esc(name) + '</b><em>' + esc(x[1]) + '</em></span>' + CHEV + '</summary><div class="abc-b">' + body + "</div></details>";
   }
+  /* Nombres cortos en los botones de motivos (8/12, Gonzalo: «botones del mismo tamaño y frases más cortas»). El nombre completo queda en el título de la sección. */
+  var SHORTG = { cv: "Cardiovascular", re: "Respiratorio", in: "Infeccioso", ne: "Neurológico", tr: "Trauma y quemados", en: "Endocrino y CAD",
+    rn: "Renal y medio interno", di: "Digestivo", he: "Hemato y onco", to: "Toxicológico", po: "Posoperatorio", ot: "Crónicos y paliativos" };
   function grpTiles() {
     return '<div class="hub-grid hub-grid-s">' + D.GROUPS.map(function (g) {
-      return '<button class="tile" type="button" data-grp="' + g.id + '"><span class="tile-i">' + svg(g.ic) + "</span><b>" + esc(g.n) + "</b></button>";
+      return '<button class="tile tile-g" type="button" data-grp="' + g.id + '" title="' + esc(g.n) + '"><span class="tile-i">' + svg(g.ic) + "</span><b>" + esc(SHORTG[g.id] || g.n) + "</b></button>";
     }).join("") + "</div>";
   }
   /* ---------- EMERGENCIAS Y MOTIVOS DE INGRESO ---------- */
@@ -242,6 +245,7 @@
       (pre.length ? '<div class="card"><div class="calc"><h3 class="th" style="margin-top:0">Al recibirlo</h3><ul class="hub-ul">' + li(pre) + "</ul></div></div>" : "") +
       '<button class="btn pri w em-paro2" type="button" data-paro>PARO: si hay que reanimar</button>' +
       '<h3 class="hub-h">' + (by.F.length ? "ABCDEF" : "ABCDE") + ' en este cuadro</h3><div class="abc-w">' + rows + "</div>" +
+      (window.ARUCIP_EST_EX && window.ARUCIP_EST_EX.EX[c.id] ? fold("Estudios complementarios: qué pedir", window.ARUCIP_EST_EX.html(c.id)) : "") +
       (rest.length ? fold("Más herramientas para este cuadro", sections(rest)) : "") +
       '<p class="hint">⚕ Orden por letra pendiente de revisión médica.</p>' + NOTE;
   }

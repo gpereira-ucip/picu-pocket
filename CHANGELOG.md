@@ -3,6 +3,13 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.71 · Estudios complementarios por cuadro (PubMed)
+- js/estudios-complementarios/estudios-guias.js: guías por cuadro (laboratorio, imágenes, otros, tené en cuenta) con fuente y DOI; herramientas T.gasi (gases paso a paso, Berend NEJM 2014), T.preq (prequirúrgico, ECG y coagulograma; Tobias 2018, Bhasin 2014, BSH 2017, Dickinson 2005) y T.labv (valores útiles). ⚕ pendiente de revisión médica.
+- Fuentes por cuadro: AHA/ASA 2019, PECARN 2024, ACS-COT/ACEP/NAEMSP 2018, Fidkowski 2009, BTF 2019, AES 2016, ESCMID 2016, SSC 2020, ISPAD 2022, PES 2015, Häberle 2019, Lehrnbecher 2023, AAP 2015, Boyer 2022.
+- Cada motivo de ingreso muestra «Estudios complementarios: qué pedir» cuando hay guía.
+- index.html expone window.ARUCIP_T para que los módulos sumen herramientas.
+- Motivos de ingreso: botones de igual altura, ícono al costado y nombre corto.
+
 ## 8/12/2026 · v0.70 · Checklists en modo emergencia y POCUS en Estudios
 - Modo emergencia: botón 15 «Checklists» con hoja para elegir los checklists importantes (abren los que ya tiene la app).
 - Estudios complementarios: bloque «Ecografía a la cabecera (POCUS)» que abre cada sección de POCUS.

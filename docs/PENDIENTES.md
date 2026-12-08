@@ -1,3 +1,8 @@
+## Pedido de Gonzalo 8/12 (tarde): estudios complementarios por cuadro (HECHO en parte, v0.71)
+- [x] 16 cuadros con qué pedir y qué tener en cuenta, con fuente PubMed. Gases paso a paso, prequirúrgico, valores útiles.
+- [ ] Seguir con el resto de los motivos de ingreso (bronquiolitis, asma, intoxicaciones con niveles, falla hepática, hemorragia digestiva, hiperkalemia, sodio, Kawasaki/PIMS, etc.).
+- [ ] ⚕ Revisión médica de todo el bloque nuevo.
+
 ## Pedido de Gonzalo 8/12 (mañana): emergencias sin desplazarse, paro según PALS, voz y estética (HECHO, v0.66–0.68)
 - [x] Emergencias casi en una pantalla; portada en una pantalla; tarjeta de créditos; amiodarona AHA 2025; antiarrítmicos solo en desfibrilable; voz con sinónimos, dosis habladas, peso y registro; debriefing para escuchar y reconfirmar; dosis por peso en modo emergencia; vibración; pulido.
 - [ ] Fuente de cada dosis a un toque en todas las herramientas (hoy: PARO y modo emergencia dicen AHA 2025; Cards, Garrahan).
