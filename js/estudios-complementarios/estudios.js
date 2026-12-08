@@ -54,7 +54,7 @@
     if (!v) return;
     var link = window.ARUCIP_HUBS && window.ARUCIP_HUBS.link;
     v.innerHTML = '<h2>Estudios complementarios</h2><p class="sub">Para pensar qué laboratorio, imágenes u otros estudios pedirle a un paciente. Por ahora junta, por motivo de ingreso, lo que ya dicen las guías «Al recibirlo» de la app.</p>' +
-      '<div class="srch"><input id="est-q" type="search" placeholder="Buscar motivo o estudio" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '"></div>' +
+      '<div class="gs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="est-q" type="search" placeholder="Buscar motivo o estudio" autocomplete="off" enterkeyhint="search" value="' + esc(q) + '" aria-label="Buscar motivo o estudio"></div>' +
       '<h3 class="hub-h">Por motivo de ingreso</h3><div id="est-l">' + lista() + "</div>" +
       (link ? '<h3 class="hub-h">Para interpretar los resultados</h3><div class="hl-l">' + INTERP.map(link).join("") + "</div>" : "") +
       '<h3 class="hub-h">En preparación</h3><div class="card"><div class="calc"><ul class="hub-ul">' +

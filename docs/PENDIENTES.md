@@ -1,3 +1,7 @@
+## Pedido de Gonzalo 7/12: pulido para mostrar esta semana (HECHO, v0.62)
+- [x] Encabezado compacto, botonera, íconos en Más, Ajustes en tarjeta, transiciones, portada animada, Cards abre en el peso del paciente (ítems 95, 133, 135). Ver CHANGELOG.
+- Regla para la tarea diaria: los retoques de estética nuevos van en css/nucleo/pulido-final.css (va último). No volver a poner el encabezado grande fuera de la portada.
+
 ## Pedido de Gonzalo 4/12: botonera de 3 botones y Más (HECHO)
 - [x] Emergencias y motivos de ingreso (igual) · Actividad diaria y cálculos (une Indicaciones diarias y Cálculos) · Estudios complementarios (nuevo) · Más (con Uso frecuente adentro).
 - [ ] Estudios complementarios: Gonzalo está pensando qué laboratorio y estudios extra pedir. Hoy muestra lo que ya dicen las guías «Al recibirlo». Falta, cuando él lo defina (⚕, con fuente): laboratorio de ingreso, controles de rutina y periodicidad, imágenes, estudios extra según la sospecha. No inventar.

@@ -40,7 +40,7 @@
   window.ARUCIP_ICONS = { svg: svg };
 
   /* ---------- Enlaces a lo que ya existe ---------- */
-  var TYPE = { t: "Herramienta", k: "Checklist", c: "Calculadora", p: "POCUS", b: "Quemados", x: "Acceso" };
+  var TYPE = { t: "Herramienta", k: "Checklist", c: "Calculadora", p: "POCUS", b: "Quemados", x: "Sección" };
   var SECTION = { t: "Herramientas y escalas", k: "Checklists", c: "Calculadoras", p: "POCUS", b: "Quemados", x: "Otros accesos" };
   function toolTitle(k) {
     var b = document.querySelector('#tl [data-tool="' + k + '"] b') || document.querySelector('[data-tool="' + k + '"] b');

@@ -3,6 +3,15 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 7/12/2026 · v0.62 · Pulido para mostrar (pedido de Gonzalo: «que quede como una app paga»)
+- Encabezado compacto en todas las pantallas (antes Emergencias y las guías mostraban el grande; la portada ya lo tiene).
+- Botonera: ancho de cada botón según el largo del nombre, letra un poco más grande y botón activo resaltado.
+- Más: ícono para cada opción; Ajustes como tarjeta propia; el texto ya no se pisa con la flecha.
+- «‹ Volver» más discreto; transición suave al cambiar de pantalla y entrada animada de la portada (respetan «reducir movimiento»).
+- Estudios complementarios: buscador con lupa, como el resto de la app.
+- Cards (pendiente 95): si hay peso de paciente cargado y existe la tarjeta de ese peso exacto, abre en ese peso; si no existe, lo avisa y no elige otra.
+- Archivos nuevos: css/nucleo/pulido-final.css y js/nucleo/pulido-final.js (últimos en la cascada; solo estética). Sin cambios clínicos.
+
 ## 07/12/2026 · Corrida diaria
 - Revisión de la corrida anterior: pruebas en orden; 87 de 87 guías «Al recibirlo» y enlaces completos. Estructura modular: las capas de diseño v33 y v34 pasaron a css/nucleo/capas-diseno-v33-v34.css, mismo texto y mismo lugar en la cascada (sin cambios clínicos ni de estética).
 
