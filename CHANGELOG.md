@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 8/12/2026 · v0.70 · Checklists en modo emergencia y POCUS en Estudios
+- Modo emergencia: botón 15 «Checklists» con hoja para elegir los checklists importantes (abren los que ya tiene la app).
+- Estudios complementarios: bloque «Ecografía a la cabecera (POCUS)» que abre cada sección de POCUS.
+
 ## 8/12/2026 · v0.69 · ABCDE fijo y modo emergencia sin desplazarse
 - ABCDE: fila fija A-B-C-D-E (antes la letra abierta se iba al final y cambiaba el orden); el contenido se despliega debajo.
 - Modo emergencia: botón «Quemado» (abre «Recepción del paciente quemado», contenido ya existente); grilla de 3 columnas con botones chicos; dosis de paro plegadas hasta tocarlas; entra en una pantalla en 390×844 y 360×740.
