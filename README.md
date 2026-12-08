@@ -2,6 +2,7 @@
 
 ## REGLAS PARA QUIEN TRABAJE EN ESTE REPOSITORIO (leer primero)
 - **No tocar la estética sin que Gonzalo lo pida**: logo, colores, tipografías, botones, portada, panel de emergencia, ECG y tarjetas están aprobados. Cualquier cambio visual se muestra primero en un HTML aparte.
+- **Página pública (desde el 8/12/2026):** la app se publica en https://gpereira-ucip.github.io/picu-pocket/ (GitHub Pages sale de `main`). Después de cada versión probada: `bash tools/publicar_pagina.sh` (copia a `main` solo los archivos de la app). El trabajo se sigue haciendo en la rama `ccr-3af3e921-vfklyp`; a `main` solo se publica con ese script.
 - **Botonera (4/12/2026, pedido de Gonzalo): 3 botones y Más**: Emergencias y motivos de ingreso · Actividad diaria y cálculos (las calculadoras van adentro) · Estudios complementarios (qué laboratorio, imágenes u otros estudios pedir; `js/estudios-complementarios/estudios.js`) · Más (con «Uso frecuente» adentro). No cambiarla sin su pedido.
 - (Antes, 30/11: Emergencias y motivos de ingreso · Indicaciones diarias · Cálculos · Uso frecuente · Más (antes «Favoritos», ahora con pin para anclar). Motivos de ingreso va dentro de Emergencias, plegado debajo del ABCDE («Orientar el diagnóstico»). Gonzalo está por redefinir Indicaciones y cálculos (separar «Cálculos» y «Actividad diaria»): no la cambies sin su pedido.)
 - (Antes: Emergencias · Motivos de ingreso · Indicaciones y cálculos · Favoritos · Más, acordada con Jorge Selandari.) Autocuidado y Calidad y seguridad van dentro de «Más» (no son botones de acceso rápido).
