@@ -150,7 +150,10 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   await p.click("#v-calc .solo-all"); await p.waitForTimeout(200);
   ok(await p.evaluate(() => [...document.querySelectorAll("#v-calc details.card")].filter((el) => getComputedStyle(el).display !== "none").length > 3), "«Ver todo» muestra todas las calculadoras");
   await p.click(".tabs [data-v=ind]"); await p.waitForTimeout(300);
+  ok((await p.evaluate(() => document.querySelectorAll("#v-ind .dp-s").length)) === 9, "Actividad diaria: paso a paso con 9 pasos");
+  await p.evaluate(() => { const b = document.querySelector('#v-ind [data-ind="todo"]'); if (b) b.click(); }); await p.waitForTimeout(200);
   ok((await p.evaluate(() => document.querySelectorAll("#v-ind .hl").length)) > 15, "Indicaciones y cálculos con accesos");
+  await p.evaluate(() => { const b = document.querySelector('#v-ind [data-ind="paso"]'); if (b) b.click(); });
   await p.evaluate(() => window.ARUCIP_GO("fav")); await p.waitForTimeout(300);
   ok((await p.evaluate(() => [...document.querySelectorAll("#v-fav .fv b")].map((x) => x.textContent))).includes("Quemados"), "Favoritos: Quemados viene fijado");
   await p.click(".tabs [data-v=more]"); await p.waitForTimeout(300);
