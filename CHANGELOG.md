@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 9/12/2026 · v0.81 · Actividad diaria: paso a paso, todo y cálculos
+- js/indicaciones-y-calculos/dia-paso-a-paso.js: 9 pasos del día según el orden de trabajo de Gonzalo (I-PASS → plan → contingencias → interconsultores → enfermería → ABCDE → entorno y equipos → respirador → indicaciones). Casillas y notas en localStorage («arucip-dia»), «Copiar resumen», «Nuevo paciente» con doble toque. Guía de proceso, sin dosis nuevas.
+- hubs.js renderInd: segmentos Paso a paso / Todo desglosado / Cálculos (por aparato o por tipo).
+
 ## 9/12/2026 · v0.80 · PARO: ritmo por voz, sexto hito y una sola voz
 - Voz: variantes de «no desfibrilable» (defibrilable, no chocable, AESP deletreado, actividad eléctrica…); «seguimos/compresiones» sin ritmo pide el ritmo; «capnografía» y «un solo reanimador» por voz. Aviso visible y hablado al abrir el análisis.
 - Hito «Capnografía (ETCO₂)». Guía del ciclo con altura máxima 21vh y desplazamiento interno (la de inicio se ve completa).

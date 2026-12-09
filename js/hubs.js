@@ -305,15 +305,55 @@
   });
 
   /* ---------- INDICACIONES Y CÁLCULOS (día a día) ---------- */
-  function renderInd() {
+  /* 9/12 (Gonzalo): Actividad diaria en tres partes, como Emergencias: paso a paso del día (pocos botones),
+     todo desglosado (lo que ya estaba) y todos los cálculos, por aparato o por tipo. */
+  var indMode = "paso", calcBy = "ap";
+  var CALC_AP = [
+    ["Respiratorio y respirador", ["t:gasi", "t:eab", "t:pards", "t:peep", "t:vchg", "t:vdvt", "t:vafo", "t:irab"]],
+    ["Hemodinamia", ["c:inf", "t:vis", "t:ccv", "t:lact"]],
+    ["Neurológico: analgosedación", ["c:sed", "c:opi", "c:int", "t:analgo", "t:wat", "t:comfb"]],
+    ["Renal, líquidos y electrolitos", ["c:elec", "c:hk", "t:natr", "t:gfr", "t:diario"]],
+    ["Nutrición y metabolismo", ["c:leche", "c:hg", "t:gluc", "t:antro"]],
+    ["Quemados", ["c:sc", "b:fl", "b:nut"]],
+    ["Peso, dosis y gravedad", ["c:age", "x:cards", "t:pelod", "t:pim3"]]
+  ];
+  var CALC_TI = [
+    ["Dosis, diluciones y preparaciones", ["x:cards", "c:age", "c:inf", "c:sed", "c:int", "c:opi", "c:hg", "c:hk"]],
+    ["Fórmulas e interpretación", ["t:gasi", "t:eab", "c:elec", "t:natr", "t:gfr", "t:lact", "t:peep", "t:vchg", "t:vdvt"]],
+    ["Líquidos, balance y nutrición", ["t:diario", "c:sc", "b:fl", "c:leche", "b:nut", "t:gluc", "t:antro"]],
+    ["Escalas", ["t:vis", "t:wat", "t:comfb", "t:pelod", "t:pim3", "t:pards"]]
+  ];
+  function renderInd(focus) {
     var v = $("#v-ind");
     if (!v || !D.IND) return;
-    v.innerHTML = '<h2>Actividad diaria y cálculos</h2><p class="sub">Para el trabajo diario en sala: calculadoras con el peso del paciente, balances, nutrición, analgosedación, infusiones y controles.</p>' +
-      D.IND.map(function (g) { return '<h3 class="hub-h">' + esc(g.n) + '</h3>' + (g.t ? '<div class="hl-l">' + g.t.map(link).join("") + "</div>" : '<p class="hint">' + esc(g.pend || "") + "</p>"); }).join("") +
-      '<h3 class="hub-h">En preparación</h3><div class="card"><div class="calc"><ul class="hub-ul">' +
-      (D.IND_PEND || []).map(function (x) { return "<li><b>" + esc(x.n) + "</b>: " + esc(x.d) + "</li>"; }).join("") +
-      '</ul><p class="hint" style="margin:8px 0 0">Contenido pendiente de redacción y validación por el servicio. No se agregan indicaciones ni periodicidades sin esa revisión.</p></div></div>' + NOTE;
+    var seg = '<div class="ind-seg" role="group" aria-label="Actividad diaria">' +
+      [["paso", "Paso a paso"], ["todo", "Todo desglosado"], ["calc", "Cálculos"]].map(function (x) {
+        return '<button type="button" data-ind="' + x[0] + '" aria-pressed="' + (indMode === x[0]) + '">' + x[1] + "</button>";
+      }).join("") + "</div>";
+    var body = "";
+    if (indMode === "paso" && window.ARUCIP_DIA) body = '<div id="ind-dia">' + window.ARUCIP_DIA.html(link) + "</div>";
+    else if (indMode === "calc") {
+      var G = calcBy === "ap" ? CALC_AP : CALC_TI;
+      body = '<div class="ind-calc"><div class="ind-by"><button type="button" data-calcby="ap" aria-pressed="' + (calcBy === "ap") + '">Por aparato</button><button type="button" data-calcby="ti" aria-pressed="' + (calcBy === "ti") + '">Por tipo</button></div>' +
+        G.map(function (g) { return '<h3 class="hub-h">' + esc(g[0]) + '</h3><div class="hl-l">' + g[1].map(link).join("") + "</div>"; }).join("") +
+        '<div class="hl-l" style="margin-top:14px">' + link("x:calc") + "</div></div>";
+    } else {
+      body = D.IND.map(function (g) { return '<h3 class="hub-h">' + esc(g.n) + '</h3>' + (g.t ? '<div class="hl-l">' + g.t.map(link).join("") + "</div>" : '<p class="hint">' + esc(g.pend || "") + "</p>"); }).join("") +
+        '<h3 class="hub-h">En preparación</h3><div class="card"><div class="calc"><ul class="hub-ul">' +
+        (D.IND_PEND || []).map(function (x) { return "<li><b>" + esc(x.n) + "</b>: " + esc(x.d) + "</li>"; }).join("") +
+        '</ul><p class="hint" style="margin:8px 0 0">Contenido pendiente de redacción y validación por el servicio. No se agregan indicaciones ni periodicidades sin esa revisión.</p></div></div>';
+    }
+    v.innerHTML = '<h2>Actividad diaria y cálculos</h2>' + seg + body + NOTE;
+    if (indMode === "paso" && focus) { var st = v.querySelector('[data-dps="' + focus + '"]'); if (st) { st.open = true; setTimeout(function () { st.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30); } }
   }
+  (function () {
+    var v = document.getElementById("v-ind"); if (!v) return;
+    v.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ind]"); if (b) { indMode = b.getAttribute("data-ind"); renderInd(); return; }
+      var c = e.target.closest("[data-calcby]"); if (c) { calcBy = c.getAttribute("data-calcby"); renderInd(); }
+    });
+    if (window.ARUCIP_DIA) window.ARUCIP_DIA.wire(v, function (f) { renderInd(f); });
+  })();
 
   /* ---------- API para el buscador ---------- */
   function goTab(v) { var tb = document.querySelector('.tabs button[data-v="' + v + '"]'); if (tb) tb.click(); else if (window.ARUCIP_GO) window.ARUCIP_GO(v); }
