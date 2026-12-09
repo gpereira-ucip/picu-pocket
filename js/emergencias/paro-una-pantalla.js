@@ -105,7 +105,8 @@
       try {
         var s = window.speechSynthesis; if (!s) return;
         var u = new SpeechSynthesisUtterance(t); u.lang = "es-AR";
-        var v = (s.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (v) { u.voice = v; u.lang = v.lang; }
+        /* 9/12 (Gonzalo): la misma voz que la guía del paro («Inicio de RCP»), no otra */
+        var v = (window.ARUCIP_PICKVOICE && window.ARUCIP_PICKVOICE()) || (s.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (v) { u.voice = v; u.lang = v.lang; }
         quietUntil = Date.now() + 2500; s.speak(u);
       } catch (e) {}
     }
@@ -146,8 +147,12 @@
       var t = nz(raw).trim();
       if (!t) return;
       var m;
-      if (/\b(no desfibrilable|no chocable|asistolia|asistole|aesp|actividad electrica sin pulso|disociacion electromecanica|linea isoelectrica|plano)\b/.test(t)) return rh("ns", "No desfibrilable");
-      if (/\b(desfibrilable|chocable|fibrilacion|fv|taquicardia ventricular|tv sin pulso)\b/.test(t)) return rh("sh", "Desfibrilable");
+      /* 9/12 (Gonzalo): decir el ritmo a los 2 minutos y que siga solo, sin tocar. Variantes de cómo lo transcribe el teléfono. */
+      t = t.replace(/\bdefibrilable/g, "desfibrilable").replace(/\bdesfibrilables\b/g, "desfibrilable").replace(/\ba e s p\b/g, "aesp").replace(/\ba\. ?e\. ?s\. ?p\.?/g, "aesp");
+      if (/\b(no (es )?desfibrilable|desfibrilable no|no (es )?chocable|no se choca|no se descarga|no descargable|asistolia|asistole|aesp|actividad electrica( sin pulso)?|disociacion electromecanica|linea isoelectrica|plano|ritmo no desfibrilable)\b/.test(t)) return rh("ns", "No desfibrilable");
+      if (/\b(desfibrilable|chocable|fibrilacion|fibrila|fv|taquicardia ventricular|tv sin pulso|tvsp)\b/.test(t)) return rh("sh", "Desfibrilable");
+      /* «Seguimos / continuamos compresiones» durante el análisis, sin decir el ritmo: pedirlo */
+      if (vis("pv-an") && !E("pv-rb").hidden && /\b(seguimos|continuamos|continuar|seguir|reanudar|reanudamos|compresiones|masaje)\b/.test(t)) { show("¿Qué ritmo? Decí «no desfibrilable», «desfibrilable» o «tiene pulso».", true); talk("¿Qué ritmo? No desfibrilable, desfibrilable o tiene pulso."); return; }
       if (/\b(pulso presente|tiene pulso|hay pulso|con pulso|recupero pulso|volvio el pulso|rosc|retorno de circulacion)\b/.test(t) && !/\b(no tiene|sin) pulso\b/.test(t)) return rh("rosc", "Pulso presente");
       /* Preguntas: decir la dosis sin registrar nada */
       if (/\b(dosis|cuanto|cuanta|cuantos|cuantas)\b/.test(t)) {
@@ -162,6 +167,8 @@
       if (/\bparches?\b/.test(t)) return hit("Parches colocados", "Parches colocados");
       if (/\b(acceso|intraosea|io|via venosa|via periferica|vena|canalizado|canalizamos)\b/.test(t)) return hit("Acceso IV/IO obtenido", "Acceso IV/IO");
       if (/\boxigeno\b/.test(t)) return hit("Oxígeno al 100%", "Oxígeno al 100 %");
+      if (/\b(capnografia|capnografo|capno|etco2|et co2|co2 espirado|dioxido de carbono espirado)\b/.test(t)) return hit("Capnografía colocada", "Capnografía");
+      if (/\b(solo|un solo|un) reanimador\b|\btreinta (a|y|por) dos\b|\b30 (a |y )?2\b/.test(t)) { var r3 = E("pv-r30"); if (r3 && r3.getAttribute("aria-pressed") !== "true") { addLog("Por voz: «" + raw.trim() + "»"); r3.click(); show("Un solo reanimador ✓ 30:2", true); talk("Un solo reanimador. Treinta a dos."); } else show("Un solo reanimador: ya estaba marcado."); return; }
       if (/\b(intubad\w*|intubamos|intube\w*|tubo|via aerea (avanzada|invadida|asegurada|definitiva)|invadido|invadida|mascara laringea|supraglotic\w*|ventilacion asincronica|igel|i gel)\b/.test(t)) {
         var adv = E("pv-adv"); if (adv && adv.getAttribute("aria-pressed") !== "true") { addLog("Por voz: «" + raw.trim() + "»"); adv.click(); show("Vía aérea avanzada ✓ Compresiones continuas, una ventilación cada 2 a 3 segundos.", true); talk("Vía aérea avanzada registrada. Compresiones continuas y una ventilación cada 2 a 3 segundos."); } else show("Vía aérea avanzada: ya estaba marcada.");
         return;
@@ -217,6 +224,19 @@
         if (e.target.checked && !on && SR) { on = true; b.setAttribute("aria-pressed", "true"); startRec(); }
       });
     }
+    /* Al abrir el análisis de ritmo: aviso visible y hablado de que se puede decir el ritmo */
+    var an = E("pv-an");
+    if (an && !E("pv-anv")) {
+      var hv = document.createElement("p"); hv.id = "pv-anv"; hv.className = "pv-anv";
+      hv.innerHTML = "🎙 Decí el ritmo o tocalo: <b>«no desfibrilable»</b>, <b>«desfibrilable»</b> o <b>«tiene pulso»</b>. Con «no desfibrilable» la RCP sigue sola.";
+      var rb = E("pv-rb"); if (rb) rb.parentNode.insertBefore(hv, rb);
+      var anWas = an.hidden;
+      new MutationObserver(function () {
+        if (anWas && !an.hidden && on) setTimeout(function () { if (!an.hidden) talk("Decí el ritmo."); }, 2200);
+        anWas = an.hidden; hv.hidden = !on || E("pv-rb").hidden;
+      }).observe(an, { attributes: true, attributeFilter: ["hidden"] });
+      new MutationObserver(function () { hv.hidden = !on || E("pv-rb").hidden; }).observe(E("pv-rb"), { attributes: true, attributeFilter: ["hidden"] });
+    }
     var wasHidden = ov.hidden;
     new MutationObserver(function () {
       if (ov.hidden && on) { on = false; b.setAttribute("aria-pressed", "false"); try { rec && rec.stop(); } catch (e) {} bar.hidden = true; }
@@ -265,7 +285,7 @@
       if (S.speaking) { S.cancel(); spk.textContent = "▶ Escuchar"; return; }
       var txt = "Duración " + dur.replace(":", " minutos ") + " segundos. " + L.map(function (x) { var mm = P.mmss(x[0]).split(":"); return "Minuto " + (+mm[0]) + ": " + String(x[1]).replace(/<[^>]+>/g, "").replace(/n\.º/g, "número") + "."; }).join(" ");
       var u = new SpeechSynthesisUtterance(txt); u.lang = "es-AR";
-      var vv = (S.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (vv) { u.voice = vv; u.lang = vv.lang; }
+      var vv = (window.ARUCIP_PICKVOICE && window.ARUCIP_PICKVOICE()) || (S.getVoices() || []).filter(function (x) { return /^es/i.test(x.lang); })[0]; if (vv) { u.voice = vv; u.lang = vv.lang; }
       u.onend = function () { spk.textContent = "▶ Escuchar"; };
       S.speak(u); spk.textContent = "■ Detener";
     };

@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 9/12/2026 · v0.80 · PARO: ritmo por voz, sexto hito y una sola voz
+- Voz: variantes de «no desfibrilable» (defibrilable, no chocable, AESP deletreado, actividad eléctrica…); «seguimos/compresiones» sin ritmo pide el ritmo; «capnografía» y «un solo reanimador» por voz. Aviso visible y hablado al abrir el análisis.
+- Hito «Capnografía (ETCO₂)». Guía del ciclo con altura máxima 21vh y desplazamiento interno (la de inicio se ve completa).
+- talk() y «Escuchar» del debriefing usan pickVoice() de la app (window.ARUCIP_PICKVOICE): misma voz que la guía.
 ## 9/12/2026 · v0.79 · Estudios: vía aérea alta y tos convulsa
 - estudios-guias-2.js: vaa (Bjornson, CMAJ 2013) y tos (Coquaz-Garoudet, Ann Intensive Care 2021). ⚕ pendiente de revisión médica. Sin dosis.
 
