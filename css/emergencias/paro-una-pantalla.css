@@ -154,3 +154,7 @@
 .pv-prep{display:block;margin-top:3px;padding:4px 8px;border-radius:8px;font-size:.76rem;line-height:1.3;font-weight:600;background:color-mix(in srgb,#7B3FD0 10%,transparent);color:inherit}
 @media (max-height:740px){.pv-prep{font-size:.7rem;padding:3px 6px}}
 @media (max-height:760px){.pv.pv-1s #pv-epb{min-height:0!important;height:40px!important;max-height:40px!important}.pv.pv-1s .pv-alert{padding:7px 10px!important}.pv.pv-1s .pv-hb .pv-chips>*{min-height:30px}}
+.pv-anv{margin:4px 0 8px;padding:6px 10px;border-radius:10px;font-size:.8rem;line-height:1.35;background:color-mix(in srgb,#C62828 8%,transparent)}
+.pv-anv[hidden]{display:none}
+/* La guía se ve completa cuando es corta («Inicio de RCP»); si es larga, se desplaza dentro del recuadro y no empuja los botones */
+.pv.pv-1s .pv-alert{max-height:21vh!important;overflow-y:auto!important;overscroll-behavior:contain}
