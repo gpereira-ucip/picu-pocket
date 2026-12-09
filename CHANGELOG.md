@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 9/12/2026 · v0.79 · Estudios: vía aérea alta y tos convulsa
+- estudios-guias-2.js: vaa (Bjornson, CMAJ 2013) y tos (Coquaz-Garoudet, Ann Intensive Care 2021). ⚕ pendiente de revisión médica. Sin dosis.
+
 ## 8/12/2026 · v0.78 · Quemados: nutrición a la vista
 - js/quemados/quemados-nutricion.js: tarjeta «Nutrición: fórmulas lácteas (Schofield + 30 %)» después de b-nb; abre c-leche en modo quemado (factor 1,3 ya existente) con el peso de Quemados, y T.gapq. Sin contenido clínico nuevo. b:nut en data.js.
 
