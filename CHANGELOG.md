@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 10/12/2026 · v0.82 · css por sector (sexto bloque)
+- La capa «identidad visual» (<style> final de index.html) pasó a css/nucleo/identidad-visual.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). Sin cambios clínicos ni de estética.
+
 ## 9/12/2026 · v0.81 · Actividad diaria: paso a paso, todo y cálculos
 - js/indicaciones-y-calculos/dia-paso-a-paso.js: 9 pasos del día según el orden de trabajo de Gonzalo (I-PASS → plan → contingencias → interconsultores → enfermería → ABCDE → entorno y equipos → respirador → indicaciones). Casillas y notas en localStorage («arucip-dia»), «Copiar resumen», «Nuevo paciente» con doble toque. Guía de proceso, sin dosis nuevas.
 - hubs.js renderInd: segmentos Paso a paso / Todo desglosado / Cálculos (por aparato o por tipo).
