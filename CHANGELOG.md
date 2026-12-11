@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 11/12/2026 · v0.83 · css por sector (séptimo bloque)
+- Los dos <style> de la línea 509 de index.html (estilos de checklists y de guías/herramientas, 359 líneas) pasaron a css/nucleo/herramientas-checklists.css y css/nucleo/herramientas-guias.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). CSS resultante de arucip.html idéntico al anterior. Sin cambios clínicos ni de estética.
+
 ## 10/12/2026 · v0.82 · css por sector (sexto bloque)
 - La capa «identidad visual» (<style> final de index.html) pasó a css/nucleo/identidad-visual.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). Sin cambios clínicos ni de estética.
 
