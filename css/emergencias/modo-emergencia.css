@@ -110,3 +110,18 @@ body.emer main,body.emer .wrap{padding-bottom:96px}
 .em-ckr .em-i{margin:0;width:32px;height:32px}
 .em-cka{justify-content:center;background:transparent;border-style:dashed}
 .em-cka b{color:var(--acc,#1F4E5F)}
+
+/* Una sola tarjeta de peso (11/12) */
+#v-emer .em-wc{margin:8px 0;border-radius:18px;background:var(--surf,#fff);border:1.5px solid var(--line,rgba(0,0,0,.1));overflow:hidden}
+#v-emer .em-wc .em-w{margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#v-emer .em-wc-need{border-color:#E0A100;box-shadow:0 0 0 3px color-mix(in srgb,#E0A100 22%,transparent);animation:emw 1.8s ease-in-out infinite}
+#v-emer .em-wc-need #em-wl{color:#8A5A00}
+@keyframes emw{50%{box-shadow:0 0 0 6px color-mix(in srgb,#E0A100 10%,transparent)}}
+#v-emer .em-wprev{display:block;width:calc(100% - 20px);margin:0 10px 10px;padding:8px 10px;border-radius:12px;border:1px dashed var(--line,rgba(0,0,0,.2));background:transparent;color:var(--ink);font:600 .82rem var(--sans,system-ui);cursor:pointer}
+#v-emer .em-wc .em-dz{margin:0!important;border:0!important;border-top:1px solid var(--line,rgba(0,0,0,.08))!important;border-radius:0!important;box-shadow:none!important}
+#v-emer .em-wc .em-dz>summary b{color:#B3261E}
+@media (prefers-reduced-motion:reduce){#v-emer .em-wc-need{animation:none}}
+/* La barra de modos solo en la pantalla principal del modo emergencia (11/12) */
+body.emer:not(.em-home) .em-bar{display:none!important}
+body.emer:not(.em-home) main{padding-bottom:24px!important}
+body.emer main>.view:not(#v-emer){margin-top:-112px!important;position:relative;z-index:2}

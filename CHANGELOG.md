@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 11/12/2026 · v0.84 · Modo emergencia: una sola tarjeta de peso
+- modo-emergencia.js: tarjeta única (peso + dosis de paro). Al entrar pide el peso (resaltado) y ofrece «Usar N kg» si hay uno anterior; las dosis aparecen cuando el peso está confirmado.
+- Barra de modos solo en la pantalla principal del modo emergencia (body.em-home); sin hueco arriba en las subpantallas.
+
 ## 11/12/2026 · v0.83 · css por sector (séptimo bloque)
 - Los dos <style> de la línea 509 de index.html (estilos de checklists y de guías/herramientas, 359 líneas) pasaron a css/nucleo/herramientas-checklists.css y css/nucleo/herramientas-guias.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). CSS resultante de arucip.html idéntico al anterior. Sin cambios clínicos ni de estética.
 
