@@ -52,15 +52,31 @@
     else { try { var s = JSON.parse(localStorage.getItem("arucip") || "{}"); s.gw = v; localStorage.setItem("arucip", JSON.stringify(s)); } catch (e) {} }
   }
 
+  var wOk = false; /* peso confirmado en esta entrada al modo emergencia */
+  function wCard() {
+    var w = gw(), has = wOk && parseFloat(w) > 0;
+    return '<div class="em-wc' + (has ? " em-wc-ok" : " em-wc-need") + '" id="em-wc">' +
+      '<label class="em-w"><span id="em-wl">' + (has ? "Peso del paciente" : "Anotá el peso del paciente") + '</span><input id="em-w" type="number" inputmode="decimal" step="any" min="0" placeholder="—" value="' + (has ? esc(w) : "") + '"><em>kg</em></label>' +
+      (!has && parseFloat(w) > 0 ? '<button type="button" class="em-wprev" id="em-wprev">¿Es el mismo paciente? Usar ' + esc(String(w).replace(".", ",")) + " kg</button>" : "") +
+      '<details class="em-dz" id="em-dz"' + (has ? "" : " hidden") + '><summary><b>Ver las dosis de paro para este peso</b></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details></div>';
+  }
+  function refreshW() {
+    var c = document.getElementById("em-wc"); if (!c) return;
+    var w = gw(), has = wOk && parseFloat(w) > 0;
+    c.className = "em-wc" + (has ? " em-wc-ok" : " em-wc-need");
+    var l = document.getElementById("em-wl"); if (l) l.textContent = has ? "Peso del paciente" : "Anotá el peso del paciente";
+    var d = document.getElementById("em-dz"); if (d) d.hidden = !has;
+    var pv = document.getElementById("em-wprev"); if (pv && has) pv.remove();
+  }
   function render() {
     var v = document.getElementById("v-emer");
     if (!v) return;
     v.innerHTML =
       '<div class="em-hd"><h2>Modo emergencia</h2></div>' +
       '<button type="button" class="em-paro" id="em-paro"><span class="em-pi">' + svg("heart") + '</span><span><b>PARO · RCP</b><small>Metrónomo, ritmo, adrenalina y descargas</small></span></button>' +
-      '<label class="em-w"><span>Peso del paciente</span><input id="em-w" type="number" inputmode="decimal" step="any" min="0" placeholder="0" value="' + esc(gw()) + '"><em>kg</em></label>' +
-      
-      '<details class="em-dz" id="em-dz"><summary><b>Dosis de paro para este peso</b><small id="em-dzs">' + (gw() ? esc(gw()) + " kg" : "Cargá el peso") + '</small></summary><div class="em-dzb" id="em-dzb"></div><p class="hint">Mismas dosis que el PARO (AHA 2025). Verificá siempre con la guía.</p></details>' +
+      /* 11/12 (Gonzalo): una sola tarjeta de peso. Al entrar pide «Anotá el peso del paciente»; anotado, dice
+         «Peso del paciente» y ahí mismo se abren las dosis de paro. Ya no hay dos barras que repiten el peso. */
+      wCard() +
       '<div class="em-g">' + TILES.map(function (t) {
         var attr = t[3] === "cklist" ? 'data-em-ck="1"' : t[3] === "tool" ? 'data-tool="' + t[4] + '"' : t[3] === "go" ? 'data-em-go="' + t[4] + '"' : 'data-em-case="' + t[4] + '"';
         return '<a href="#" class="em-t" ' + attr + '><span class="em-i">' + svg(t[2]) + '</span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + "</small></a>";
@@ -82,16 +98,21 @@
 
   /* Dosis de paro por peso: usa el mismo cálculo del PARO (se le pasa el peso y se copia su tabla de dosis). */
   function dz() {
-    var b = document.getElementById("em-dzb"), sm = document.getElementById("em-dzs"), pw = document.getElementById("pv-w"), src = document.getElementById("pv-dos");
+    var b = document.getElementById("em-dzb"), sm = null, pw = document.getElementById("pv-w"), src = document.getElementById("pv-dos");
     if (!b || !pw || !src) return;
     var w = gw();
     if (!(parseFloat(w) > 0)) { b.innerHTML = '<p class="hint">Cargá el peso arriba para ver adrenalina, descargas, antiarrítmicos y más.</p>'; if (sm) sm.textContent = "Cargá el peso"; return; }
     if (pw.value !== w) { pw.value = w; pw.dispatchEvent(new Event("input", { bubbles: true })); }
     b.innerHTML = src.innerHTML; if (sm) sm.textContent = String(w).replace(".", ",") + " kg";
   }
+  /* 11/12 (Gonzalo): la barra «Emergencia / Modo completo» solo en la pantalla principal del modo emergencia.
+     Dentro de una herramienta no ocupa lugar: con «‹ Volver» se regresa a la pantalla principal y ahí se cambia de modo. */
+  function updHome() { var v = document.getElementById("v-emer"); document.body.classList.toggle("em-home", !!(v && !v.hidden)); }
+  new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) if (m[i].target.classList && m[i].target.classList.contains("view")) { updHome(); return; } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["hidden"], subtree: true });
   function enter() {
     document.body.classList.add("emer");
-    render(); setTimeout(dz, 30);
+    wOk = false; render(); setTimeout(dz, 30); setTimeout(updHome, 0);
     if (window.ARUCIP_GO) window.ARUCIP_GO("emer");
     try { sessionStorage.setItem("arucip-modo", "emer"); } catch (e) {}
   }
@@ -148,7 +169,10 @@
       if (ck && !ck.hidden && (t.closest(".em-ckx") || t === ck || t.closest(".em-ckr"))) { ck.hidden = true; if (!t.closest(".em-ckr")) { e.preventDefault(); return; } }
       var c = t.closest("[data-em-case]"); if (c) { e.preventDefault(); window.ARUCIP_HUBS && window.ARUCIP_HUBS.openCase(c.getAttribute("data-em-case")); return; }
     });
-    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); setTimeout(dz, 30); } });
+    document.addEventListener("input", function (e) { if (e.target && e.target.id === "em-w") { setW(e.target.value); wOk = parseFloat(e.target.value) > 0; refreshW(); setTimeout(dz, 30); } });
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#em-wprev")) { wOk = true; var i = document.getElementById("em-w"); if (i) i.value = gw(); refreshW(); setTimeout(dz, 30); }
+    });
     /* Si se toca la barra normal (no debería verse), sale del modo */
     document.addEventListener("click", function (e) { if (e.isTrusted && e.target.closest && e.target.closest(".tabs button") && document.body.classList.contains("emer")) { document.body.classList.remove("emer"); try { sessionStorage.removeItem("arucip-modo"); } catch (x) {} } }, true);
 
