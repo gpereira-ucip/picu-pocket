@@ -193,3 +193,5 @@
 #v-ind .ind-calc .hl small{display:none!important}
 #v-ind .ind-calc .hl b{font-size:.92rem!important}
 #v-ind .ind-calc .hub-h{margin:14px 0 6px!important}
+.sl-hoy{margin:2px 0 10px;padding:9px 12px;border-radius:12px;font-size:.86rem;line-height:1.35;background:var(--surf2,rgba(0,0,0,.04));border:1px solid var(--line,rgba(0,0,0,.08))}
+.sl-hoy.sl-si{background:color-mix(in srgb,#E0A100 14%,transparent);border-color:color-mix(in srgb,#E0A100 45%,transparent)}

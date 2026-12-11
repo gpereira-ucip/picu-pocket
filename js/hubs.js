@@ -313,14 +313,14 @@
     ["Hemodinamia", ["c:inf", "t:vis", "t:ccv", "t:lact"]],
     ["Neurológico: analgosedación", ["c:sed", "c:opi", "c:int", "t:analgo", "t:wat", "t:comfb"]],
     ["Renal, líquidos y electrolitos", ["c:elec", "c:hk", "t:natr", "t:gfr", "t:diario"]],
-    ["Nutrición y metabolismo", ["c:leche", "c:hg", "t:gluc", "t:antro"]],
+    ["Nutrición y metabolismo", ["c:leche", "t:balN", "c:hg", "t:gluc", "t:antro"]],
     ["Quemados", ["c:sc", "b:fl", "b:nut"]],
     ["Peso, dosis y gravedad", ["c:age", "x:cards", "t:pelod", "t:pim3"]]
   ];
   var CALC_TI = [
     ["Dosis, diluciones y preparaciones", ["x:cards", "c:age", "c:inf", "c:sed", "c:int", "c:opi", "c:hg", "c:hk"]],
     ["Fórmulas e interpretación", ["t:gasi", "t:eab", "c:elec", "t:natr", "t:gfr", "t:lact", "t:peep", "t:vchg", "t:vdvt"]],
-    ["Líquidos, balance y nutrición", ["t:diario", "c:sc", "b:fl", "c:leche", "b:nut", "t:gluc", "t:antro"]],
+    ["Líquidos, balance y nutrición", ["t:diario", "c:sc", "b:fl", "c:leche", "b:nut", "t:balN", "t:gluc", "t:antro"]],
     ["Escalas", ["t:vis", "t:wat", "t:comfb", "t:pelod", "t:pim3", "t:pards"]]
   ];
   function renderInd(focus) {
