@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 11/12/2026 · v0.85 · Anticuerpos irregulares y balance nitrogenado
+- js/estudios-complementarios/seguimiento-lab.js: recordatorio L-M-V de anticuerpos irregulares (práctica del servicio; fundamento BSH/Milkins 2013: muestra ≤3 días si transfusión en los últimos 3 meses) en Quemados (tarjeta b-lab), paso a paso del día y Estudios (que, tph, ptx). T.balN: balance nitrogenado (proteínas/6,25 − urea urinaria×0,467 − pérdidas no urinarias que define el servicio) y seguimiento nutricional (Mehta 2017; Rousseau 2013). ⚕ pendiente de revisión.
+
 ## 11/12/2026 · v0.84 · Modo emergencia: una sola tarjeta de peso
 - modo-emergencia.js: tarjeta única (peso + dosis de paro). Al entrar pide el peso (resaltado) y ofrece «Usar N kg» si hay uno anterior; las dosis aparecen cuando el peso está confirmado.
 - Barra de modos solo en la pantalla principal del modo emergencia (body.em-home); sin hueco arriba en las subpantallas.

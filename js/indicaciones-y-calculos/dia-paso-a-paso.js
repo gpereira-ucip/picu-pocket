@@ -20,6 +20,7 @@
       ck: ["Si hace fiebre: ¿ya está cultivado y cuándo? ¿se escala el antibiótico? (lo hablado con Infectología)", "Si desatura o empeora la mecánica: qué ajustar y a quién avisar", "Si se descompensa la hemodinamia: qué fármaco y hasta dónde", "Si convulsiona, sangra o se agita: qué se indicó"],
       nota: "Contingencias acordadas" },
     { id: "ic", t: "Interconsultores y pendientes", d: "A quién hay que llamar hoy y qué quedó sin resolver.",
+      ck: ["Lunes, miércoles y viernes: anticuerpos irregulares en quemados y en trasplantados o en lista de trasplante", "Laboratorio de seguimiento nutricional si corresponde (balance nitrogenado, albúmina, prealbúmina, PCR)"],
       nota: "Interconsultas y pendientes" },
     { id: "enf", t: "Enfermería", d: "Hablar con el equipo de enfermería: novedades que no salieron en el pase médico (tolerancia, deposiciones, piel, accesos, familia).",
       nota: "Novedades de enfermería" },
@@ -54,6 +55,7 @@
     var firstOpen = (PASOS.filter(function (p) { return !(d[p.id] || {}).ok; })[0] || {}).id;
     return '<div class="dp-hd"><div class="dp-pr"><b>' + n + " de " + PASOS.length + '</b> pasos hechos<span class="dp-bar"><i style="width:' + Math.round(100 * n / PASOS.length) + '%"></i></span></div>' +
       '<div class="dp-act"><button type="button" class="dp-bt" id="dp-copy">Copiar resumen</button><button type="button" class="dp-bt" id="dp-new">Nuevo paciente</button></div></div>' +
+      (window.ARUCIP_PAI && window.ARUCIP_PAI.hoyToca() ? '<div class="sl-hoy sl-si" style="margin:0 0 10px">Hoy toca pedir <b>anticuerpos irregulares</b> a los quemados y a los trasplantados o en lista de trasplante.</div>' : "") +
       '<div class="dp-l">' + PASOS.map(function (p, i) { return stepHtml(p, i, d, link, p.id === firstOpen); }).join("") + "</div>" +
       '<p class="hint">Las notas quedan solo en este teléfono para copiarlas a la historia clínica. No escribas nombre ni datos que identifiquen al paciente.</p>';
   }
