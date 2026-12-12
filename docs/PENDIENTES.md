@@ -451,3 +451,4 @@ Aparatos y sistemas · cardio
 
 - [ ] (5/12, actualizado 8/12) Quedan menciones antiguas de «Biblia»/«Tips»/«Funciona sin conexión» solo en `src/` (fuentes legacy ocultas, incluida la clave de traducción de `src/data/12-i18n-es-en-pt/000-i18n.js`). No se ven en pantalla; limpiar de a poco cuando se toque ese sector. (8/12: sacadas de `js/idiomas/traducciones-1.js` las dos entradas huérfanas en/pt de «Portada: «Funciona sin conexión»…», que ya no se usaban.)
 - [ ] Propuesta (no implementada): cuando Gonzalo defina «Estudios complementarios» y «Actividad diaria y cálculos», cargar su contenido ⚕ con fuente; hasta entonces las prioridades 2 y 3 de la corrida diaria están completas (87/87 «Al recibirlo» y enlaces).
+- Corrida 12/12: guías «Al recibirlo» 87 de 87 (faltan 0). Paso del día: v0.86, 4 motivos con enlaces nuevos a herramientas existentes (campo t). Qué sigue: más enlaces (motivos con 4) o ítem no clínico de PENDIENTES; lo clínico espera a Gonzalo.
