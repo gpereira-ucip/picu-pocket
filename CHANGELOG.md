@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 13/12/2026 · v0.87 · Más enlaces entre motivos y herramientas
+- data.js (campo t): encefalopatía hipóxico-isquémica (+ EAB, lactato), trauma raquimedular (+ shock: reconocimiento y tipo), Guillain-Barré (+ EAB), partes blandas (+ shock: reconocimiento y tipo). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas.
+
 ## 12/12/2026 · v0.86 · Enlaces entre motivos y herramientas
 - data.js (campo t): taponamiento (+ shock: reconocimiento y tipo, lactato), neumotórax/derrame (+ analgosedación, EAB), hiperkalemia (+ acceso vascular), ahogamiento (+ ecografía pulmonar, Glasgow). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas.
 
