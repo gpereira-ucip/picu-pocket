@@ -195,3 +195,11 @@
 #v-ind .ind-calc .hub-h{margin:14px 0 6px!important}
 .sl-hoy{margin:2px 0 10px;padding:9px 12px;border-radius:12px;font-size:.86rem;line-height:1.35;background:var(--surf2,rgba(0,0,0,.04));border:1px solid var(--line,rgba(0,0,0,.08))}
 .sl-hoy.sl-si{background:color-mix(in srgb,#E0A100 14%,transparent);border-color:color-mix(in srgb,#E0A100 45%,transparent)}
+
+/* Algoritmos PALS paso a paso (cuerpo extraño, etc.): el texto de los botones no se sale del botón (14/12/2026) */
+#pf-step .pf-o{height:auto;min-height:56px;padding:10px 14px;line-height:1.25;white-space:normal;text-wrap:balance;flex:1 1 140px!important}
+#pf-step .pf-card>.calc{padding-top:14px}
+#pf-back,#pf-back~.btn{height:auto;min-height:48px;padding:8px 12px;line-height:1.2;white-space:normal}
+/* Portada en pantallas angostas: «Modo emergencia» entero, sin puntos suspensivos (14/12/2026) */
+.cover .cv-mode b{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.1}
+@media (max-width:380px){.cover .cv-mode b{font-size:.82rem!important}.cover .cv-mode{padding:9px 10px!important}}
