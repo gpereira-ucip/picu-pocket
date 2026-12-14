@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 14/12/2026 · v0.88 · Más enlaces entre motivos y herramientas
+- data.js (campo t): emergencia hipertensiva (+ acceso vascular, electrolitos), tétanos/botulismo (+ EAB), abdomen agudo (+ shock: reconocimiento y tipo, electrolitos), desnutrición grave (+ electrolitos, acceso vascular). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas. ⚕ revisar que la asociación sea pertinente.
+
 ## 13/12/2026 · v0.87 · Más enlaces entre motivos y herramientas
 - data.js (campo t): encefalopatía hipóxico-isquémica (+ EAB, lactato), trauma raquimedular (+ shock: reconocimiento y tipo), Guillain-Barré (+ EAB), partes blandas (+ shock: reconocimiento y tipo). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas.
 
