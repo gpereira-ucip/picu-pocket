@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 15/12/2026 · v0.90 · Más enlaces entre motivos y herramientas
+- data.js (campo t): falla de extubación (+ setting del respirador), masa mediastínica (+ acceso vascular), intoxicación medicamentosa (+ Glasgow, lactato), vía aérea quirúrgica/ORL (+ analgosedación), dependencia tecnológica (+ EAB), deterioro en sala (+ shock y problema respiratorio: reconocimiento). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas. ⚕ revisar que la asociación sea pertinente.
+
 ## 0.89 · 14/12/2026
 - Peso ideal en analgosedación para obesos (OMS 2007 IMC p50 5–18 años; Devine adultos — Pai y Paloucek 2000; Gaeta 2022). ⚕ Pendiente de revisión médica.
 - Cuerpo extraño (algoritmos PALS): botones con texto largo ya no desbordan.
