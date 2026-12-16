@@ -30,6 +30,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `css/portada.css` | Capa visual: logotipo, botones y portada (aprobada: no tocar). |
 | `css/nucleo/barra-peso-y-red.css` | Estilo de la insignia de red, la barra de peso y «nuevo paciente», separado de `index.html` el 30/11 (sin cambios). |
 | `css/nucleo/retoques-v20.css` | Retoques de estética v20 (pestañas, tarjetas, botonera de quemados), separados de `index.html` el 3/12 (sin cambios). |
+| `css/nucleo/estilos-base.css` | Estilos base de la app (el `<style>` grande de `index.html`), separados el 16/12 (sin cambios). |
 | `css/nucleo/identidad-visual.css` | Capa de identidad visual (bastón de Esculapio, paleta), separada de `index.html` el 10/12 (sin cambios). |
 | `css/nucleo/herramientas-checklists.css`, `css/nucleo/herramientas-guias.css` | Estilos de checklists y de guías/herramientas (.pv-*), separados de `index.html` el 11/12 (sin cambios). |
 | `css/nucleo/tablet-y-accesos.css` | Tablet y horizontal en dos columnas y accesos rápidos editables, separados de `index.html` el 4/12 (sin cambios). |

@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 16/12/2026 · v0.91 · css por sector (octavo bloque)
+- El <style> grande de index.html (466 líneas) pasó a css/nucleo/estilos-base.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). CSS resultante de arucip.html idéntico. Sin cambios clínicos ni de estética.
+
 ## 15/12/2026 · v0.90 · Más enlaces entre motivos y herramientas
 - data.js (campo t): falla de extubación (+ setting del respirador), masa mediastínica (+ acceso vascular), intoxicación medicamentosa (+ Glasgow, lactato), vía aérea quirúrgica/ORL (+ analgosedación), dependencia tecnológica (+ EAB), deterioro en sala (+ shock y problema respiratorio: reconocimiento). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas. ⚕ revisar que la asociación sea pertinente.
 
