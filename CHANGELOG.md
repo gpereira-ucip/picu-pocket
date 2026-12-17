@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 17/12/2026 · v0.92 · Código por sector (primer script inline)
+- El script «herramientas que requieren internet + peso visible + Nuevo paciente» (27 líneas de index.html) pasó a js/nucleo/herramientas-internet-y-peso.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 16/12/2026 · v0.91 · css por sector (octavo bloque)
 - El <style> grande de index.html (466 líneas) pasó a css/nucleo/estilos-base.css, mismo texto y mismo lugar en la cascada (en ASSETS de sw.js). CSS resultante de arucip.html idéntico. Sin cambios clínicos ni de estética.
 
