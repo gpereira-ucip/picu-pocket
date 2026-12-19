@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 19/12/2026 · v0.94 · Código por sector (tercer script inline)
+- El script de audio para iPhone (ARUCIP_SND: el sonido respeta el botón de silencio, ~7 líneas del <head> de index.html) pasó a js/nucleo/audio-iphone.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 18/12/2026 · v0.93 · Código por sector (segundo script inline)
 - El script de decimales con coma o punto (ARUCIP_NUM, 13 líneas del <head> de index.html) pasó a js/nucleo/decimales-coma-o-punto.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
