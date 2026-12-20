@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 20/12/2026 · v0.95 · Código por sector (cuarto script inline)
+- El script «peso único en las calculadoras» (tarjeta #gw-card, 19 líneas de index.html) pasó a js/nucleo/peso-en-calculadoras.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 19/12/2026 · v0.94 · Código por sector (tercer script inline)
 - El script de audio para iPhone (ARUCIP_SND: el sonido respeta el botón de silencio, ~7 líneas del <head> de index.html) pasó a js/nucleo/audio-iphone.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 

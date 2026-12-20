@@ -50,6 +50,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `js/pals-algoritmos/pals-taquicardia.js` | Pasos del algoritmo «Taquicardia con pulso» (`PALS_TAQUI`), separados de `index.html` el 27/11. Las dosis y la calculadora siguen en `T.taqui`. Se carga antes del código de `index.html`. |
 | `js/pals-algoritmos/pals-bradicardia.js` | Pasos del algoritmo «Bradicardia con pulso» (`PALS_BRADI`), separados de `index.html` el 27/11. Las dosis y la calculadora siguen en `T.bradi`. Se carga antes del código de `index.html`. |
 | `js/nucleo/decimales-coma-o-punto.js` | Decimales con coma o punto en los campos numéricos (`ARUCIP_NUM`), separado de `index.html` el 18/12 (sin cambios). Se carga en `<head>`. |
+| `js/nucleo/peso-en-calculadoras.js` | Tarjeta de peso único que alimenta todas las calculadoras, separada de `index.html` el 20/12 (sin cambios). |
 | `js/nucleo/audio-iphone.js` | Sonido en iPhone que respeta el botón de silencio (`ARUCIP_SND`), separado de `index.html` el 19/12 (sin cambios). Se carga en `<head>`. |
 | `js/nucleo/herramientas-internet-y-peso.js` | Aviso de herramientas que requieren internet, peso del paciente visible y «Nuevo paciente», separado de `index.html` el 17/12 (sin cambios). |
 | `js/nucleo/sinonimos-buscador.js` | Sinónimos del filtro de herramientas (`SYN`), separados de `index.html` el 27/11. Se carga antes del código de `index.html`. |
