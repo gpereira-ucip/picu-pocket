@@ -655,7 +655,7 @@ window.ARUCIP_DATA = (function () {
             "Vigilá tolerancia digestiva, residuo, distensión y deposiciones; ajustá según la clínica.",
             "Cuidados de la sonda o del acceso central para prevenir infecciones.",
             "Reevaluá a diario el plan con el equipo de nutrición."],
-      t: ["c:leche", "c:sc", "t:antro", "t:gluc"] },
+      t: ["c:leche", "c:sc", "t:antro", "t:gluc", "c:elec"] },
 
     /* ===== Hematología y oncología ===== */
     { id: "lis", n: "Síndrome de lisis tumoral", g: ["he"],
@@ -752,7 +752,7 @@ window.ARUCIP_DATA = (function () {
             "Prevení complicaciones respiratorias: ventilación, fisioterapia, movilización y retiro precoz de la asistencia cuando sea posible.",
             "Reiniciá la alimentación según indicación del cirujano; control de glucemia y electrolitos.",
             "Reconocé signos de alarma (fiebre, taquicardia, dolor creciente, distensión) y avisá al equipo quirúrgico."],
-      t: ["t:analgo", "c:opi", "k:ipass", "t:lact"] },
+      t: ["t:analgo", "c:opi", "k:ipass", "t:lact", "t:wat"] },
     { id: "ptx", n: "Trasplante (hepático, renal)", g: ["po"],
       rec: ["⚕ Pendiente de revisión médica. Pedí el pase con el equipo de trasplante: tipo de órgano, tiempo de isquemia, función inicial del injerto y esquema inmunosupresor.",
             "ABC, monitor, acceso vascular y balance estricto; aislamiento protector según el servicio.",
@@ -761,7 +761,7 @@ window.ARUCIP_DATA = (function () {
             "Vigilá rechazo, infección, sangrado y trombosis vascular del injerto; ante fiebre buscá foco con cultivos.",
             "Evitá fármacos nefrotóxicos y revisá cada indicación con la función renal.",
             "Comunicación diaria con el equipo de trasplante."],
-      t: ["t:cort", "c:elec", "t:gfr", "k:ipass"] },
+      t: ["t:cort", "c:elec", "t:gfr", "k:ipass", "k:vasc"] },
     { id: "pvo", n: "Vía aérea quirúrgica / ORL", g: ["po", "re"],
       rec: ["Pase con ORL, cirugía y anestesia: qué se operó, cómo fue la vía aérea y si hubo dificultad al intubar.",
             "Tené a mano el equipo de vía aérea difícil, con el plan A, B y C acordado antes de cualquier cambio de tubo o extubación.",
@@ -809,7 +809,7 @@ window.ARUCIP_DATA = (function () {
             "Definí quién va, el medio de transporte y las vías de comunicación en el camino.",
             "Monitoreo continuo durante el traslado y registro de los signos.",
             "Entregá al paciente con el resumen escrito, estudios y lo realizado."],
-      t: ["k:tras", "k:tr65", "k:intub", "k:ipass"] }
+      t: ["k:tras", "k:tr65", "k:intub", "k:ipass", "k:vasc"] }
   ];
 
 
