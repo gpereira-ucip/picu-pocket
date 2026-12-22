@@ -32,3 +32,4 @@ Está en construcción: la estructura por sectores es la PRIORIDAD 0 de docs/PEN
 | `js/pocus-ecografia/notas-unidad.js` | Notas de la unidad mostradas en POCUS (movidas el 21/11) | ✔ nuevo |
 | `js/pocus-ecografia/accesos-vasculares.js` | Guía «Accesos vasculares ecoguiados» de POCUS (movida el 24/11) | ✔ nuevo |
 | `js/formulas-y-preparaciones/formulas-rapidas.js` | Fórmulas rápidas, preparaciones y unidades (Más › Otras recomendaciones), movidas el 23/11 | ✔ nuevo |
+| `js/idiomas/motor-i18n.js` | El «motor» de los idiomas: selector y traducción de la pantalla (movido el 22/12) | ✔ nuevo |

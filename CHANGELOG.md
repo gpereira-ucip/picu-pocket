@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 22/12/2026 · v0.97 · Código por sector (motor de idiomas)
+- El motor de idiomas (ARUCIP_I18N, 113 líneas de index.html) pasó a js/idiomas/motor-i18n.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 21/12/2026 · v0.96 · Más enlaces entre motivos y herramientas
 - data.js (campo t): soporte nutricional (+ electrolitos), posoperatorio de cirugía mayor (+ WAT-1), trasplante (+ acceso vascular), traslado crítico (+ acceso vascular). Solo enlaces a herramientas existentes; sin contenido clínico nuevo ni dosis. 87 de 87 guías «Al recibirlo» completas. ⚕ revisar que la asociación sea pertinente.
 

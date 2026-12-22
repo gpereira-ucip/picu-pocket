@@ -26,7 +26,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | App completa (HTML, estilos y lógica base, i18n es/en/pt). |
+| `index.html` | App completa (HTML, estilos y lógica base). |
 | `css/portada.css` | Capa visual: logotipo, botones y portada (aprobada: no tocar). |
 | `css/nucleo/barra-peso-y-red.css` | Estilo de la insignia de red, la barra de peso y «nuevo paciente», separado de `index.html` el 30/11 (sin cambios). |
 | `css/nucleo/retoques-v20.css` | Retoques de estética v20 (pestañas, tarjetas, botonera de quemados), separados de `index.html` el 3/12 (sin cambios). |
@@ -39,6 +39,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `css/hubs.css` | Estilos de Emergencias, Motivos de ingreso e Indicaciones y cálculos. |
 | `js/data.js` | Datos de Emergencias (`TRIAGE`), aparatos (`SYS`), Motivos de ingreso (`CASES`, `GROUPS`, `SYMP`) e Indicaciones y cálculos (`IND`). Se edita acá para agregar casos. |
 | `js/datos/noimg.js`, `js/datos/cards.js`, `js/datos/pocus-img.js`, `js/pals-algoritmos/pals-cuerpo-extrano.js`, `js/pals-algoritmos/pals-equipos.js` | Solo datos, separados de `index.html` el 12/11: imágenes de las fichas de procedimientos (`NOIMG`), Cards por peso (`CARDS`) e imágenes de POCUS (`IMG`, `IMGX`); y, desde el 13/11, los nodos del algoritmo de cuerpo extraño (`PALS_CUERPO`) y, desde el 14/11, el texto de equipos de alto rendimiento (`PALS_EQUIPO`). Se cargan antes del código de `index.html`. |
+| `js/idiomas/motor-i18n.js` | Motor de idiomas (`ARUCIP_I18N`: selector, traducción de la pantalla y textos base es/en/pt), separado de `index.html` el 22/12 (sin cambios). Se carga antes de los diccionarios. |
 | `js/idiomas/traducciones-1.js`, `js/idiomas/traducciones-2.js` | Diccionario en/pt (los `Object.assign` de `I18N`): el 1 con v0.3 a 0.49 (separado el 16/11) y el 2 con v0.50 en adelante: modo PARO, portada y créditos (separado el 17/11). Se cargan justo después del script de i18n, en ese orden. |
 | `js/notas-practicas/notas-practicas.js` | Notas prácticas por tema (`ARUCIP_NOTAS_PRACTICAS`), separadas de `index.html` el 22/11. Se cargan antes del código de `index.html`. |
 | `js/pocus-ecografia/accesos-vasculares.js` | Guía «Accesos vasculares ecoguiados» de POCUS (`ARUCIP_POCUS_ACCESOS`), separada de `index.html` el 24/11. |
