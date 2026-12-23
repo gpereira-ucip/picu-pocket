@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 23/12/2026 · v0.98 · Código por sector (créditos)
+- El script de personas intervinientes (ARUCIP_CREDITS, index.html) pasó a js/nucleo/personas-intervinientes.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 22/12/2026 · v0.97 · Código por sector (motor de idiomas)
 - El motor de idiomas (ARUCIP_I18N, 113 líneas de index.html) pasó a js/idiomas/motor-i18n.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
