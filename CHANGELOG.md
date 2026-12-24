@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 24/12/2026 · v0.99 · Código por sector (peso sincronizado)
+- El script que sincroniza el peso entre los campos de la app (11 líneas de index.html) pasó a js/nucleo/peso-sincronizado.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 23/12/2026 · v0.98 · Código por sector (créditos)
 - El script de personas intervinientes (ARUCIP_CREDITS, index.html) pasó a js/nucleo/personas-intervinientes.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
