@@ -53,6 +53,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `js/nucleo/decimales-coma-o-punto.js` | Decimales con coma o punto en los campos numéricos (`ARUCIP_NUM`), separado de `index.html` el 18/12 (sin cambios). Se carga en `<head>`. |
 | `js/nucleo/peso-en-calculadoras.js` | Tarjeta de peso único que alimenta todas las calculadoras, separada de `index.html` el 20/12 (sin cambios). |
 | `js/nucleo/peso-sincronizado.js` | Peso sincronizado entre los campos de peso de la app y las herramientas (se guarda y precarga), separado de `index.html` el 24/12 (sin cambios). |
+| `js/nucleo/pestana-activa.js` | Marca en el `<body>` la pestaña activa de la botonera (`data-v`), separada de `index.html` el 25/12 (sin cambios). |
 | `js/nucleo/personas-intervinientes.js` | Personas intervinientes y agradecimientos (`ARUCIP_CREDITS`, `ARUCIP_CRED`), separadas de `index.html` el 23/12 (sin cambios). Para sumar a alguien se edita acá. |
 | `js/nucleo/audio-iphone.js` | Sonido en iPhone que respeta el botón de silencio (`ARUCIP_SND`), separado de `index.html` el 19/12 (sin cambios). Se carga en `<head>`. |
 | `js/nucleo/herramientas-internet-y-peso.js` | Aviso de herramientas que requieren internet, peso del paciente visible y «Nuevo paciente», separado de `index.html` el 17/12 (sin cambios). |

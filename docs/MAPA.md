@@ -35,3 +35,4 @@ Está en construcción: la estructura por sectores es la PRIORIDAD 0 de docs/PEN
 | `js/idiomas/motor-i18n.js` | El «motor» de los idiomas: selector y traducción de la pantalla (movido el 22/12) | ✔ nuevo |
 | `js/nucleo/personas-intervinientes.js` | Personas intervinientes (créditos) y agradecimientos (movido el 23/12) | ✔ nuevo |
 | `js/nucleo/peso-sincronizado.js` | Peso sincronizado entre los campos de la app y las herramientas (movido el 24/12) | ✔ nuevo |
+| `js/nucleo/pestana-activa.js` | Sabe en qué botón de la barra está parada la app (movido el 25/12) | ✔ nuevo |

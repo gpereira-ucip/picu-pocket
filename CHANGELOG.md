@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 25/12/2026 · v0.100 · Código por sector (pestaña activa)
+- El script que marca la pestaña activa de la botonera (1 línea de index.html) pasó a js/nucleo/pestana-activa.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 24/12/2026 · v0.99 · Código por sector (peso sincronizado)
 - El script que sincroniza el peso entre los campos de la app (11 líneas de index.html) pasó a js/nucleo/peso-sincronizado.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
