@@ -8,6 +8,7 @@
 - (Antes: Emergencias · Motivos de ingreso · Indicaciones y cálculos · Favoritos · Más, acordada con Jorge Selandari.) Autocuidado y Calidad y seguridad van dentro de «Más» (no son botones de acceso rápido).
 - No aparecen las palabras «Biblia», «Tips» ni «Funciona sin conexión». Lo que no se pudo reubicar está en Más › Otras recomendaciones.
 - Sin dosis nuevas. Todo contenido clínico nuevo va marcado ⚕ «pendiente de revisión médica».
+- Cada versión nueva cambia el número en la app (`index.html`: `var VER`, la tarjeta «Novedades de esta versión» y el bloque de Novedades; y la clave «Versión de prueba N» de `js/idiomas/motor-i18n.js`) y va primera en `CHANGELOG.md` (lo controla `tests/smoke.js`).
 - Antes de subir: `NODE_PATH=$(npm root -g) node tests/smoke.js` debe terminar en «Todo bien».
 - Pendientes y plan: ver `docs/PENDIENTES.md`.
 - **El HTML que se le entrega al usuario es SIEMPRE `arucip.html` generado desde este repositorio**: `python3 tools/build_html.py` (después subirlo con el commit). Ningún otro HTML representa a Arucip.

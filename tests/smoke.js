@@ -24,6 +24,12 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   const ack = (p) => p.evaluate(() => { const o = document.getElementById("ack-ok"); if (o) o.click(); });
 
   let p = await open();
+  /* la versión que muestra la app es la primera del CHANGELOG (entre v0.90 y v0.100 quedó clavada en 0.89) */
+  const fs = require("fs");
+  const ult = fs.readFileSync(path.join(__dirname, "..", "CHANGELOG.md"), "utf8").match(/^## .*?v?(\d+\.\d+)(?= ·)/m)[1];
+  const src = fs.readFileSync(file, "utf8");
+  ok(src.includes('var VER="' + ult + '"') && src.includes("Versión de prueba " + ult + " (") && src.includes("Versión " + ult + " ("),
+     "la app muestra la versión " + ult + " del CHANGELOG");
   /* enlaces */
   const bad = await p.evaluate(() => {
     const D = window.ARUCIP_DATA, out = [];

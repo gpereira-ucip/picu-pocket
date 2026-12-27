@@ -3,6 +3,10 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 27/12/2026 · v0.101 · La app muestra la versión correcta
+- Entre la v0.90 y la v0.100 la app siguió diciendo «Versión 0.89» (en Más, en Novedades y en el correo de «Reportar un error»). Ahora muestra 0.101 (también se corrigieron las claves de inglés y portugués, que apuntaban a «0.2»).
+- Novedades suma un bloque de la 0.101. `tests/smoke.js` falla si la versión de la app no coincide con la primera del CHANGELOG. Sin cambios clínicos ni de estética.
+
 ## 25/12/2026 · v0.100 · Código por sector (pestaña activa)
 - El script que marca la pestaña activa de la botonera (1 línea de index.html) pasó a js/nucleo/pestana-activa.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
