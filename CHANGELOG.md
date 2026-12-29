@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 29/12/2026 · v0.103 · Fechas correctas en Novedades
+- Cada armado de arucip.html le ponía la fecha del día también a versiones viejas: la 0.85 y la 0.78 figuraban como del 28/12 (son del 11/12 y 8/12). Corregido; `tools/build_html.py` ahora cambia solo la fecha de la versión actual y `tests/smoke.js` lo controla. Sin cambios clínicos ni de estética.
+
 ## 28/12/2026 · v0.102 · Código por sector (endocrino en Calculadoras)
 - El script que ubica las herramientas de endocrino (CAD y EHH) dentro de Calculadoras (1 línea de index.html) pasó a js/nucleo/endocrino-en-calculadoras.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 

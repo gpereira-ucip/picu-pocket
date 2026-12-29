@@ -30,6 +30,9 @@ const ok = (c, m) => { console.log((c ? "OK   " : "FALLA") + " " + m); if (!c) f
   const src = fs.readFileSync(file, "utf8");
   ok(src.includes('var VER="' + ult + '"') && src.includes("Versión de prueba " + ult + " (") && src.includes("Versión " + ult + " ("),
      "la app muestra la versión " + ult + " del CHANGELOG");
+  /* la fecha que actualiza el armado es solo la de la versión actual; las viejas de Novedades quedan fijas */
+  const marcadas = [...src.matchAll(/(\d+\.\d+) \(<span class=\\?"vfecha\\?">/g)].map((m) => m[1]);
+  ok(marcadas.length > 0 && marcadas.every((v) => v === ult), "solo la versión actual lleva fecha automática (" + marcadas.join(", ") + ")");
   /* enlaces */
   const bad = await p.evaluate(() => {
     const D = window.ARUCIP_DATA, out = [];

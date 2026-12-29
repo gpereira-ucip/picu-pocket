@@ -19,12 +19,14 @@ def read(p):
 
 
 # Fecha de actualización al lado de la versión (pedido de Gonzalo, 25/11/2026): cada build la pone al día en index.html.
+# Solo la de la versión actual: las versiones viejas de «Novedades» conservan su fecha.
 import datetime
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 hoy = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(hours=3)).date()  # hora de Argentina
 FECHA = "%d de %s de %d" % (hoy.day, MESES[hoy.month - 1], hoy.year)
 src = read("index.html")
-nuevo = re.sub(r'(<span class=\\?"vfecha\\?">)[^<]*(</span>)', lambda m: m.group(1) + FECHA + m.group(2), src)
+ver = re.escape(re.search(r'var VER="([^"]+)"', src).group(1))
+nuevo = re.sub(r'(%s \(<span class=\\?"vfecha\\?">)[^<]*(</span>)' % ver, lambda m: m.group(1) + FECHA + m.group(2), src)
 if nuevo != src:
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(nuevo)
 
