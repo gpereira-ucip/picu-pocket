@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 30/12/2026 · v0.104 · Código por sector (registro del service worker)
+- El script que registra el service worker (1 línea de index.html) pasó a js/nucleo/registro-service-worker.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 29/12/2026 · v0.103 · Fechas correctas en Novedades
 - Cada armado de arucip.html le ponía la fecha del día también a versiones viejas: la 0.85 y la 0.78 figuraban como del 28/12 (son del 11/12 y 8/12). Corregido; `tools/build_html.py` ahora cambia solo la fecha de la versión actual y `tests/smoke.js` lo controla. Sin cambios clínicos ni de estética.
 
