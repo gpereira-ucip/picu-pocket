@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 31/12/2026 · v0.105 · Código por sector (apertura de la portada)
+- El script que abre y cierra la portada (17 líneas de index.html) pasó a js/nucleo/portada-de-apertura.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 30/12/2026 · v0.104 · Código por sector (registro del service worker)
 - El script que registra el service worker (1 línea de index.html) pasó a js/nucleo/registro-service-worker.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
