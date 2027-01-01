@@ -43,6 +43,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `js/idiomas/motor-i18n.js` | Motor de idiomas (`ARUCIP_I18N`: selector, traducción de la pantalla y textos base es/en/pt), separado de `index.html` el 22/12 (sin cambios). Se carga antes de los diccionarios. |
 | `js/idiomas/traducciones-1.js`, `js/idiomas/traducciones-2.js` | Diccionario en/pt (los `Object.assign` de `I18N`): el 1 con v0.3 a 0.49 (separado el 16/11) y el 2 con v0.50 en adelante: modo PARO, portada y créditos (separado el 17/11). Se cargan justo después del script de i18n, en ese orden. |
 | `js/notas-practicas/notas-practicas.js` | Notas prácticas por tema (`ARUCIP_NOTAS_PRACTICAS`), separadas de `index.html` el 22/11. Se cargan antes del código de `index.html`. |
+| `js/notas-practicas/asincronias-ventilador.js` | Texto de «Asincronías paciente-ventilador» (`ARUCIP_ASINC`), separado de `index.html` el 1/1/2027 (sin cambios). Se carga antes del código de `index.html`. |
 | `js/pocus-ecografia/accesos-vasculares.js` | Guía «Accesos vasculares ecoguiados» de POCUS (`ARUCIP_POCUS_ACCESOS`), separada de `index.html` el 24/11. |
 | `js/formulas-y-preparaciones/formulas-rapidas.js` | Tabla `BB` (fórmulas rápidas y preparaciones), separada de `index.html` el 23/11. Se carga antes del código de `index.html`. |
 | `js/formulas-y-preparaciones/formulas-leches.js` | Tabla `FORMULAS` (leches y fórmulas), separada de `index.html` el 19/11. Se carga antes del código de `index.html`. |

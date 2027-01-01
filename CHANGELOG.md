@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 01/01/2027 · v0.106 · Código por sector (asincronías paciente-ventilador)
+- El texto de «Asincronías paciente-ventilador» (7 mil caracteres dentro de index.html) pasó a js/notas-practicas/asincronias-ventilador.js, sin cambiar el contenido (comparado antes y después, también en arucip.html). En ASSETS de sw.js. Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 31/12/2026 · v0.105 · Código por sector (apertura de la portada)
 - El script que abre y cierra la portada (17 líneas de index.html) pasó a js/nucleo/portada-de-apertura.js, mismo texto y mismo lugar de carga (en ASSETS de sw.js). Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
