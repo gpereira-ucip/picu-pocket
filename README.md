@@ -59,6 +59,7 @@ Basada en AR-UCIP (Argentina). Autor: Gonzalo G. Pereira.
 | `js/nucleo/endocrino-en-calculadoras.js` | Pone las herramientas de endocrino (CAD y EHH) dentro de Calculadoras, separada de `index.html` el 28/12 (sin cambios). |
 | `js/nucleo/registro-service-worker.js` | Registro del service worker (`sw.js`), separado de `index.html` el 30/12 (sin cambios). |
 | `js/nucleo/portada-de-apertura.js` | Abre la portada al entrar (una vez por sesión) y al tocar el logo, separada de `index.html` el 31/12 (sin cambios). |
+| `js/nucleo/textos-acerca-e-instalar.js` | Textos de «Acerca de esta versión» (`ARUCIP_ACERCA`) e «Instalar la app» (`ARUCIP_INSTALAR`), separados de `index.html` el 2/1/2027 (sin cambios). Se carga antes del código de `index.html`. |
 | `js/nucleo/personas-intervinientes.js` | Personas intervinientes y agradecimientos (`ARUCIP_CREDITS`, `ARUCIP_CRED`), separadas de `index.html` el 23/12 (sin cambios). Para sumar a alguien se edita acá. |
 | `js/nucleo/audio-iphone.js` | Sonido en iPhone que respeta el botón de silencio (`ARUCIP_SND`), separado de `index.html` el 19/12 (sin cambios). Se carga en `<head>`. |
 | `js/nucleo/herramientas-internet-y-peso.js` | Aviso de herramientas que requieren internet, peso del paciente visible y «Nuevo paciente», separado de `index.html` el 17/12 (sin cambios). |

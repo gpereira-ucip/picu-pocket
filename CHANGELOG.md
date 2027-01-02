@@ -3,6 +3,9 @@
 Resumen por versión (el detalle está en el README y en docs/PENDIENTES.md).
 ⚕ = contenido clínico pendiente de revisión médica. No se agregaron dosis nuevas.
 
+## 02/01/2027 · v0.107 · Código por sector (Acerca de e Instalar la app)
+- Los textos de «Acerca de esta versión» e «Instalar la app» (unos 11 mil caracteres dentro de index.html) pasaron a js/nucleo/textos-acerca-e-instalar.js, sin cambiar el contenido (comparado antes y después, también en arucip.html). En ASSETS de sw.js. Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
+
 ## 01/01/2027 · v0.106 · Código por sector (asincronías paciente-ventilador)
 - El texto de «Asincronías paciente-ventilador» (7 mil caracteres dentro de index.html) pasó a js/notas-practicas/asincronias-ventilador.js, sin cambiar el contenido (comparado antes y después, también en arucip.html). En ASSETS de sw.js. Smoke y offline en «Todo bien». Sin cambios clínicos ni de estética.
 
